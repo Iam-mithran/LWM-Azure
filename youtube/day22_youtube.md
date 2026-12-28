@@ -63,7 +63,7 @@ Greens Technologys, Perumbakkam (https://maps.app.goo.gl/u34U3rXu8zPFfQh5A)
 🔹 Branch policies: reviewers, linked work items and comments
 🔹 Demo: Azure DevOps rejects your own push
 🔹 A full pull request, from branch to merge
-🔹 How to review code, and what each vote means
+🔹 How to review code, what each vote means, and a manual test run
 🔹 The four merge types, and why we choose squash
 🔹 Demo: create a merge conflict and fix it calmly
 🔹 Pull request templates, tags, reverting, and an interview table
@@ -89,12 +89,12 @@ Greens Technologys, Perumbakkam (https://maps.app.goo.gl/u34U3rXu8zPFfQh5A)
 33:00 Part 8: Watch It Say No
 35:00 Part 9: Your First Pull Request
 39:00 Part 10: The Review
-44:00 Part 11: Merging, the Four Types
-48:00 Part 12: A Merge Conflict, On Purpose
-52:00 Part 13: Templates, Tags and Reverting
-55:00 Part 14: Interview and Exam Prep
-59:00 Cleanup
-1:00:00 Summary and Key Takeaways
+46:00 Part 11: Merging, the Four Types
+51:00 Part 12: A Merge Conflict, On Purpose
+54:00 Part 13: Templates, Tags and Reverting
+58:00 Part 14: Interview and Exam Prep
+1:01:00 Cleanup
+1:02:00 Summary and Key Takeaways
 
 👍 If this video helps you, like, subscribe, and turn on notifications for more hands-on content on Azure, DevOps, AWS, Linux, and Python.
 

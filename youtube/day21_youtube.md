@@ -28,7 +28,7 @@ Azure DevOps for Beginners: Organizations, Projects & Boards (Hands-On) | Day 21
 
 *Welcome back to Learn With Mithran! Yesterday we built a complete three-tier application, and every piece of it was built by hand. If I deleted it right now, could you rebuild it exactly? Could a colleague carry on without phoning you? Today that starts to change, because Phase 6 begins: five videos on Azure DevOps.*
 
-By the end of this video you'll have an Azure DevOps organization, a project, a teammate with the right access, and a planned sprint for the app we build across this phase. Part One is the platform: what DevOps really means, the five services, and how organizations and projects fit together. Part Two is Azure Boards: epics, features, user stories, sprints, boards, dashboards and the wiki.
+By the end of this video you'll have an Azure DevOps organization, a project, a teammate with the right access, and a planned sprint for the app we build across this phase. Part One is the platform: what DevOps really means, the five services, and how organizations and projects fit together. Part Two is Azure Boards: epics, features, user stories, sprints, boards, manual testing with Test Plans, dashboards and the wiki.
 
 💰 Everything today is free. One warning, though: new organizations may start with no free pipeline minutes. Check yours in Part 4 today, or your first pipeline on Day 23 will fail before it starts. ⏱️
 
@@ -65,6 +65,8 @@ Greens Technologys, Perumbakkam (https://maps.app.goo.gl/u34U3rXu8zPFfQh5A)
 🔹 Demo: a real backlog with acceptance criteria
 🔹 Demo: plan a sprint with dates and capacity
 🔹 Boards, columns and WIP limits
+🔹 Azure Test Plans: manual vs automated testing
+🔹 Demo: free manual tests on a board card, and a trial warning
 🔹 Queries, dashboards and the project wiki
 🔹 Securing the organization, plus a full interview table
 
@@ -78,23 +80,24 @@ Greens Technologys, Perumbakkam (https://maps.app.goo.gl/u34U3rXu8zPFfQh5A)
 🔍 *Chapters:*
 0:00 Intro: Could You Rebuild It?
 3:00 What Azure DevOps Costs
-7:00 Part 1: What DevOps Actually Means
+8:00 Part 1: What DevOps Actually Means
 12:00 Part 2: The Five Services
-15:00 Part 3: Organizations and Projects
+16:00 Part 3: Organizations and Projects
 22:00 Part 4: The Free Pipeline Grant, Check It Today
 27:00 Part 5: Your First Project
-31:00 Part 6: Access Levels and Permissions
-36:00 Halfway Point: Azure Boards
-37:00 Part 7: Agile in Plain English
-41:00 Part 8: Demo: Building the Backlog
+32:00 Part 6: Access Levels and Permissions
+37:00 Halfway Point: Azure Boards
+38:00 Part 7: Agile in Plain English
+42:00 Part 8: Demo: Building the Backlog
 47:00 Part 9: Demo: Planning a Sprint
-49:00 Part 10: Boards, Columns and WIP Limits
-53:00 Part 11: Queries and Dashboards
-54:00 Part 12: The Wiki
-56:00 Part 13: Securing the Organization
-58:00 Part 14: Interview and Exam Prep
-1:02:00 Cleanup
-1:03:00 Summary and Key Takeaways
+50:00 Part 10: Boards, Columns and WIP Limits
+53:00 Part 11: Demo: Test Plans, the Free Part
+1:01:00 Part 12: Queries and Dashboards
+1:03:00 Part 13: The Wiki
+1:05:00 Part 14: Securing the Organization
+1:07:00 Part 15: Interview and Exam Prep
+1:11:00 Cleanup
+1:12:00 Summary and Key Takeaways
 
 👍 If this video helps you, like, subscribe, and turn on notifications for more hands-on content on Azure, DevOps, AWS, Linux, and Python.
 
@@ -104,4 +107,4 @@ Greens Technologys, Perumbakkam (https://maps.app.goo.gl/u34U3rXu8zPFfQh5A)
 
 ## Tags
 
-azure devops, azure boards, azure devops organization, azure devops project, what is devops, agile for beginners, user stories, sprint planning, kanban board, azure boards tutorial, parallel jobs azure devops, azure devops interview questions, az-400, azure devops tutorial, azure devops for beginners, azure tutorial, microsoft azure, learnwithmithran
+azure devops, azure boards, azure test plans, azure devops organization, azure devops project, what is devops, agile for beginners, user stories, sprint planning, kanban board, azure boards tutorial, parallel jobs azure devops, azure devops interview questions, az-400, azure devops tutorial, azure devops for beginners, azure tutorial, microsoft azure, learnwithmithran

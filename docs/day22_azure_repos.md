@@ -590,6 +590,24 @@ The votes mean different things, and they do come up in interviews:
 4. Reply to Priya's comment, `Good catch, both added`, and select **Resolve**. The *comments must be resolved* check goes green. **✅**
 5. As Priya, look at the **Updates** tab, which shows what changed since she last looked. She votes **Approve**. **✅**
 
+#### Hands-On: Priya Runs the Manual Tests ✅
+
+The automated tests check the rule. But yesterday you also put two **manual** tests on the story's card, so let's use them before this goes in.
+
+1. Start the app from your branch with `npm start`, and leave it running. **✅**
+
+    No Node.js on your computer? Install it from **nodejs.org**, or just watch this part. The rest of the day works without it.
+
+    In a real team, Priya would fetch your branch and run it on her own computer. Here you're both on the same one.
+
+2. As **Priya**, open **Boards → Boards**, and expand the tests on the training card. **✅**
+3. On *A training claim of 250 is approved*, open the **…** menu and select **Run test**. The **Test Runner** opens in a new window. If nothing happens, allow pop-ups for `dev.azure.com`. **✅**
+4. In another tab, open `http://localhost:3000/api/check?category=training&amount=250`. It says `"approved":true`. In the Test Runner, mark the step as **passed**, then **Save and close**. **✅**
+5. Do the same for the second test, with `amount=400`. It says `"approved":false`, **which is exactly what we expected, so the test passes.** That confuses people the first time: the claim failed, and the test didn't. **✅**
+6. Look at the card. Both tests show as passed, with Priya's name on the result. Stop the app with **Ctrl+C**. **✅**
+
+Notice how long that took for two tiny checks. Now imagine doing it on every change, forever. **That's the case for tomorrow's video.**
+
 !!! tip "How to review without being a pain"
     Review the code, never the person. Ask questions instead of giving orders: *"What happens if this is empty?"* lands better than *"You forgot to handle empty."* Say when something is only a matter of taste. And keep pull requests small, because people review fifty lines carefully and wave a thousand lines through.
 

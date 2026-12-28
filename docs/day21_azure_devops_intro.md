@@ -23,6 +23,7 @@
 - Building a real backlog for the expenses app
 - Planning a sprint, with dates, estimates and capacity
 - Kanban boards, WIP limits, and the taskboard
+- **Test Plans**: manual against automated testing, and the part of it that's free
 - Queries, dashboards and the wiki
 - Securing the organization, and an interview keyword table
 
@@ -40,7 +41,7 @@
 | **Microsoft-hosted pipelines** | **1 job at a time, 1,800 minutes a month, 60 minutes per job** — once enabled | **$40** per parallel job per month |
 | **Self-hosted pipelines** | **1 job at a time, unlimited minutes** | **$15** per parallel job per month |
 | **Azure Artifacts** | **2 GB** per organization | From **$2** per GB per month |
-| **Azure Test Plans** | A trial | **$52** per user per month 💳 |
+| **Azure Test Plans** | Simple tests on board cards are included with Basic. 30-day trial of the full product | **$52** per user per month 💳 |
 
 For one person learning, or a team of up to five, the entire platform is free. We will not go past any of these limits in this phase.
 
@@ -119,7 +120,7 @@ The first two are about **speed** and the last two are about **stability**. The 
 | **Azure Repos** | Store code and review changes | The library, with a full history of every book | **Day 22** |
 | **Azure Pipelines** | Build, test and deploy automatically | The factory line | **Days 23 and 24** |
 | **Azure Artifacts** | Store and share your own packages | The parts warehouse | **Day 25** |
-| **Azure Test Plans** | Organise manual testing | The inspection checklist | 💳 Concept only |
+| **Azure Test Plans** | Organise manual testing | The inspection checklist | **Today**, Part 11. The full product is 💳 |
 
 You don't have to use all five. Plenty of teams keep their code somewhere else and use only Boards and Pipelines. Each service can be switched off per project.
 
@@ -277,7 +278,7 @@ We'll use **Agile**, because its vocabulary is what you'll hear in most workplac
 
     When you can't find a setting, you're usually in the wrong one of these two.
 
-3. In **Project settings → Overview**, scroll to **Azure DevOps services**. Every service has an on/off switch. Turn **Test Plans** off, since we won't use it. The menu gets shorter immediately. **✅**
+3. In **Project settings → Overview**, scroll to **Azure DevOps services**. Every service has an on/off switch, so a team can hide the ones it doesn't use. **Leave them all on.** We'll use a small, free piece of Test Plans in Part 11. **✅**
 
 ---
 
@@ -295,8 +296,8 @@ You need **both**. Someone can be a project administrator and still not be able 
 | Access level | Cost | What it includes |
 |---|---|---|
 | **Stakeholder** | Free, unlimited | Boards, with limits. **No access to code** in private projects |
-| **Basic** | First 5 free, then $6 a month | Boards, Repos, Pipelines, Artifacts. Everything in this phase |
-| **Basic + Test Plans** | $52 a month 💳 | Basic, plus Test Plans |
+| **Basic** | First 5 free, then $6 a month | Boards, Repos, Pipelines, Artifacts, and simple tests on board cards. Everything we do in this phase |
+| **Basic + Test Plans** | $52 a month 💳 | Basic, plus the full Test Plans service |
 | **Visual Studio subscriber** | Included with that subscription | Detected automatically at sign-in |
 
 **Stakeholder** is a genuinely useful one. Your manager, your customer, the person in finance who wants to see progress: they can all be added free of charge.
@@ -491,7 +492,81 @@ Azure Boards doesn't stop you going over the limit. It turns the number **red**.
 
 ---
 
-### Part 11 — Queries and Dashboards
+### Part 11 — Test Plans: When a Person Should Test
+
+There's a fifth service we haven't opened yet. **Azure Test Plans** organises testing that's done **by a person**.
+
+#### Automated or Manual?
+
+On Day 23 a machine will run our tests on every change. So why would anybody still test by hand?
+
+Because some questions need a person. A machine can prove that a training claim of 400 is rejected. It can't easily tell you that the rejection message is confusing, or that the button is hard to find on a phone.
+
+| | **Automated testing** | **Manual testing** |
+|---|---|---|
+| **Who does it** | A pipeline | A person following steps, or just exploring |
+| **Good at** | Checking the same thing a thousand times | Noticing what nobody thought to check |
+| **Cost of repeating it** | Almost nothing | Somebody's time, every single time |
+| **Use it for** | Rules, calculations, anything you check on every release | New screens, ease of use, a customer's final approval |
+
+**The simple rule: automate what you repeat, and keep people for judgement.**
+
+#### The Words
+
+| Term | Meaning | In our app |
+|---|---|---|
+| **Test plan** | All the testing for one sprint or release | *Sprint 1 testing* |
+| **Test suite** | A group of related test cases inside a plan | *Training claims* |
+| **Test case** | Steps to follow, each with an **expected result** | *Claim 400 for training. Expect: rejected* |
+| **Test run** | One time that somebody carried out the tests, with the results | *Priya, Tuesday, passed* |
+
+When a step fails, the tester can create a **bug** from the same screen. It comes with the steps already filled in, and it's linked to the test. No more emails saying "it doesn't work."
+
+There's also **exploratory testing**: no script, just a curious person trying things. The free **Test & Feedback** browser extension captures screenshots and notes while they do it.
+
+#### What's Free and What Isn't
+
+| Access level | What you can do |
+|---|---|
+| **Stakeholder**, free | Exploratory testing with the Test & Feedback extension |
+| **Basic**, first 5 free | Also add and run simple tests **from a card on the board** ✅ |
+| **Basic + Test Plans**, $52 a month 💳 | Also create and manage your own test plans, suites and configurations |
+
+The middle row is a nice surprise, because it's the licence you already have. Let's use it.
+
+#### Hands-On: Turn Acceptance Criteria Into Tests ✅
+
+1. **Boards → Boards**, at the **Stories** level. Find the card **I want to claim training costs**. **✅**
+2. Open the card's **…** menu and select **Add test**. Type `A training claim of 250 is approved` and press **Enter**. Then type `A training claim of 400 is rejected` and press **Enter**. **✅**
+
+    Look where those came from. They're the **acceptance criteria** you wrote in Part 8. Good criteria turn into tests almost word for word. If you can't turn one into a test, it was too vague.
+
+3. Select the first test to open it. Under **Steps**, add one step: **✅**
+
+    | Action | Expected result |
+    |---|---|
+    | `Check a training claim of 250` | `The answer says approved: true` |
+
+4. **Save and close**. Do the same for the second one, with 400 and `The answer says approved: false`. **✅**
+5. Look at the card. It has a small test icon with a count. **Now the story says what's wanted, and how we'll know it works.** **✅**
+
+We can't run them yet, because the app doesn't exist. **Tomorrow, Priya runs both of them before the code goes in.**
+
+!!! note "Azure DevOps made a test plan for you"
+    When you add a test from a card, Azure Boards quietly creates a test plan and a suite to hold it. You didn't need the paid licence for that. You'd need it to create and organise plans yourself.
+
+#### Do You Need the Full Product? 💳
+
+For this course, and for many small teams, no. Where it earns its price is a team with **dedicated testers**, or an industry such as **banking or healthcare**, where you have to prove to an auditor who tested what, when, and what happened.
+
+!!! danger "The free trial can turn into a bill"
+    There's a **30-day free trial** of the full product, and it's a fair way to look around. But you give the *Basic + Test Plans* licence to a person, and **when the trial ends, you're charged for everyone who still has it.** You linked billing today, so this applies to you.
+
+    If you try it, set a reminder, and change everybody back to **Basic** in **Organization settings → Users** before day 30.
+
+---
+
+### Part 12 — Queries and Dashboards
 
 #### Hands-On: A Query ✅
 
@@ -520,7 +595,7 @@ You'll come back here on Day 23 and add a widget that shows whether the build is
 
 ---
 
-### Part 12 — The Wiki
+### Part 13 — The Wiki
 
 Every team has knowledge that lives in one person's head: how to set up a laptop, why that decision was made, who to call at 3am. The **wiki** is where it goes instead.
 
@@ -551,7 +626,7 @@ Those three rules aren't there for show. Tomorrow we make Azure DevOps **enforce
 
 ---
 
-### Part 13 — Securing the Organization
+### Part 14 — Securing the Organization
 
 Before any code goes in here, spend three minutes on the locks.
 
@@ -573,7 +648,7 @@ Three rules:
 
 ---
 
-### Part 14 — Interview and Exam Quick Reference
+### Part 15 — Interview and Exam Quick Reference
 
 | If you're asked… | The answer is… |
 |---|---|
@@ -593,6 +668,9 @@ Three rules:
 | "Area path or iteration path?" | **Where** or which team, and **when** or which sprint |
 | "Sprint or Kanban?" | Sprint: **fixed time box**. Kanban: **continuous flow with WIP limits** |
 | "What does a WIP limit do?" | Exposes bottlenecks. In Azure Boards it **warns**, it doesn't block |
+| "What is Azure Test Plans for?" | Organising **manual** and exploratory testing: plans, suites, cases and runs. Pipelines handle **automated** tests |
+| "Test plan, suite or case?" | Plan: the testing for a **sprint or release**. Suite: a **group** of cases. Case: **steps with expected results** |
+| "Do I need the paid licence to test by hand?" | To **create plans and suites**, yes: Basic + Test Plans. **Basic** can add and run tests from a **board card** |
 | "Story points or hours?" | Points compare **story size** over many sprints. Hours track **tasks** inside one |
 
 ---
@@ -619,6 +697,8 @@ We started with a question: could anybody else rebuild, explain or continue what
 **You checked the pipeline grant,** which is the step that catches out almost everyone who follows an older tutorial.
 
 **And you planned real work.** An epic, two features and five user stories, with acceptance criteria and a sprint with dates. That isn't practice data. It's exactly what we build next.
+
+**You wrote the tests before the code.** Two manual tests are sitting on the training story, taken straight from its acceptance criteria.
 
 ### What's Next
 
