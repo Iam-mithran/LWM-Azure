@@ -1,4 +1,4 @@
-# Day 22 — Azure Pipelines — CI (Continuous Integration)
+# Day 23 — Azure Pipelines — CI (Continuous Integration)
 
 > Phase 6 — Azure DevOps
 
@@ -17,7 +17,7 @@ Build an automated CI pipeline that runs on every code push — compile, test, a
   - **Stages**: major phases (Build, Test, Deploy) — optional grouping
   - **Jobs**: a unit of work that runs on one agent; stages contain jobs
   - **Steps**: individual actions within a job — a step is either a script or a Task
-  - **Tasks**: pre-built actions (e.g., NodeTool@0, DotNetCoreCLI@2, PublishBuildArtifacts@1)
+  - **Tasks**: pre-built actions (e.g., UseNode@1, DotNetCoreCLI@2, PublishPipelineArtifact@1)
 - Microsoft-hosted agents: virtual machines provisioned and managed by Microsoft for each pipeline run — pay per minute, or use the free 1,800 min/month
 - Self-hosted agents: your own VMs or containers that you register with Azure DevOps — useful for custom software, faster builds, or private network access
 - Common pipeline steps: checkout source code → install runtime → install dependencies → run tests → publish artifacts
@@ -28,11 +28,11 @@ Build an automated CI pipeline that runs on every code push — compile, test, a
 ## Hands-On Demo
 
 **Account Requirements:** All steps below are free tier — **but only if the Microsoft-hosted parallelism
-grant was enabled back on Day 20.**
+grant was enabled back on Day 21.**
 
 !!! danger "Verify this before recording, and make the student verify it too"
     The free grant is **one Microsoft-hosted job, 1,800 minutes/month, with a 60-minute cap per job** —
-    and it is **not** granted automatically to a new organization. If Day 20's billing-linking step was
+    and it is **not** granted automatically to a new organization. If Day 21's billing-linking step was
     skipped, every pipeline in this day fails immediately with:
 
     ```text

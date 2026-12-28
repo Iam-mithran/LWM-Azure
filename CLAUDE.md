@@ -59,10 +59,11 @@ Every day's script must follow this structure:
 | 3 | 9–15 | Networking |
 | 4 | 16 | Databases |
 | 5 | 17–19 | Identity, Security + Monitoring |
-| 6 | 20–24 | Azure DevOps |
-| 7 | 25–26 | Infrastructure as Code |
-| 8 | 27–29 | Containers + AKS |
-| 9 | 30–31 | Capstone Project |
+| 9 (Part 1) | 20 | Capstone Part 1 — three-tier build (covers Phases 1–5) |
+| 6 | 21–25 | Azure DevOps |
+| 7 | 26–27 | Infrastructure as Code |
+| 8 | 28–30 | Containers + AKS |
+| 9 (Part 2) | 31 | Capstone Part 2 — DevOps + IaC |
 | Optional | 32–34 | Bonus: Cosmos DB, Azure Functions, API Management |
 
 `course_outline.md` is the authority on day numbering — this table is a summary. The course is **31 days + 3 optional bonus days**. Full day details (goals, key topics, demo steps) are in `days/*.md`.

@@ -1,4 +1,4 @@
-# Day 26 — Terraform on Azure
+# Day 27 — Terraform on Azure
 
 > Phase 7 — Infrastructure as Code (IaC)
 

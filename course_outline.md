@@ -45,10 +45,11 @@
 | Phase 3 | Day 9 – Day 15 | Networking |
 | Phase 4 | Day 16 | Databases |
 | Phase 5 | Day 17 – Day 19 | Identity, Security + Monitoring |
-| Phase 6 | Day 20 – Day 24 | Azure DevOps |
-| Phase 7 | Day 25 – Day 26 | Infrastructure as Code (IaC) |
-| Phase 8 | Day 27 – Day 29 | Containers + AKS |
-| Phase 9 | Day 30 – Day 31 | Capstone Project |
+| Phase 9, Part 1 | Day 20 | Capstone Part 1 — three-tier build, covering Phases 1–5 |
+| Phase 6 | Day 21 – Day 25 | Azure DevOps |
+| Phase 7 | Day 26 – Day 27 | Infrastructure as Code (IaC) |
+| Phase 8 | Day 28 – Day 30 | Containers + AKS |
+| Phase 9, Part 2 | Day 31 | Capstone Part 2 — DevOps + IaC |
 | Optional | Day 32 – Day 34 | Bonus — Cosmos DB, Azure Functions & Serverless, API Management |
 
 ---
@@ -112,36 +113,43 @@
 >
 > **Day 18 is Key Vault, not Key Vault + Security Center.** The source file `days/key_vault.md` originally gave Microsoft Defender for Cloud and Sentinel equal billing. Key Vault is the hands-on core (Parts 1–13); **Defender for Cloud and Sentinel get one concept-level closing part**, with the free Secure Score as the only lab step. Defender is subscription-wide posture tooling that sits more naturally beside Day 19, and Sentinel is consumption-priced so it can never be a student lab. Same beginner scope as Day 17 — 14 parts, ~12,000 words, every hands-on step free or rounding to zero.
 
+### Capstone Part 1 (Phase 9, moved up)
+
+| Day | Title | Key Services | Tier |
+|-----|-------|-------------|------|
+| Day 20 | Capstone: Build a Complete Three-Tier Application | VNet, NSGs, Private Endpoint, NAT Gateway, Load Balancer, VMs, App Service, Azure SQL, Key Vault, Monitor | ✅ / 💳 |
+
+> **The capstone moved from Day 30 to Day 20** because it uses only Phases 1–5. Everything after it moved along by one. The total is still 31 days + 3 bonus.
+
 ### Phase 6 — Azure DevOps
 
 | Day | Title | Key Services | Tier |
 |-----|-------|-------------|------|
-| Day 20 | Azure DevOps Introduction | Organizations, Projects, Boards, Agile workflow | ✅ |
-| Day 21 | Azure Repos | Git repos, Branches, Pull Requests, Branch policies | ✅ |
-| Day 22 | Azure Pipelines — CI | Build pipelines, YAML, triggers, agents, artifacts | ✅ |
-| Day 23 | Azure Pipelines — CD | Release pipelines, deployment gates, environments, approvals | ✅ |
-| Day 24 | Azure Artifacts | Feed creation, npm/NuGet packages, upstream sources | ✅ |
+| Day 21 | Azure DevOps Introduction | Organizations, Projects, Boards, Agile workflow | ✅ |
+| Day 22 | Azure Repos | Git repos, Branches, Pull Requests, Branch policies | ✅ |
+| Day 23 | Azure Pipelines — CI | YAML pipelines, triggers, hosted & self-hosted agents, tests, build validation, workload identity federation, Key Vault variable groups | ✅ |
+| Day 24 | Azure Pipelines — CD | Multi-stage YAML, environments, approvals & checks, smoke tests, rollback, deployment slots, VM rolling deployments | ✅ / 💳 |
+| Day 25 | Azure Artifacts | Feeds, npm packages, versioning, upstream sources, views, pipeline templates, caching | ✅ |
 
 ### Phase 7 — Infrastructure as Code
 
 | Day | Title | Key Services | Tier |
 |-----|-------|-------------|------|
-| Day 25 | ARM Templates & Bicep | ARM JSON templates, Bicep language, parameters, modules, what-if deployments | ✅ |
-| Day 26 | Terraform on Azure | Terraform CLI, AzureRM provider, state management, plan/apply/destroy | ✅ |
+| Day 26 | ARM Templates & Bicep | ARM JSON templates, Bicep language, parameters, modules, what-if deployments | ✅ |
+| Day 27 | Terraform on Azure | Terraform CLI, AzureRM provider, state management, plan/apply/destroy | ✅ |
 
 ### Phase 8 — Containers + AKS
 
 | Day | Title | Key Services | Tier |
 |-----|-------|-------------|------|
-| Day 27 | Azure Container Registry & Docker | ACR, Docker images, push/pull, tasks, geo-replication | ✅ / 💳 |
-| Day 28 | AKS Setup | Azure Kubernetes Service, node pools, kubectl, deployments, services | 💳 |
-| Day 29 | AKS Advanced | Ingress, HPA, cluster autoscaler, Azure Monitor for containers, RBAC | 💳 |
+| Day 28 | Azure Container Registry & Docker | ACR, Docker images, push/pull, tasks, geo-replication | ✅ / 💳 |
+| Day 29 | AKS Setup | Azure Kubernetes Service, node pools, kubectl, deployments, services | 💳 |
+| Day 30 | AKS Advanced | Ingress, HPA, cluster autoscaler, Azure Monitor for containers, RBAC | 💳 |
 
-### Phase 9 — Capstone Project
+### Phase 9 — Capstone Part 2
 
 | Day | Title | Key Services | Tier |
 |-----|-------|-------------|------|
-| Day 30 | Capstone Part 1 — Architecture & Build | Multi-tier app: VNet + VM/App Service + SQL Database + Key Vault + Blob Storage | 💳 |
 | Day 31 | Capstone Part 2 — DevOps + IaC | CI/CD pipeline, Bicep/Terraform deployment, monitoring, alerts, cleanup | 💳 |
 
 ### Optional Bonus
@@ -184,13 +192,13 @@ These days sit outside the core 31-day curriculum. They are not required for AZ-
 | Azure CDN | Day 14 |
 | Key Vault | Day 18 |
 | Backup Service (Azure Backup) | Day 5 |
-| ARM Templates | Day 25 |
+| ARM Templates | Day 26 |
 | Azure DNS | Day 13 |
 | VPN Gateway / ExpressRoute | Day 15 |
-| Azure Kubernetes Service | Day 28–29 |
-| Containers / ACR | Day 27 |
-| Azure DevOps | Day 20–24 |
-| Bicep / Terraform | Day 25–26 |
+| Azure Kubernetes Service | Day 29–30 |
+| Containers / ACR | Day 28 |
+| Azure DevOps | Day 21–25 |
+| Bicep / Terraform | Day 26–27 |
 | Cosmos DB | Day 32 (Optional Bonus) |
 | Function App / Serverless | Day 33 (Optional Bonus) |
 | API Management (API Gateway) | Day 34 (Optional Bonus) |
@@ -213,4 +221,4 @@ When starting a new session to write course content:
 
 ---
 
-*Last updated: August 2026 | LearnWithMithran | Azure Cloud + Azure DevOps Course*
+*Last updated: December 2026 | LearnWithMithran | Azure Cloud + Azure DevOps Course*

@@ -27,6 +27,33 @@
 | Day 17 | Microsoft Entra ID & Azure RBAC (merged) | `docs/day17_entra_id_rbac.md` |
 | Day 18 | Azure Key Vault | `docs/day18_key_vault.md` |
 | Day 19 | Azure Monitor, Log Analytics & Alerts | `docs/day19_azure_monitor.md` |
+| Day 20 | Capstone: Build a Complete Three-Tier Application | `docs/day20_capstone.md` |
+
+## Written, Ready to Record 🎬
+
+| Day | Topic | File |
+|-----|-------|------|
+| Day 21 | Azure DevOps Introduction: Organizations, Projects & Boards | `docs/day21_azure_devops_intro.md` |
+| Day 22 | Azure Repos: Git, Pull Requests & Branch Policies | `docs/day22_azure_repos.md` |
+| Day 23 | Azure Pipelines: Continuous Integration | `docs/day23_pipelines_ci.md` |
+| Day 24 | Azure Pipelines: Continuous Deployment | `docs/day24_pipelines_cd.md` |
+| Day 25 | Azure Artifacts: Packages, Templates & Finishing the Phase | `docs/day25_azure_artifacts.md` |
+
+---
+
+## ⚠️ Structure Change — Capstone Moved to Day 20
+
+The capstone uses only Phases 1–5, so it was recorded as Day 20. Everything from Azure DevOps to AKS moved along by one, and Day 31 becomes Capstone Part 2. The total is unchanged.
+
+| Before | Now | Topic |
+|-----|-----|-------|
+| Day 30 | **Day 20** | Capstone Part 1 |
+| Day 20–24 | **Day 21–25** | Azure DevOps |
+| Day 25–26 | **Day 26–27** | IaC (Bicep, Terraform) |
+| Day 27–29 | **Day 28–30** | Containers + AKS |
+| Day 31 | Day 31 | Capstone Part 2 |
+
+The written scripts for Days 16–19 now use the new numbers. The recorded videos still say the old ones (for example "Day 22" for Pipelines), and Day 21 explains the shift to viewers.
 
 ---
 
@@ -65,39 +92,40 @@ Phases 3 and 4 are fully recorded (Days 9–16), and Day 17 (Entra ID + RBAC) is
 | ~~Day 18~~ | ~~Azure Key Vault~~ — **written** | `key_vault.md` | Day 17 |
 | ~~Day 19~~ | ~~Azure Monitor & Alerts~~ — **written** | `azure_monitor.md` | None |
 
-**Phase 5 is complete.** Days 17–19 are written. Phase 6 (Azure DevOps) is next.
+**Phase 5 is complete.** Days 17–19 and the Day 20 capstone are recorded.
 
 ### Phase 6 — Azure DevOps
 
 | Day | Topic | File | Depends On |
 |-----|-------|------|------------|
-| Day 20 | Azure DevOps Introduction | `devops_intro.md` | None |
-| Day 21 | Azure Repos | `azure_repos.md` | DevOps Intro |
-| Day 22 | Pipelines: CI | `pipelines_ci.md` | Azure Repos |
-| Day 23 | Pipelines: CD | `pipelines_cd.md` | Pipelines CI |
-| Day 24 | Azure Artifacts | `artifacts.md` | DevOps Intro |
+| ~~Day 21~~ | ~~Azure DevOps Introduction~~ — **written** | `devops_intro.md` | None |
+| ~~Day 22~~ | ~~Azure Repos~~ — **written** | `azure_repos.md` | Day 21 |
+| ~~Day 23~~ | ~~Pipelines: CI~~ — **written** | `pipelines_ci.md` | Day 22 |
+| ~~Day 24~~ | ~~Pipelines: CD~~ — **written** | `pipelines_cd.md` | Day 23 |
+| ~~Day 25~~ | ~~Azure Artifacts~~ — **written** | `artifacts.md` | Day 24 |
+
+**Record Phase 6 in order.** One app runs through all five days, and `rg-lwm-devops` stays alive from Day 23 to the Day 25 cleanup.
 
 ### Phase 7 — Infrastructure as Code
 
 | Day | Topic | File | Depends On |
 |-----|-------|------|------------|
-| Day 25 | ARM Templates & Bicep | `arm_bicep.md` | Phases 1–4 recommended (so demos have services to deploy) |
-| Day 26 | Terraform on Azure | `terraform.md` | ARM & Bicep |
+| Day 26 | ARM Templates & Bicep | `arm_bicep.md` | Phases 1–4 recommended (so demos have services to deploy) |
+| Day 27 | Terraform on Azure | `terraform.md` | ARM & Bicep |
 
 ### Phase 8 — Containers & AKS
 
 | Day | Topic | File | Depends On |
 |-----|-------|------|------------|
-| Day 27 | ACR & Docker | `acr_docker.md` | None |
-| Day 28 | AKS Setup | `aks_setup.md` | ACR & Docker |
-| Day 29 | AKS Advanced | `aks_advanced.md` | AKS Setup |
+| Day 28 | ACR & Docker | `acr_docker.md` | None |
+| Day 29 | AKS Setup | `aks_setup.md` | ACR & Docker |
+| Day 30 | AKS Advanced | `aks_advanced.md` | AKS Setup |
 
-### Phase 9 — Capstone Project
+### Phase 9 — Capstone Part 2
 
 | Day | Topic | File | Depends On |
 |-----|-------|------|------------|
-| Day 30 | Capstone Part 1 | `capstone_part1.md` | Phases 1–6 |
-| Day 31 | Capstone Part 2 | `capstone_part2.md` | Capstone Part 1 |
+| Day 31 | Capstone Part 2 | `capstone_part2.md` | Day 20, Phases 6–7 |
 
 ### Optional Bonus
 
@@ -113,19 +141,16 @@ Record these after Day 31 — no main-course day depends on them.
 
 ## What's Next to Record
 
-**Day 20 — Azure DevOps Introduction** (`days/devops_intro.md`) — next up. **Phase 5 is complete** (Days 17–19 written), and Day 20 starts Phase 6.
+**Day 21 — Azure DevOps Introduction** (`docs/day21_azure_devops_intro.md`). All five Phase 6 scripts are written. **Next to write: Day 26 — ARM Templates & Bicep** (`days/arm_bicep.md`).
 
-This is the biggest tonal shift in the course: nineteen days of portal clicking, and Phase 6 is where that stops. Day 19's closing section already sets this up explicitly — *"you can't automate what you don't understand"* — so open on that rather than re-justifying it.
+**Before recording Day 21**, check that your own organization shows a free Microsoft-hosted job under *Organization settings → Pipelines → Parallel jobs*. If it shows 0, sort that out before Day 23.
 
-### What Phase 5 hands forward
+### What Phase 6 hands forward
 
-Three things are now fully established and should be **used, not re-taught**, when Pipelines arrives on Days 22–23:
-
-- **Service principal + federated credential.** Day 17 Part 5 registers an app, creates a secret, and explicitly shows the **Federated credentials** tab with the *GitHub Actions* / *Kubernetes* scenarios, saying "bookmark this for Day 22." Day 22 owes that payoff — a pipeline that authenticates to Azure with **no stored secret**.
-- **Key Vault + variable groups.** Day 18 Part 10 builds managed identity → data-plane role → reference, and Part 10's closing tip names **Azure DevOps variable groups linked to a vault** as "the same shape, that's Day 22."
-- **Azure Monitor.** Day 19's closing section promises both of the above by name. Deployments should emit telemetry somewhere the student already knows how to query.
-
-Nothing is carried forward as a live resource: every day's resources are deleted after recording, and the Day 20 capstone builds its SQL server, database and everything else from scratch.
+- **Kept after Day 25's cleanup:** the organization, the `LWM-Expenses` project, the repositories `expenses-web`, `expense-rules` and `pipeline-templates`, and the feed `lwm-packages`. All free.
+- **Deleted:** `rg-lwm-devops`, the service connection, the variable group and any agent VM. The `expenses-web` pipeline is left **disabled**. Day 31 must create a new service connection and enable it again.
+- **Promises already paid:** the Day 17 federated credential and the Day 18 Key Vault variable group, both on Day 23.
+- **Day 25 opens Phase 7** by asking whether the resource group could be rebuilt by breakfast. Open Day 26 on that.
 
 ### Standard to hold
 
@@ -149,8 +174,8 @@ Ran the check rather than leaving it as a note. `days/devops_intro.md` and `days
 
 | File | Problem | Resolution |
 |---|---|---|
-| `days/devops_intro.md` | Said the free tier includes *"1 Microsoft-hosted pipeline with 1,800 minutes/month"* as though it arrives with a new org. **It does not.** Microsoft docs: *"you must enable the Microsoft-hosted free tier."* A new org has **zero** hosted parallelism and fails with `No hosted parallelism has been purchased or granted`. Fix is linking billing; if the grant is withheld for anti-abuse reasons, the request form takes **~4–5 business days**. Also missed: **public projects are retired** (no new ones; existing convert to private in 2027), killing the old "go public for free minutes" workaround. | Corrected in the file with a ⚠️ section. **The billing-link step must be Part 1–2 of Day 20, not a Day 22 footnote** — students need days of lead time. |
-| `days/pipelines_ci.md` | Same 1,800-minutes claim, stated as "all steps below are free tier" | Corrected with a `!!! danger` box; Day 22 must open by verifying Parallel jobs shows an available Microsoft-hosted job |
+| `days/devops_intro.md` | Said the free tier includes *"1 Microsoft-hosted pipeline with 1,800 minutes/month"* as though it arrives with a new org. **It does not.** Microsoft docs: *"you must enable the Microsoft-hosted free tier."* A new org has **zero** hosted parallelism and fails with `No hosted parallelism has been purchased or granted`. Fix is linking billing; if the grant is withheld for anti-abuse reasons, the request form takes **~4–5 business days**. Also missed: **public projects are retired** (no new ones; existing convert to private in 2027), killing the old "go public for free minutes" workaround. | Corrected in the file with a ⚠️ section. **The billing-link step belongs in Day 21, not a Day 23 footnote** — students need days of lead time. |
+| `days/pipelines_ci.md` | Same 1,800-minutes claim, stated as "all steps below are free tier" | Corrected with a `!!! danger` box; Day 23 opens by verifying Parallel jobs shows an available Microsoft-hosted job |
 | `days/aks_setup.md` | Said the AKS control plane is managed *"at no charge"* with no tier qualification | Corrected: **free on the Free tier only (no SLA)**; Standard is **/usr/bin/bash.10/cluster/hour (~3/month)**, Premium /usr/bin/bash.60. The demo must select Free explicitly |
 
 **Verified as correct, no change needed:** Cosmos DB free tier (1,000 RU/s + 25 GB, one per subscription, lifetime), Azure Functions Consumption (1M executions/month), Azure Artifacts (2 GB), unlimited private repos, 5 free Basic users.

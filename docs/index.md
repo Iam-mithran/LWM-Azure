@@ -23,10 +23,11 @@ Starting from absolute zero, this course takes you through every major area of A
 | **Phase 3** | Day 9 – 15 | Networking |
 | **Phase 4** | Day 16 | Databases |
 | **Phase 5** | Day 17 – 19 | Identity, Security + Monitoring |
-| **Phase 6** | Day 20 – 24 | Azure DevOps |
-| **Phase 7** | Day 25 – 26 | Infrastructure as Code (Bicep + Terraform) |
-| **Phase 8** | Day 27 – 29 | Containers + AKS |
-| **Phase 9** | Day 30 – 31 | Capstone Project |
+| **Capstone 1** | Day 20 | Build a complete three-tier application (Phases 1–5) |
+| **Phase 6** | Day 21 – 25 | Azure DevOps |
+| **Phase 7** | Day 26 – 27 | Infrastructure as Code (Bicep + Terraform) |
+| **Phase 8** | Day 28 – 30 | Containers + AKS |
+| **Capstone 2** | Day 31 | Automate it: DevOps + IaC |
 | **Optional** | Day 32 – 34 | Bonus: Cosmos DB, Azure Functions, API Management |
 
 ---

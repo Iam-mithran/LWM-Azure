@@ -1,4 +1,4 @@
-# Day 28 — Azure Kubernetes Service (AKS) — Setup & Core Concepts
+# Day 29 — Azure Kubernetes Service (AKS) — Setup & Core Concepts
 
 > Phase 8 — Containers + AKS
 

@@ -30,6 +30,7 @@ plugins:
   - search
 
 markdown_extensions:
+  - sane_lists
   - admonition
   - pymdownx.details
   - pymdownx.superfences:
@@ -67,3 +68,8 @@ nav:
   - "Day 18 — Azure Key Vault": day18_key_vault.md
   - "Day 19 — Azure Monitor, Log Analytics & Alerts": day19_azure_monitor.md
   - "Day 20 — Capstone: Build a Complete Three-Tier Application": day20_capstone.md
+  - "Day 21 — Azure DevOps Introduction: Organizations, Projects & Boards": day21_azure_devops_intro.md
+  - "Day 22 — Azure Repos: Git, Pull Requests & Branch Policies": day22_azure_repos.md
+  - "Day 23 — Azure Pipelines: Continuous Integration (CI)": day23_pipelines_ci.md
+  - "Day 24 — Azure Pipelines: Continuous Deployment (CD)": day24_pipelines_cd.md
+  - "Day 25 — Azure Artifacts: Packages, Templates & Finishing the Phase": day25_azure_artifacts.md

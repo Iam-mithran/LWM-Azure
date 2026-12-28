@@ -1,4 +1,4 @@
-# Day 24 — Azure Artifacts & Pipeline Best Practices
+# Day 25 — Azure Artifacts & Pipeline Best Practices
 
 > Phase 6 — Azure DevOps
 

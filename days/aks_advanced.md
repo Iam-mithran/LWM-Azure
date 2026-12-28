@@ -1,4 +1,4 @@
-# Day 29 — AKS Advanced — Scaling, Ingress & CI/CD Integration
+# Day 30 — AKS Advanced — Scaling, Ingress & CI/CD Integration
 
 > Phase 8 — Containers + AKS
 
@@ -29,7 +29,7 @@ Scale AKS workloads automatically and wire up a full Azure DevOps CI/CD pipeline
 
 ## Hands-On Demo
 
-**Account Requirements:** All steps require a running AKS cluster (paid — continuation from Day 25). Instructor demo throughout; students follow along with free trial credits.
+**Account Requirements:** All steps require a running AKS cluster (paid — continuation from Day 29). Instructor demo throughout; students follow along with free trial credits.
 
 - 💳 Enable Cluster Autoscaler on the AKS node pool (min 1, max 3 nodes)
 - 💳 Apply an HPA manifest for the sample app (scale when CPU > 50%)

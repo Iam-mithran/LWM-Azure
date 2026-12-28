@@ -1,4 +1,4 @@
-# Day 25 — ARM Templates & Bicep
+# Day 26 — ARM Templates & Bicep
 
 > Phase 7 — Infrastructure as Code (IaC)
 

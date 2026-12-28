@@ -1,4 +1,4 @@
-# Day 27 — Azure Container Registry (ACR) & Docker on Azure
+# Day 28 — Azure Container Registry (ACR) & Docker on Azure
 
 > Phase 8 — Containers + AKS
 

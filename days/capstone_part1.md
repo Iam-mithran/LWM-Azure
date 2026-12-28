@@ -26,19 +26,15 @@ application, and **stopping halfway through would leave them with an app that do
 - **Built entirely from scratch.** Nothing from earlier days is reused — the SQL server and database
   are created fresh inside `rg-lwm-capstone`, so one resource-group delete removes the whole system.
 
-## Numbering — Unresolved, Deliberately
+## Numbering — Resolved December 2026
 
-This day is **Day 20**. The rest of the course is **not yet renumbered** and this file does not assume
-an answer:
+This day is **Day 20**, recorded and published. Azure DevOps is Days 21–25, IaC is Days 26–27,
+Containers and AKS are Days 28–30, and **Day 31 is Capstone Part 2**. `course_outline.md` and
+`recording_plan.md` match.
 
-- `course_outline.md` and `recording_plan.md` still show Day 20 as *Azure DevOps Introduction*, and
-  the capstone at Days 30–31. Both need updating once the numbering is settled.
-- **`capstone_part2.md` has not been reworked.** It still describes CI/CD, Bicep/Terraform and AKS
-  against the old numbering. Now that the whole three-tier build fits in this one video, the natural
-  job for that file is **the end-of-course video that automates this same app** — a pipeline that
-  deploys it and a Bicep/Terraform template that recreates it — once DevOps and IaC have been taught.
-  That is a recommendation, not a decision.
-- **Do not renumber anything downstream until that call is made.**
+- **`capstone_part2.md` has not been reworked.** It still describes an AKS-based app. The natural job
+  for that file is **the end-of-course video that automates this same app**: a pipeline that deploys
+  it, and a Bicep/Terraform template that recreates it. That is a recommendation, not a decision.
 
 ## Scope Rules for This Day
 

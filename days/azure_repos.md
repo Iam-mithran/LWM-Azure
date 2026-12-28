@@ -1,4 +1,4 @@
-# Day 21 — Azure Repos — Git Version Control in Azure DevOps
+# Day 22 — Azure Repos — Git Version Control in Azure DevOps
 
 > Phase 6 — Azure DevOps
 

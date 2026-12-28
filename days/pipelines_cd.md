@@ -1,4 +1,4 @@
-# Day 23 — Azure Pipelines — CD (Continuous Delivery/Deployment)
+# Day 24 — Azure Pipelines — CD (Continuous Delivery/Deployment)
 
 > Phase 6 — Azure DevOps
 
@@ -19,7 +19,7 @@ Extend the CI pipeline with automated deployment to Azure — with approval gate
 - Deployment jobs: a special job type in YAML that records deployment history and supports rollback
 - Approvals and gates: require a specific person or group to manually approve before a stage proceeds — essential before production
 - Deploying to Azure App Service from a pipeline: use the `AzureWebApp@1` task with a Service Connection
-- Deploying to Azure VM: use a Deployment Group — register VMs as targets and push updates to them from the pipeline
+- Deploying to Azure VM: in YAML, use an **environment with virtual machine resources** and the rolling strategy (Deployment Groups are the classic-pipeline equivalent and don't work in YAML)
 - Rollback strategies: re-run a previous deployment, use deployment slots (swap back), or use Terraform to restore known state
 - Multi-stage YAML pipeline: combine CI and CD in a single `azure-pipelines.yml` file with multiple stages
 
@@ -27,7 +27,7 @@ Extend the CI pipeline with automated deployment to Azure — with approval gate
 
 **Account Requirements:** Basic deployment to a Free-tier App Service is free. Deployment slots require an App Service Standard plan (paid) — instructor will demonstrate those steps.
 
-- ✅ Extend the Day 19 YAML pipeline with a Deploy stage
+- ✅ Extend the Day 23 YAML pipeline with a Deploy stage
 - ✅ Deploy to Azure App Service using the AzureWebApp@1 task (Free or Basic plan)
 - ✅ Add a manual approval gate on the Production environment
 - 💳 Deploy to a staging slot and swap to production (App Service Standard plan required — instructor demo; students on Free/Basic plan can deploy directly to the production slot instead)

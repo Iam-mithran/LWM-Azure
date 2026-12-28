@@ -41,7 +41,7 @@ Complete the capstone with a full CI/CD pipeline, production monitoring, and a l
 
 ## Hands-On Demo
 
-**Account Requirements:** Continuation of the paid capstone infrastructure from Day 27. Instructor demo throughout.
+**Account Requirements:** Continuation of the paid capstone infrastructure from Day 20. Instructor demo throughout.
 
 - 💳 Trigger the full CI/CD pipeline end-to-end — watch it build, test, deploy, and wait for approval
 - 💳 Show the live 3-tier application running: browser → App Service → AKS API → Azure SQL
