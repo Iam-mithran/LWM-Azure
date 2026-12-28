@@ -209,23 +209,23 @@ This VM is the real thing our DNS record is going to point at — once it's up, 
 
 1. Search for **Virtual machines** → **+ Create** → **Azure virtual machine**.
 2. Fill in:
-   - **Resource group:** `rg-day13-demo`
-   - **VM name:** `vm-web-day13`
-   - **Region:** East US
-   - **Image:** Ubuntu Server 24.04 LTS
-   - **Size:** Standard_B1s
-   - **Authentication:** SSH public key (or password)
-   - **Public inbound ports:** Allow selected ports → **SSH (22)**, **HTTP (80)**
+    - **Resource group:** `rg-day13-demo`
+    - **VM name:** `vm-web-day13`
+    - **Region:** East US
+    - **Image:** Ubuntu Server 24.04 LTS
+    - **Size:** Standard_B1s
+    - **Authentication:** SSH public key (or password)
+    - **Public inbound ports:** Allow selected ports → **SSH (22)**, **HTTP (80)**
 3. On **Networking**, leave the auto-created VNet/subnet as-is, and confirm **Public IP** is set to **Create new** — this VM needs a real, internet-reachable address for the DNS record to mean anything.
 4. On **Advanced**, scroll to **Custom data** and paste this cloud-init script so nginx is installed and serving the moment the VM boots:
-   ```yaml
-   #cloud-config
-   package_update: true
-   packages:
-     - nginx
-   runcmd:
-     - echo "<h1>Hello from learnwithmithran.com — served by $(hostname)</h1>" > /var/www/html/index.html
-   ```
+    ```yaml
+    #cloud-config
+    package_update: true
+    packages:
+      - nginx
+    runcmd:
+      - echo "<h1>Hello from learnwithmithran.com — served by $(hostname)</h1>" > /var/www/html/index.html
+    ```
 5. **Review + create** → **Create**.
 6. Once deployed, copy the VM's **public IP address** from its Overview page, and browse to `http://<vm-public-ip>` — confirm you see the nginx page *before* touching DNS at all. This isolates "is the server actually working" from "is DNS pointing at it correctly," which is exactly how you'd debug a real outage.
 
@@ -233,9 +233,9 @@ This VM is the real thing our DNS record is going to point at — once it's up, 
 
 1. Search for **DNS zones** → **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-day13-demo`
-   - **Name:** `learnwithmithran.com` *(this is the real domain we'll delegate for real in Step 7 — if you don't own a domain yourself, any name works exactly the same way through Step 6; only the actual registrar delegation needs real ownership)*
-   - **Resource group location:** East US
+    - **Resource group:** `rg-day13-demo`
+    - **Name:** `learnwithmithran.com` *(this is the real domain we'll delegate for real in Step 7 — if you don't own a domain yourself, any name works exactly the same way through Step 6; only the actual registrar delegation needs real ownership)*
+    - **Resource group location:** East US
 3. **Review + create** → **Create**.
 
 Once it's deployed, open the zone. You'll immediately see two records already created for you: an **NS** record listing four Azure-assigned name servers, and an **SOA** record. Note down the four name servers — you'll use them directly in a moment, and again at the registrar later.
@@ -244,10 +244,10 @@ Once it's deployed, open the zone. You'll immediately see two records already cr
 
 1. Click **+ Record set**.
 2. Fill in:
-   - **Name:** `www`
-   - **Type:** A
-   - **TTL:** 3600 (1 hour)
-   - **IP address:** the **real public IP** of `vm-web-day13` from Step 2 — not a placeholder this time
+    - **Name:** `www`
+    - **Type:** A
+    - **TTL:** 3600 (1 hour)
+    - **IP address:** the **real public IP** of `vm-web-day13` from Step 2 — not a placeholder this time
 3. Click **Add**.
 
 **Step 5 — Add a CNAME, MX, and TXT record (same record types as before, illustrative values):**
@@ -262,9 +262,9 @@ Because delegation only matters for the *rest of the internet* finding your zone
 
 1. Open **Cloud Shell** (or any terminal with `nslookup`/`dig`).
 2. Run, substituting one of the four name servers you noted in Step 3:
-   ```
-   nslookup -type=A www.learnwithmithran.com <name-server-from-your-zone>
-   ```
+    ```
+    nslookup -type=A www.learnwithmithran.com <name-server-from-your-zone>
+    ```
 3. You'll get back `vm-web-day13`'s real public IP — proof that Azure is correctly answering for records inside this zone, entirely independent of whether any registrar points at it yet. If you don't actually own the domain you typed in, this is as far as you can take it — and that's fine, you've already proven the exact mechanism a real delegation relies on.
 
 **Step 7 — Delegate at GoDaddy, then watch it resolve for real:**
@@ -334,9 +334,9 @@ This exact problem — "I need one DNS system that correctly answers for Azure P
 
 1. Search for **Virtual networks** → **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-day13-demo`
-   - **Name:** `vnet-day13`
-   - **Region:** East US
+    - **Resource group:** `rg-day13-demo`
+    - **Name:** `vnet-day13`
+    - **Region:** East US
 3. **Next: IP Addresses** → set address space to `10.0.0.0/16`, with a single subnet `subnet-demo` at `10.0.1.0/24`.
 4. **Review + create** → **Create**.
 
@@ -344,12 +344,12 @@ This exact problem — "I need one DNS system that correctly answers for Azure P
 
 1. Search for **Virtual machines** → **+ Create** → **Azure virtual machine**.
 2. Fill in:
-   - **Resource group:** `rg-day13-demo`
-   - **VM name:** `vm-dns-demo`
-   - **Region:** East US
-   - **Image:** Ubuntu Server 24.04 LTS
-   - **Size:** Standard_B1s
-   - **Authentication:** SSH public key (or password)
+    - **Resource group:** `rg-day13-demo`
+    - **VM name:** `vm-dns-demo`
+    - **Region:** East US
+    - **Image:** Ubuntu Server 24.04 LTS
+    - **Size:** Standard_B1s
+    - **Authentication:** SSH public key (or password)
 3. On **Networking**: **Virtual network:** `vnet-day13`, **Subnet:** `subnet-demo`, **Public IP:** Create new (so we can SSH straight in for this demo).
 4. **Review + create** → **Create**.
 
@@ -357,17 +357,17 @@ This exact problem — "I need one DNS system that correctly answers for Azure P
 
 1. Search for **Private DNS zones** → **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-day13-demo`
-   - **Name:** `internal.learnwithmithran.com`
+    - **Resource group:** `rg-day13-demo`
+    - **Name:** `internal.learnwithmithran.com`
 3. **Review + create** → **Create**.
 
 **Step 4 — Link it to `vnet-day13` with autoregistration:**
 
 1. Open `internal.learnwithmithran.com` → **Virtual network links** → **+ Add**.
 2. Fill in:
-   - **Link name:** `link-vnet-day13`
-   - **Virtual network:** `vnet-day13`
-   - **Enable auto registration:** ✅ Yes
+    - **Link name:** `link-vnet-day13`
+    - **Virtual network:** `vnet-day13`
+    - **Enable auto registration:** ✅ Yes
 3. Click **OK**.
 
 Within a minute or two, go back to the zone's **Overview** — you'll see a new **A record** for `vm-dns-demo`, created automatically, with `vm-dns-demo`'s private IP as the value. Nobody typed that in.
@@ -378,28 +378,28 @@ Not everything you want to resolve is a VM Azure auto-registers — sometimes yo
 
 1. Click **+ Record set**.
 2. Fill in:
-   - **Name:** `db`
-   - **Type:** A
-   - **TTL:** 3600
-   - **IP address:** `10.0.2.10` *(a placeholder — nothing is actually listening here, we're only proving the record resolves)*
+    - **Name:** `db`
+    - **Type:** A
+    - **TTL:** 3600
+    - **IP address:** `10.0.2.10` *(a placeholder — nothing is actually listening here, we're only proving the record resolves)*
 3. Click **Add**.
 
 **Step 6 — Verify all three resolution paths from inside the VM:**
 
 1. SSH into `vm-dns-demo`: `ssh azureuser@<vm-dns-demo-public-ip>`.
 2. Run each of these and compare the results:
-   ```
-   nslookup vm-dns-demo.internal.learnwithmithran.com
-   ```
-   Resolves to `vm-dns-demo`'s own private IP — the **autoregistered** record, created with zero manual effort.
-   ```
-   nslookup db.internal.learnwithmithran.com
-   ```
-   Resolves to `10.0.2.10` — the **manual** record you just added.
-   ```
-   nslookup google.com
-   ```
-   Resolves normally to a public IP — proving the same built-in resolver (`168.63.129.16`) is transparently handling both your Private Zone *and* the public internet, with no configuration required on the VM itself.
+    ```
+    nslookup vm-dns-demo.internal.learnwithmithran.com
+    ```
+    Resolves to `vm-dns-demo`'s own private IP — the **autoregistered** record, created with zero manual effort.
+    ```
+    nslookup db.internal.learnwithmithran.com
+    ```
+    Resolves to `10.0.2.10` — the **manual** record you just added.
+    ```
+    nslookup google.com
+    ```
+    Resolves normally to a public IP — proving the same built-in resolver (`168.63.129.16`) is transparently handling both your Private Zone *and* the public internet, with no configuration required on the VM itself.
 
 That's the complete picture: one resolver, three different kinds of answers, and you never touched a DNS setting on the VM.
 

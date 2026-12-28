@@ -167,8 +167,8 @@ If you completed Day 3's VM lab, you should have a VM called `ubuntu-demo-vm01` 
 
 1. In the Azure Portal, search for **Virtual machines** and open `ubuntu-demo-vm01`.
 2. On the **Overview** page, look for two fields:
-   - **Public IP address** — something like `20.84.x.x`. This is globally unique and is how you SSH into the VM from your laptop.
-   - **Private IP address** — something like `10.0.0.4`. Notice this falls inside the `10.0.0.0/8` private range we just covered.
+    - **Public IP address** — something like `20.84.x.x`. This is globally unique and is how you SSH into the VM from your laptop.
+    - **Private IP address** — something like `10.0.0.4`. Notice this falls inside the `10.0.0.0/8` private range we just covered.
 3. Click **Networking** in the left menu. You'll see the network interface attached to the VM, and you can confirm the same private IP listed there.
 
 Take a moment to actually look at those two numbers side by side. The public IP is what the *internet* uses to find this VM. The private IP is what *other resources inside the same VNet* use to find it. They serve completely different purposes, and from Day 10 onward, you'll be designing the address ranges that private IPs like `10.0.0.4` come from.
@@ -330,9 +330,9 @@ You don't actually need to memorize all of this math, because **the Azure Portal
 3. Click **Next: IP Addresses**.
 4. You'll see a default address space already populated: `10.0.0.0/16`, with Azure helpfully showing **"65,536 addresses"** next to it. That number should look familiar — it's exactly what our table above predicted for a `/16`.
 5. Click **+ Add a subnet**. Give it any name, and try changing the **Subnet address range** field:
-   - Set it to a `/24` — Azure will show **256 addresses**.
-   - Change it to a `/28` — Azure recalculates to **16 addresses**.
-   - Try a `/26` — **64 addresses**.
+    - Set it to a `/24` — Azure will show **256 addresses**.
+    - Change it to a `/28` — Azure recalculates to **16 addresses**.
+    - Try a `/26` — **64 addresses**.
 6. Watch how Azure also adjusts the starting address as you change the prefix, snapping to the "block size" boundaries we just discussed.
 7. Once you're done exploring, click **Cancel** (or just navigate away) — we have not created anything, and there's nothing to clean up.
 

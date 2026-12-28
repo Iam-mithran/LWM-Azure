@@ -117,9 +117,9 @@ Before we let VM Scale Sets automate everything, let's build a Load Balancer by 
 
 1. Search for **Resource groups** → **+ Create** → name it `rg-day12-demo`, region **East US** → **Create**.
 2. Search for **Virtual networks** → **+ Create**.
-   - **Resource group:** `rg-day12-demo`
-   - **Name:** `vnet-day12`
-   - **Region:** East US
+    - **Resource group:** `rg-day12-demo`
+    - **Name:** `vnet-day12`
+    - **Region:** East US
 3. **Next: IP Addresses** → set the address space to `10.0.0.0/16`, replace the default subnet with **subnet-app** → `10.0.1.0/24`.
 4. **Review + create** → **Create**.
 
@@ -136,9 +136,9 @@ Our backend VMs in Step 4 get **no public IP** — by design, they should only b
 
 1. Search for **Public IP addresses** → **+ Create** → **Name:** `pip-natgw-day12`, **SKU:** Standard, **Resource group:** `rg-day12-demo`, region East US → **Create**.
 2. Search for **NAT gateways** → **+ Create**.
-   - **Resource group:** `rg-day12-demo`
-   - **Name:** `natgw-day12`
-   - **Region:** East US
+    - **Resource group:** `rg-day12-demo`
+    - **Name:** `natgw-day12`
+    - **Region:** East US
 3. On **Outbound IP** → select `pip-natgw-day12`.
 4. On **Subnet** → **Virtual network:** `vnet-day12`, check **subnet-app**.
 5. **Review + create** → **Create**.
@@ -148,47 +148,47 @@ Our backend VMs in Step 4 get **no public IP** — by design, they should only b
 **Step 4 — Deploy two plain VMs (no public IP — they'll only be reachable through the Load Balancer):**
 
 1. Search for **Virtual machines** → **+ Create** → **Azure virtual machine**.
-   - **Resource group:** `rg-day12-demo`
-   - **VM name:** `vm-web-1`
-   - **Region:** East US
-   - **Image:** Ubuntu Server 24.04 LTS
-   - **Size:** Standard_B1s
-   - **Authentication:** SSH public key (or password)
+    - **Resource group:** `rg-day12-demo`
+    - **VM name:** `vm-web-1`
+    - **Region:** East US
+    - **Image:** Ubuntu Server 24.04 LTS
+    - **Size:** Standard_B1s
+    - **Authentication:** SSH public key (or password)
 2. On **Networking**: **Virtual network:** `vnet-day12`, **Subnet:** `subnet-app`, **Public IP:** **None** (these VMs will only be reachable through the Load Balancer we're about to build), **NIC network security group:** None.
 3. On **Advanced**, scroll to **Custom data** and paste this cloud-init script so the VM is web-serving the moment it boots:
-   ```yaml
-   #cloud-config
-   package_update: true
-   packages:
-     - nginx
-   runcmd:
-     - echo "Hello from $(hostname)" > /var/www/html/index.html
-   ```
+    ```yaml
+    #cloud-config
+    package_update: true
+    packages:
+      - nginx
+    runcmd:
+      - echo "Hello from $(hostname)" > /var/www/html/index.html
+    ```
 4. **Review + create** → **Create**.
 5. Repeat for a second VM named `vm-web-2` — same settings, same custom data (its `$(hostname)` will print `vm-web-2` instead, so you can tell them apart later).
 
 **Step 5 — Build the Standard Load Balancer:**
 
 1. Search for **Load balancers** → **+ Create**.
-   - **Resource group:** `rg-day12-demo`
-   - **Name:** `lb-day12`
-   - **Region:** East US
-   - **SKU:** Standard
-   - **Type:** Public
+    - **Resource group:** `rg-day12-demo`
+    - **Name:** `lb-day12`
+    - **Region:** East US
+    - **SKU:** Standard
+    - **Type:** Public
 2. On **Frontend IP configuration** → **+ Add a frontend IP**:
-   - **Name:** `fe-day12`
-   - **Public IP address:** Create new → name `pip-lb-day12`, SKU Standard
+    - **Name:** `fe-day12`
+    - **Public IP address:** Create new → name `pip-lb-day12`, SKU Standard
 3. On **Backend pools** → **+ Add a backend pool**:
-   - **Name:** `bep-day12`
-   - **Virtual network:** `vnet-day12`
-   - Under **IP version: IPv4**, click **+ Add** and select both `vm-web-1` and `vm-web-2`
+    - **Name:** `bep-day12`
+    - **Virtual network:** `vnet-day12`
+    - Under **IP version: IPv4**, click **+ Add** and select both `vm-web-1` and `vm-web-2`
 4. On **Inbound rules** → **+ Add a load balancing rule**:
-   - **Name:** `lbr-http`
-   - **Frontend IP address:** `fe-day12`
-   - **Backend pool:** `bep-day12`
-   - **Health probe:** click **Create new** → **Name:** `probe-http`, **Protocol:** HTTP, **Path:** `/`, **Port:** 80, **Interval:** 5 seconds
-   - **Port:** 80 → **Backend port:** 80
-   - **Session persistence:** None
+    - **Name:** `lbr-http`
+    - **Frontend IP address:** `fe-day12`
+    - **Backend pool:** `bep-day12`
+    - **Health probe:** click **Create new** → **Name:** `probe-http`, **Protocol:** HTTP, **Path:** `/`, **Port:** 80, **Interval:** 5 seconds
+    - **Port:** 80 → **Backend port:** 80
+    - **Session persistence:** None
 5. **Review + create** → **Create**.
 
 **Step 6 — Add an inbound NAT rule to reach `vm-web-2` directly:**
@@ -280,35 +280,35 @@ We'll build this as its own self-contained VMSS, with Azure creating a fresh Sta
 **Step 1 — Create the Scale Set:**
 
 1. Search for **Virtual machine scale sets** → **+ Create**.
-   - **Resource group:** `rg-day12-demo`
-   - **Scale set name:** `vmss-day12`
-   - **Region:** East US
-   - **Orchestration mode:** Uniform
-   - **Image:** Ubuntu Server 24.04 LTS
-   - **Size:** Standard_B1s
-   - **Authentication:** SSH public key
+    - **Resource group:** `rg-day12-demo`
+    - **Scale set name:** `vmss-day12`
+    - **Region:** East US
+    - **Orchestration mode:** Uniform
+    - **Image:** Ubuntu Server 24.04 LTS
+    - **Size:** Standard_B1s
+    - **Authentication:** SSH public key
 2. On **Instance count**, set:
-   - **Initial instance count:** 2
+    - **Initial instance count:** 2
 3. On **Disks**, leave defaults.
 4. On **Networking**:
-   - **Virtual network:** `vnet-day12`
-   - **Subnet:** `subnet-app`
-   - **Load balancing options:** Azure load balancer
-   - **Select a load balancer:** Create new → **Name:** `lb-vmss-day12`, **Type:** Public, **SKU:** Standard
-   - **Backend pool:** Create new → `bep-vmss-day12`
-   - **Health probe:** Create new → **Protocol:** HTTP, **Port:** 80, **Path:** `/`
+    - **Virtual network:** `vnet-day12`
+    - **Subnet:** `subnet-app`
+    - **Load balancing options:** Azure load balancer
+    - **Select a load balancer:** Create new → **Name:** `lb-vmss-day12`, **Type:** Public, **SKU:** Standard
+    - **Backend pool:** Create new → `bep-vmss-day12`
+    - **Health probe:** Create new → **Protocol:** HTTP, **Port:** 80, **Path:** `/`
 5. On **Scaling**:
-   - **Scaling policy:** leave **Manual** for now — we'll add a custom autoscale rule in Step 3
-   - **Minimum/maximum instances:** Minimum `2`, Maximum `5`
+    - **Scaling policy:** leave **Manual** for now — we'll add a custom autoscale rule in Step 3
+    - **Minimum/maximum instances:** Minimum `2`, Maximum `5`
 6. On **Advanced** → **Custom data**, paste the same cloud-init script from Part 1:
-   ```yaml
-   #cloud-config
-   package_update: true
-   packages:
-     - nginx
-   runcmd:
-     - echo "Hello from $(hostname)" > /var/www/html/index.html
-   ```
+    ```yaml
+    #cloud-config
+    package_update: true
+    packages:
+      - nginx
+    runcmd:
+      - echo "Hello from $(hostname)" > /var/www/html/index.html
+    ```
 7. **Review + create** → **Create**.
 
 **Step 2 — Verify traffic distribution:**
@@ -321,13 +321,13 @@ We'll build this as its own self-contained VMSS, with Azure creating a fresh Sta
 1. Go to `vmss-day12` → **Scaling** (under **Settings**).
 2. Switch from **Manual scale** to **Custom autoscale**.
 3. Under the default scale condition, click **+ Add a rule**:
-   - **Metric name:** Percentage CPU
-   - **Operator:** Greater than, **Threshold:** 70, **Duration:** 5 minutes
-   - **Action:** Increase count by 1
+    - **Metric name:** Percentage CPU
+    - **Operator:** Greater than, **Threshold:** 70, **Duration:** 5 minutes
+    - **Action:** Increase count by 1
 4. Add a second rule:
-   - **Metric name:** Percentage CPU
-   - **Operator:** Less than, **Threshold:** 30, **Duration:** 10 minutes
-   - **Action:** Decrease count by 1
+    - **Metric name:** Percentage CPU
+    - **Operator:** Less than, **Threshold:** 30, **Duration:** 10 minutes
+    - **Action:** Decrease count by 1
 5. Set **Instance limits**: **Minimum:** 2, **Maximum:** 5, **Default:** 2.
 6. **Save**.
 
@@ -418,10 +418,10 @@ We'll point this gateway at two backend pools, each serving different content, a
 Application Gateway requires its own **dedicated subnet** — it can't share `subnet-app` with the VMs or VMSS. And the Standard_v2 SKU has a hard platform requirement for **outbound internet access from that subnet** just to provision and run at all — this isn't an NSG nuance, it's how the gateway talks to Azure's control plane. With private subnets now the default, a freshly created subnet has no outbound path unless we grant one, same as Part 1.
 
 1. Search for **Virtual networks** → `vnet-day12` → **Subnets** → **+ Subnet**.
-   - **Name:** `subnet-appgw`
-   - **Subnet address range:** `10.0.3.0/24`
-   - Leave **Enable private subnet (no default outbound access)** ticked (it's the default) — we'll fix outbound the same way as Part 1.
-   - **Save**.
+    - **Name:** `subnet-appgw`
+    - **Subnet address range:** `10.0.3.0/24`
+    - Leave **Enable private subnet (no default outbound access)** ticked (it's the default) — we'll fix outbound the same way as Part 1.
+    - **Save**.
 2. Go to `natgw-day12` → **Subnets** → **+ Associate** → select `subnet-appgw` → **Associate**. One NAT Gateway can serve multiple subnets in the same VNet, so there's no need to deploy a second one.
 
 **Step 2 — Reuse `vm-web-1` and `vm-web-2` as two distinct "apps":**
@@ -429,40 +429,40 @@ Application Gateway requires its own **dedicated subnet** — it can't share `su
 To keep this self-contained without deploying more VMs, we'll repurpose the two plain VMs from Part 1 as stand-ins for two different applications.
 
 1. SSH into `vm-web-1` (via the inbound NAT rule pattern from Part 1, or temporarily attach a public IP) and run:
-   ```
-   echo "Welcome to App 1" | sudo tee /var/www/html/index.html
-   ```
+    ```
+    echo "Welcome to App 1" | sudo tee /var/www/html/index.html
+    ```
 2. SSH into `vm-web-2` and run:
-   ```
-   echo "Welcome to App 2" | sudo tee /var/www/html/index.html
-   ```
+    ```
+    echo "Welcome to App 2" | sudo tee /var/www/html/index.html
+    ```
 
 **Step 3 — Create the Application Gateway:**
 
 1. Search for **Application gateways** → **+ Create**.
-   - **Resource group:** `rg-day12-demo`
-   - **Name:** `appgw-day12`
-   - **Region:** East US
-   - **Tier:** Standard V2
-   - **Enable autoscaling:** Yes, **Minimum/Maximum instance count:** 0 / 2
-   - **Virtual network:** `vnet-day12`, **Subnet:** `subnet-appgw` (the dedicated subnet from Step 1 — Application Gateway will refuse any subnet that already has other resources in it)
+    - **Resource group:** `rg-day12-demo`
+    - **Name:** `appgw-day12`
+    - **Region:** East US
+    - **Tier:** Standard V2
+    - **Enable autoscaling:** Yes, **Minimum/Maximum instance count:** 0 / 2
+    - **Virtual network:** `vnet-day12`, **Subnet:** `subnet-appgw` (the dedicated subnet from Step 1 — Application Gateway will refuse any subnet that already has other resources in it)
 2. On **Frontends**: **Frontend IP address type:** Public → Create new → `pip-appgw-day12`, Standard SKU.
 3. On **Backends** → **+ Add a backend pool**:
-   - **Name:** `bep-app1` → add target `vm-web-1`
+    - **Name:** `bep-app1` → add target `vm-web-1`
 4. Add a second backend pool: **Name:** `bep-app2` → add target `vm-web-2`.
 5. On **Configuration**, add a routing rule:
-   - **Listener name:** `listener-day12`, **Frontend IP:** Public, **Protocol:** HTTP, **Port:** 80
-   - **Backend targets:** select `bep-app1` as the default backend pool with a default HTTP setting (**Name:** `http-setting-default`, **Backend port:** 80)
+    - **Listener name:** `listener-day12`, **Frontend IP:** Public, **Protocol:** HTTP, **Port:** 80
+    - **Backend targets:** select `bep-app1` as the default backend pool with a default HTTP setting (**Name:** `http-setting-default`, **Backend port:** 80)
 6. **Review + create** → **Create**. (This takes 10–15 minutes to provision — Application Gateway is a heavier resource than Load Balancer.)
 
 **Step 4 — Add path-based routing:**
 
 1. Once deployed, go to `appgw-day12` → **Rules** → open `rule1` (the routing rule created during setup).
 2. Under **Path-based rules**, click **+ Add multi-target**:
-   - **Path:** `/app2/*`
-   - **Backend target:** `bep-app2`
-   - **HTTP setting:** Create a new setting — **Name:** `http-setting-app2`, **Backend port:** 80
-   - Still inside the new HTTP setting, expand **Additional settings** and set **Override backend path** to `/`
+    - **Path:** `/app2/*`
+    - **Backend target:** `bep-app2`
+    - **HTTP setting:** Create a new setting — **Name:** `http-setting-app2`, **Backend port:** 80
+    - Still inside the new HTTP setting, expand **Additional settings** and set **Override backend path** to `/`
 3. **Save** — the default `/*` path target stays pointed at `bep-app1`, and now `/app2/*` is overridden to `bep-app2`.
 
 > **Why the Override backend path matters:** without it, Application Gateway forwards the full incoming path — `/app2/` — to the backend VM as-is. Nginx then looks for a file at `/var/www/html/app2/`, finds nothing there, and returns a **404 Not Found**. Setting **Override backend path** to `/` tells the gateway to rewrite the path to `/` before forwarding the request, so nginx receives a plain root request and serves `/var/www/html/index.html` correctly. Any time a backend serves content at a different path than what the gateway listener exposes — whether the mismatch is intentional (a path-based rule) or accidental — this is the knob to fix it.

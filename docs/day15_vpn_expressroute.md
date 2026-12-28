@@ -213,25 +213,25 @@ There used to be a dedicated **+ Gateway subnet** button here. It's gone — the
 
 1. Search for **Virtual network gateways** → **+ Create**.
 2. On the **Basics** tab, fill in:
-   - **Name:** `vgw-azure-side`
-   - **Region:** East US (must match the VNet)
-   - **Gateway type:** VPN
-   - **SKU:** VpnGw1AZ
-   - **Generation:** **Generation 1**
-   - **Virtual network:** `vnet-azure-side`
-   - **Subnet:** should auto-populate with the `GatewaySubnet` you just created
+    - **Name:** `vgw-azure-side`
+    - **Region:** East US (must match the VNet)
+    - **Gateway type:** VPN
+    - **SKU:** VpnGw1AZ
+    - **Generation:** **Generation 1**
+    - **Virtual network:** `vnet-azure-side`
+    - **Subnet:** should auto-populate with the `GatewaySubnet` you just created
 
-   > 🛑 **Pause here on camera — this is the gotcha from the SKU table.** If you set **Generation** to Generation 2 first, **VpnGw1AZ disappears from the SKU dropdown**, because VpnGw1AZ only exists in Generation 1. Students will think the portal is broken. Show it happening deliberately: pick Generation 2, watch VpnGw1AZ vanish, switch back to Generation 1, watch it return. Microsoft's own tutorials use **VpnGw2AZ + Generation 2** — that's the more production-typical pairing, and it's what you'd choose if cost weren't a factor. We're on VpnGw1AZ purely because it's the cheapest thing that can do this lab, and we're building two of them.
+    > 🛑 **Pause here on camera — this is the gotcha from the SKU table.** If you set **Generation** to Generation 2 first, **VpnGw1AZ disappears from the SKU dropdown**, because VpnGw1AZ only exists in Generation 1. Students will think the portal is broken. Show it happening deliberately: pick Generation 2, watch VpnGw1AZ vanish, switch back to Generation 1, watch it return. Microsoft's own tutorials use **VpnGw2AZ + Generation 2** — that's the more production-typical pairing, and it's what you'd choose if cost weren't a factor. We're on VpnGw1AZ purely because it's the cheapest thing that can do this lab, and we're building two of them.
 
 3. Still on **Basics**, fill in the **Public IP address** section:
-   - **Public IP address:** Create new, named `pip-vgw-azure-side-1`
-   - **Public IP address SKU:** auto-selected as **Standard** (Basic public IPs are being retired — this is no longer a choice, and that's a good thing)
-   - **Assignment:** **Static** (auto-selected)
-   - **Availability zone:** **Zone-redundant**
-   - **Enable active-active mode:** **Enabled**. Microsoft recommends this for any production gateway, and it's why the blade then asks you for a **second** public IP. Note that it is *not* the default — a VPN Gateway is active-standby unless you explicitly turn this on, so you have to reach for it.
-   - **Second public IP address:** Create new, named `pip-vgw-azure-side-2`, also **Zone-redundant**
-   - **Configure BGP:** **Disabled** (if you ever enable it, the default ASN is 65515)
-   - **Enable Key Vault Access:** **Disabled**
+    - **Public IP address:** Create new, named `pip-vgw-azure-side-1`
+    - **Public IP address SKU:** auto-selected as **Standard** (Basic public IPs are being retired — this is no longer a choice, and that's a good thing)
+    - **Assignment:** **Static** (auto-selected)
+    - **Availability zone:** **Zone-redundant**
+    - **Enable active-active mode:** **Enabled**. Microsoft recommends this for any production gateway, and it's why the blade then asks you for a **second** public IP. Note that it is *not* the default — a VPN Gateway is active-standby unless you explicitly turn this on, so you have to reach for it.
+    - **Second public IP address:** Create new, named `pip-vgw-azure-side-2`, also **Zone-redundant**
+    - **Configure BGP:** **Disabled** (if you ever enable it, the default ASN is 65515)
+    - **Enable Key Vault Access:** **Disabled**
 4. **Review + create** → **Create**. Microsoft's stated time is **45 minutes or more** — start the second gateway in parallel rather than waiting, or you'll be sitting here for an hour and a half.
 5. Repeat with **Name:** `vgw-onprem-side`, same SKU and generation, attached to `vnet-onprem-side`, public IPs `pip-vgw-onprem-side-1` and `pip-vgw-onprem-side-2`.
 
@@ -258,10 +258,10 @@ Remember the wrinkle: an LNG describes **one** endpoint, but each of our gateway
 
 1. Search for **Local network gateways** → **+ Create**.
 2. On the **Basics** tab, fill in:
-   - **Name:** `lng-onprem-side` (this represents `vnet-onprem-side`, as seen from the Azure side)
-   - **Region:** East US
-   - **Endpoint:** **IP address** — then enter the address of `pip-vgw-onprem-side-1`
-   - **Address space:** `192.168.0.0/16`
+    - **Name:** `lng-onprem-side` (this represents `vnet-onprem-side`, as seen from the Azure side)
+    - **Region:** East US
+    - **Endpoint:** **IP address** — then enter the address of `pip-vgw-onprem-side-1`
+    - **Address space:** `192.168.0.0/16`
 3. Leave the **Advanced** tab alone (that's where BGP settings live).
 4. **Review + create** → **Create**.
 5. Repeat with **Name:** `lng-azure-side`, endpoint IP = the address of `pip-vgw-azure-side-1`, **Address space:** `10.0.0.0/16`.
@@ -278,16 +278,16 @@ Creating a connection is a proper two-tab wizard now, not a three-field pop-out 
 
 1. Open `vgw-azure-side` → **Connections** → **+ Add**. This opens the **Create connection** page.
 2. On the **Basics** tab:
-   - **Connection type:** **Site-to-site (IPsec)**
-   - **Name:** `conn-azure-to-onprem`
-   - **Region:** East US
+    - **Connection type:** **Site-to-site (IPsec)**
+    - **Name:** `conn-azure-to-onprem`
+    - **Region:** East US
 3. Click **Next : Settings >**. On the **Settings** tab:
-   - **Virtual network gateway:** `vgw-azure-side` (pre-filled)
-   - **Local network gateway:** `lng-onprem-side`
-   - **Shared key (PSK):** type a strong shared secret — e.g., `Demo-PSK-2026!` — and use the **exact same value** on both sides. Microsoft's recommendation for real deployments is at least **32 characters** mixing upper, lower, digits and symbols. This is the pre-shared key both gateways use to authenticate the tunnel.
-   - **IKE Protocol:** **IKEv2**
-   - Leave the rest at their defaults, and know what they are, because students will ask: **Use Azure Private IP Address** (unchecked), **Enable BGP** (unchecked), **FastPath** (unchecked — that's an ExpressRoute feature we discuss in Part 3), **IPsec/IKE policy: Default**, **Use policy based traffic selector: Disable**, **DPD timeout: 45** seconds, **Connection Mode: Default** (which side may initiate the tunnel).
-   - **NAT Rules Associations:** leave both Ingress and Egress at **0 selected**.
+    - **Virtual network gateway:** `vgw-azure-side` (pre-filled)
+    - **Local network gateway:** `lng-onprem-side`
+    - **Shared key (PSK):** type a strong shared secret — e.g., `Demo-PSK-2026!` — and use the **exact same value** on both sides. Microsoft's recommendation for real deployments is at least **32 characters** mixing upper, lower, digits and symbols. This is the pre-shared key both gateways use to authenticate the tunnel.
+    - **IKE Protocol:** **IKEv2**
+    - Leave the rest at their defaults, and know what they are, because students will ask: **Use Azure Private IP Address** (unchecked), **Enable BGP** (unchecked), **FastPath** (unchecked — that's an ExpressRoute feature we discuss in Part 3), **IPsec/IKE policy: Default**, **Use policy based traffic selector: Disable**, **DPD timeout: 45** seconds, **Connection Mode: Default** (which side may initiate the tunnel).
+    - **NAT Rules Associations:** leave both Ingress and Egress at **0 selected**.
 4. **Review + create** → **Create**.
 5. Now mirror it from the other side: open `vgw-onprem-side` → **Connections** → **+ Add**, name it `conn-onprem-to-azure`, **Local network gateway:** `lng-azure-side`, and the **same shared key**.
 
@@ -416,9 +416,9 @@ You can reuse `vgw-azure-side` from the previous demo if it's still running, or 
 3. **Tunnel type:** **OpenVPN (SSL)**. ← This one is not optional. Entra ID authentication only works over OpenVPN. If you pick IKEv2 here, the portal will save happily and the client will never connect.
 4. **Authentication type:** **Microsoft Entra ID**.
 5. Fill in the three Entra fields exactly:
-   - **Tenant:** `https://login.microsoftonline.com/<your-tenant-id>` — note it's a **URL**, not a bare GUID, and it must **not** end in a backslash.
-   - **Audience:** `c632b3df-fb67-4d84-bdcf-b95ad541b5c8` — this is the Microsoft-registered Azure VPN Client App ID. It's the same value in Azure Public, Government, Germany and 21Vianet, and using it is what lets you skip app registration entirely. A gateway can hold **only one** Audience value.
-   - **Issuer:** `https://sts.windows.net/<your-tenant-id>/` — **the trailing slash is mandatory.** Leave it off and the connection fails with an error that tells you nothing useful.
+    - **Tenant:** `https://login.microsoftonline.com/<your-tenant-id>` — note it's a **URL**, not a bare GUID, and it must **not** end in a backslash.
+    - **Audience:** `c632b3df-fb67-4d84-bdcf-b95ad541b5c8` — this is the Microsoft-registered Azure VPN Client App ID. It's the same value in Azure Public, Government, Germany and 21Vianet, and using it is what lets you skip app registration entirely. A gateway can hold **only one** Audience value.
+    - **Issuer:** `https://sts.windows.net/<your-tenant-id>/` — **the trailing slash is mandatory.** Leave it off and the connection fails with an error that tells you nothing useful.
 6. **Ignore the "Grant administrator consent for Azure VPN client application" link.** It's a leftover for the old manually-registered app. With the Microsoft-registered Audience above, you don't need consent and you don't need the Cloud App Administrator role — that's precisely the step this approach removes.
 7. **Save.** Give it a few minutes to apply.
 

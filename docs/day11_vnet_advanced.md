@@ -55,15 +55,15 @@ Everything today happens inside its own resource group so it's easy to find — 
 
 1. Search for **Virtual networks** → **+ Create**.
 2. On **Basics**:
-   - **Resource group:** `rg-day11-demo`
-   - **Virtual network name:** `vnet-day11`
-   - **Region:** East US
+    - **Resource group:** `rg-day11-demo`
+    - **Virtual network name:** `vnet-day11`
+    - **Region:** East US
 3. Click **Next: IP Addresses**.
 4. Set the address space to **`10.0.0.0/16`**.
 5. Delete the default subnet and add two subnets instead — this mirrors the public/private split from Day 10, rebuilt fresh for today:
-   - **subnet-app** → `10.0.1.0/24`
-   - **subnet-data** → `10.0.2.0/24`
-   - On each subnet's creation screen you'll see **Enable private subnet (no default outbound access)** — ticked by default. Since March 31, 2026, this is Azure's new default for every subnet in a newly created VNet: no implicit internet path out, unless you explicitly add one (a public IP on the resource, a NAT Gateway, or a Load Balancer outbound rule — the same three mechanisms from Day 10's NAT Gateway section). **Leave it ticked** — it's the secure, recommended setting, and we'll account for it as we go.
+    - **subnet-app** → `10.0.1.0/24`
+    - **subnet-data** → `10.0.2.0/24`
+    - On each subnet's creation screen you'll see **Enable private subnet (no default outbound access)** — ticked by default. Since March 31, 2026, this is Azure's new default for every subnet in a newly created VNet: no implicit internet path out, unless you explicitly add one (a public IP on the resource, a NAT Gateway, or a Load Balancer outbound rule — the same three mechanisms from Day 10's NAT Gateway section). **Leave it ticked** — it's the secure, recommended setting, and we'll account for it as we go.
 6. Click **Review + create**, then **Create**.
 
 **Step 3 — Create an NSG and attach it to `subnet-app`:**
@@ -74,12 +74,12 @@ We'll reuse the same `Allow-HTTP` pattern you learned in Day 10's NSG section, b
 2. **Resource group:** `rg-day11-demo`, **Name:** `nsg-subnet-app`, **Region:** East US → **Create**.
 3. Open `nsg-subnet-app` → **Inbound security rules** → **+ Add**.
 4. Fill in:
-   - **Source:** Any
-   - **Destination:** Any
-   - **Service:** HTTP
-   - **Action:** Allow
-   - **Priority:** 100
-   - **Name:** `Allow-HTTP`
+    - **Source:** Any
+    - **Destination:** Any
+    - **Service:** HTTP
+    - **Action:** Allow
+    - **Priority:** 100
+    - **Name:** `Allow-HTTP`
 5. Click **Add**.
 6. Go to `nsg-subnet-app` → **Subnets** → **Associate** → **Virtual network:** `vnet-day11`, **Subnet:** `subnet-app` → **OK**.
 
@@ -123,9 +123,9 @@ Unlike a single-VNet demo, peering needs two VNets to actually show — so let's
 
 1. In the Azure Portal, search for **Virtual networks** and click **+ Create**.
 2. On the **Basics** tab:
-   - **Resource group:** `rg-day11-demo` (same resource group as `vnet-day11`)
-   - **Virtual network name:** `vnet-day11-dev`
-   - **Region:** East US (must match `vnet-day11`'s region for this demo)
+    - **Resource group:** `rg-day11-demo` (same resource group as `vnet-day11`)
+    - **Virtual network name:** `vnet-day11-dev`
+    - **Region:** East US (must match `vnet-day11`'s region for this demo)
 3. Click **Next: IP Addresses**.
 4. Change the default address space to **`10.1.0.0/16`** — different from `vnet-day11`'s `10.0.0.0/16`, satisfying the non-overlap rule.
 5. Leave the default subnet as-is (Azure names it `default`, with a range like `10.1.0.0/24`).
@@ -136,13 +136,13 @@ Unlike a single-VNet demo, peering needs two VNets to actually show — so let's
 1. Go to `vnet-day11` in the portal.
 2. Click **Peerings** in the left menu, then **+ Add**.
 3. You'll configure both directions of the peering in one screen:
-   - **This virtual network's peering link name:** `peer-to-vnet-day11-dev`
-   - **Remote virtual network's peering link name:** `peer-to-vnet-day11`
-   - **Virtual network:** select `vnet-day11-dev`
+    - **This virtual network's peering link name:** `peer-to-vnet-day11-dev`
+    - **Remote virtual network's peering link name:** `peer-to-vnet-day11`
+    - **Virtual network:** select `vnet-day11-dev`
 4. Leave the default settings checked:
-   - **Allow virtual network access** (both directions) — this is the core setting that lets traffic flow
-   - **Allow forwarded traffic** — leave unchecked unless you have an NVA (network virtual appliance) routing traffic between VNets; not needed for this demo
-   - **Allow gateway transit / Use remote gateways** — leave unchecked; these relate to sharing a VPN Gateway across peered VNets, which we'll touch on in a future networking topic
+    - **Allow virtual network access** (both directions) — this is the core setting that lets traffic flow
+    - **Allow forwarded traffic** — leave unchecked unless you have an NVA (network virtual appliance) routing traffic between VNets; not needed for this demo
+    - **Allow gateway transit / Use remote gateways** — leave unchecked; these relate to sharing a VPN Gateway across peered VNets, which we'll touch on in a future networking topic
 5. Click **Add**.
 
 Azure provisions the peering in **both directions automatically** — you only had to configure it once, from `vnet-day11`'s side.
@@ -168,25 +168,25 @@ We're about to lock a storage account down to a single subnet — and the best w
 
 1. Search for **Virtual machines** → **+ Create** → **Azure virtual machine**.
 2. Fill in:
-   - **Resource group:** `rg-day11-demo`
-   - **VM name:** `vm-web-demo`
-   - **Region:** East US
-   - **Image:** Ubuntu Server 24.04 LTS
-   - **Size:** Standard_B1s
-   - **Authentication:** SSH public key (or password for quick demo)
+    - **Resource group:** `rg-day11-demo`
+    - **VM name:** `vm-web-demo`
+    - **Region:** East US
+    - **Image:** Ubuntu Server 24.04 LTS
+    - **Size:** Standard_B1s
+    - **Authentication:** SSH public key (or password for quick demo)
 3. On the **Networking** tab:
-   - **Virtual network:** `vnet-day11`
-   - **Subnet:** `subnet-app`
-   - **Public IP:** Create new (we'll remove it once Bastion is working later today)
-   - **NIC network security group:** None (the subnet's `nsg-subnet-app` will handle it)
+    - **Virtual network:** `vnet-day11`
+    - **Subnet:** `subnet-app`
+    - **Public IP:** Create new (we'll remove it once Bastion is working later today)
+    - **NIC network security group:** None (the subnet's `nsg-subnet-app` will handle it)
 4. Click **Review + create**, then **Create**.
 
 **Step 2 — Deploy `vm-db-demo` into `subnet-data`:**
 
 1. Repeat the same steps with:
-   - **VM name:** `vm-db-demo`
-   - **Subnet:** `subnet-data`
-   - **Public IP:** Create new — this VM represents a backend-only role and won't keep this public IP long-term, but we need it *temporarily* so we can SSH in directly and test storage connectivity before Bastion exists.
+    - **VM name:** `vm-db-demo`
+    - **Subnet:** `subnet-data`
+    - **Public IP:** Create new — this VM represents a backend-only role and won't keep this public IP long-term, but we need it *temporarily* so we can SSH in directly and test storage connectivity before Bastion exists.
 2. Click **Review + create**, then **Create**.
 
 You now have two VMs: `vm-web-demo` (internet-facing role, in `subnet-app`) and `vm-db-demo` (backend role, in `subnet-data`) — both with a public IP for now so we can SSH straight in and test things. We'll strip the public IPs off both of them later today, once Bastion takes over as the access path.
@@ -250,10 +250,10 @@ graph TD
 
 1. Search for **Storage accounts** → **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-day11-demo`
-   - **Storage account name:** `lwmstoragenetdemo<yourname>` *(lowercase letters and numbers only, globally unique)*
-   - **Region:** East US
-   - **Performance/Redundancy:** leave defaults (Standard / LRS)
+    - **Resource group:** `rg-day11-demo`
+    - **Storage account name:** `lwmstoragenetdemo<yourname>` *(lowercase letters and numbers only, globally unique)*
+    - **Region:** East US
+    - **Performance/Redundancy:** leave defaults (Standard / LRS)
 3. Click **Review + create**, then **Create**.
 
 **Step 2 — Enable the Service Endpoint on the subnet:**
@@ -268,8 +268,8 @@ graph TD
 2. Under **Public network access**, choose **Enabled from selected virtual networks and IP addresses**.
 3. Click **+ Add existing virtual network**.
 4. Select:
-   - **Virtual networks:** `vnet-day11`
-   - **Subnets:** `subnet-data` (you'll see a green checkmark confirming the Service Endpoint is enabled — Azure won't let you add a subnet that doesn't have the endpoint configured)
+    - **Virtual networks:** `vnet-day11`
+    - **Subnets:** `subnet-data` (you'll see a green checkmark confirming the Service Endpoint is enabled — Azure won't let you add a subnet that doesn't have the endpoint configured)
 5. Click **Add**, then **Save**.
 
 That's it. Now this storage account only accepts connections from `subnet-data` in `vnet-day11` (plus any IP addresses you explicitly allow under the same **Networking** blade). If you open the storage account's blob URL directly from your browser at home, you'll get an authorization error — your laptop isn't inside `vnet-day11`.
@@ -282,8 +282,8 @@ A network rule and a valid credential are two separate checks — both have to p
 2. Open `demo-container` → **Upload** → upload any small text file (e.g., create a local `hello.txt` containing "Service Endpoint demo" and upload that).
 3. Click the uploaded blob → **Generate SAS**.
 4. Set:
-   - **Permissions:** Read
-   - **Expiry:** leave the default (a few hours from now) — plenty of time for this demo
+    - **Permissions:** Read
+    - **Expiry:** leave the default (a few hours from now) — plenty of time for this demo
 5. Click **Generate SAS token and URL**, then copy the **Blob SAS URL** at the bottom — this is a fully authenticated URL that, on its own, grants read access to that file.
 
 **Step 5 — Prove it from the two VMs you already deployed:**
@@ -292,16 +292,16 @@ This is the part that makes the restriction real instead of theoretical. We'll h
 
 1. SSH into `vm-db-demo` using its public IP: `ssh azureuser@<vm-db-demo-public-ip>`.
 2. Run:
-   ```
-   curl -i "<paste the Blob SAS URL>"
-   ```
-   Because `vm-db-demo` sits in `subnet-data` — the subnet you just added to the storage account's allow list — you get back `200 OK` and the actual contents of `hello.txt`. The SAS token is valid *and* the request comes from a trusted subnet, so it succeeds end to end.
+    ```
+    curl -i "<paste the Blob SAS URL>"
+    ```
+    Because `vm-db-demo` sits in `subnet-data` — the subnet you just added to the storage account's allow list — you get back `200 OK` and the actual contents of `hello.txt`. The SAS token is valid *and* the request comes from a trusted subnet, so it succeeds end to end.
 3. Exit, then SSH into `vm-web-demo` instead: `ssh azureuser@<vm-web-demo-public-ip>`.
 4. Run the exact same command with the exact same SAS URL:
-   ```
-   curl -i "<paste the Blob SAS URL>"
-   ```
-   This time you'll get back `403 This request is not authorized to perform this operation` — even though the SAS token is identical and perfectly valid. `subnet-app` was never added to the storage account's trusted subnets, so the network rule rejects the request before the SAS token is even evaluated.
+    ```
+    curl -i "<paste the Blob SAS URL>"
+    ```
+    This time you'll get back `403 This request is not authorized to perform this operation` — even though the SAS token is identical and perfectly valid. `subnet-app` was never added to the storage account's trusted subnets, so the network rule rejects the request before the SAS token is even evaluated.
 
 Same VNet, same storage account, same valid SAS token — but only the subnet you explicitly trusted gets through. That's the key lesson: a Service Endpoint firewall rule isn't bypassable just by having working credentials; the network check and the auth check are independent, and both must pass.
 
@@ -318,18 +318,18 @@ Let's go one step further and give this same storage account a private IP addres
 1. Go to your storage account → **Networking** → **Private endpoint connections** tab.
 2. Click **+ Private endpoint**.
 3. On **Basics**:
-   - **Resource group:** `rg-day11-demo`
-   - **Name:** `pe-storage-demo`
-   - **Region:** East US
+    - **Resource group:** `rg-day11-demo`
+    - **Name:** `pe-storage-demo`
+    - **Region:** East US
 4. On **Resource**:
-   - **Resource type:** `Microsoft.Storage/storageAccounts`
-   - **Resource:** your storage account
-   - **Target sub-resource:** `blob`
+    - **Resource type:** `Microsoft.Storage/storageAccounts`
+    - **Resource:** your storage account
+    - **Target sub-resource:** `blob`
 5. On **Virtual Network**:
-   - **Virtual network:** `vnet-day11`
-   - **Subnet:** `subnet-data`
+    - **Virtual network:** `vnet-day11`
+    - **Subnet:** `subnet-data`
 6. On **DNS**:
-   - Leave **Integrate with private DNS zone** set to **Yes**. Azure will automatically create (or reuse) a Private DNS Zone named `privatelink.blob.core.windows.net` and link it to `vnet-day11`.
+    - Leave **Integrate with private DNS zone** set to **Yes**. Azure will automatically create (or reuse) a Private DNS Zone named `privatelink.blob.core.windows.net` and link it to `vnet-day11`.
 7. Click **Review + create**, then **Create**.
 
 Once deployed, go back to **Networking** → **Private endpoint connections**. You'll see `pe-storage-demo` listed with **Connection state: Approved** and a **private IP** from `subnet-data`'s range — something like `10.0.2.20`.
@@ -340,9 +340,9 @@ Once deployed, go back to **Networking** → **Private endpoint connections**. Y
 
 1. SSH into `vm-db-demo` again: `ssh azureuser@<vm-db-demo-public-ip>`.
 2. Run:
-   ```
-   getent hosts lwmstoragenetdemo<yourname>.blob.core.windows.net
-   ```
+    ```
+    getent hosts lwmstoragenetdemo<yourname>.blob.core.windows.net
+    ```
 3. The hostname now resolves to a private IP in `subnet-data`'s range — something like `10.0.2.20` — instead of a public Azure Storage IP. The URL itself didn't change; only where it points changed, transparently, because of the Private DNS Zone link Azure created for you.
 
 At this point, you could go back to the **Networking** blade and set **Public network access** to **Disabled** entirely, and the storage account would still be fully reachable from inside `vnet-day11` via the private endpoint — `vm-db-demo` would never notice the difference.
@@ -410,6 +410,7 @@ graph LR
 For this demo, the Basic SKU is sufficient.
 
 **Important requirements:**
+
 - The subnet must be named `AzureBastionSubnet` exactly — capital A, capital B
 - The subnet must be at least `/26` in size (Azure Bastion requires 64 addresses minimum) — recall from Day 9's CIDR table, `/26` gives you exactly 64 addresses
 - You need to add `AzureBastionSubnet` to your existing VNet — not a separate VNet
@@ -426,21 +427,21 @@ For this demo, the Basic SKU is sufficient.
 2. Click **Subnets** in the left menu.
 3. Click **+ Subnet**.
 4. Fill in:
-   - **Name:** `AzureBastionSubnet` (exact spelling, exact casing — this is required)
-   - **Subnet address range:** `10.0.3.0/26` (gives 64 addresses, the minimum for Bastion)
+    - **Name:** `AzureBastionSubnet` (exact spelling, exact casing — this is required)
+    - **Subnet address range:** `10.0.3.0/26` (gives 64 addresses, the minimum for Bastion)
 5. Click **Save**.
 
 **Step 2 — Deploy Azure Bastion:**
 
 1. In the portal, search for **Bastions** and click **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-day11-demo`
-   - **Name:** `bastion-demo`
-   - **Region:** East US
-   - **Tier:** Basic
-   - **Virtual network:** `vnet-day11`
-   - **Subnet:** AzureBastionSubnet (auto-selected once you pick the VNet)
-   - **Public IP address:** Create new, name it `pip-bastion-demo`
+    - **Resource group:** `rg-day11-demo`
+    - **Name:** `bastion-demo`
+    - **Region:** East US
+    - **Tier:** Basic
+    - **Virtual network:** `vnet-day11`
+    - **Subnet:** AzureBastionSubnet (auto-selected once you pick the VNet)
+    - **Public IP address:** Create new, name it `pip-bastion-demo`
 3. Click **Review + create**, then **Create**.
 
 Bastion takes about 5 minutes to provision. While it's deploying, notice that you could remove the public IP from `vm-web-demo` and close ports 22 and 3389 on its NSG entirely — once Bastion is running, you no longer need them.
@@ -450,9 +451,9 @@ Bastion takes about 5 minutes to provision. While it's deploying, notice that yo
 1. Go to `vm-web-demo`.
 2. Click **Connect** in the left menu, then choose **Connect via Bastion**.
 3. You'll see the Bastion connection panel:
-   - **Authentication type:** SSH Private Key (or Password if you set one)
-   - **Username:** azureuser
-   - Enter your credentials
+    - **Authentication type:** SSH Private Key (or Password if you set one)
+    - **Username:** azureuser
+    - Enter your credentials
 4. Click **Connect**.
 
 A terminal window opens directly in your browser tab. You are now inside the VM — over HTTPS, through Bastion, with no public IP on the VM itself.
@@ -527,21 +528,21 @@ graph LR
 
 1. Search for **Route tables** → **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-day11-demo`
-   - **Region:** East US
-   - **Name:** `rt-subnet-data`
-   - **Propagate gateway routes:** No (leave default)
+    - **Resource group:** `rg-day11-demo`
+    - **Region:** East US
+    - **Name:** `rt-subnet-data`
+    - **Propagate gateway routes:** No (leave default)
 3. **Review + create** → **Create**.
 
 **Step 2 — Add a custom route:**
 
 1. Go to `rt-subnet-data` → **Routes** → **+ Add**.
 2. Fill in:
-   - **Route name:** `force-via-appliance`
-   - **Destination type:** IP Addresses
-   - **Destination IP addresses/CIDR ranges:** `0.0.0.0/0` (every destination)
-   - **Next hop type:** Virtual appliance
-   - **Next hop address:** `10.0.1.4` (use the private IP of `vm-web-demo` as a stand-in "appliance" — purely to demonstrate the mechanic; it isn't actually configured to forward traffic)
+    - **Route name:** `force-via-appliance`
+    - **Destination type:** IP Addresses
+    - **Destination IP addresses/CIDR ranges:** `0.0.0.0/0` (every destination)
+    - **Next hop type:** Virtual appliance
+    - **Next hop address:** `10.0.1.4` (use the private IP of `vm-web-demo` as a stand-in "appliance" — purely to demonstrate the mechanic; it isn't actually configured to forward traffic)
 3. Click **Add**.
 
 **Step 3 — Associate the route table with `subnet-data`:**
@@ -583,9 +584,9 @@ This picks up the two VMs you built in Part 3 today: `vm-web-demo` and `vm-db-de
 
 1. Search for **Application security groups** → **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-day11-demo`
-   - **Name:** `asg-web`
-   - **Region:** East US
+    - **Resource group:** `rg-day11-demo`
+    - **Name:** `asg-web`
+    - **Region:** East US
 3. **Review + create** → **Create**.
 4. Repeat with **Name:** `asg-db` — same resource group and region.
 

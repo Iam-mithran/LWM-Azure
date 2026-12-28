@@ -249,6 +249,7 @@ graph LR
     Click **"OK."** The message appears in the queue with its insertion time and expiry.
 
     Add two more messages:
+
     - `{"orderId": "1002", "product": "DevOps Course", "qty": 2}`
     - `{"orderId": "1003", "product": "Linux Course", "qty": 1}`
 
@@ -271,6 +272,7 @@ graph LR
 The portal demo showed you the concepts. Now let's do what a real application does — use the Azure SDK for Python to send messages programmatically and peek at the queue.
 
 **What you need:**
+
 - Python 3.8+ installed on your machine
 - The `azure-storage-queue` package
 - Your storage account connection string
@@ -364,6 +366,7 @@ The portal demo showed you the concepts. Now let's do what a real application do
     You'll see all the queued messages printed out — but nothing is removed. Refresh the portal queue view to confirm the message count hasn't changed.
 
     **This is the key difference:**
+
     - `peek_messages()` — read-only preview, no side effects
     - `receive_messages()` — makes the message invisible to other consumers for a visibility timeout period; you must call `delete_message()` after processing or it reappears
 

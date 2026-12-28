@@ -89,20 +89,20 @@ We're using plain VMs as endpoints instead of App Service. The reason matters: T
 
 1. Search for **Virtual machines** → **+ Create** → **Azure virtual machine**.
 2. Fill in:
-   - **Resource group:** `rg-day14-demo`
-   - **Name:** `lwm-tm-india`
-   - **Region:** Central India
-   - **Image:** Ubuntu Server (latest LTS)
-   - **Size:** B1s
-   - **Inbound ports:** allow HTTP (80) and SSH (22)
+    - **Resource group:** `rg-day14-demo`
+    - **Name:** `lwm-tm-india`
+    - **Region:** Central India
+    - **Image:** Ubuntu Server (latest LTS)
+    - **Size:** B1s
+    - **Inbound ports:** allow HTTP (80) and SSH (22)
 3. **Review + create** → **Create**.
 4. Repeat with **Name:** `lwm-tm-centralus`, **Region:** Central US.
 5. Once each VM is running, connect via SSH and install a web server with a distinct page so routing is visually obvious:
-   ```bash
-   sudo apt update && sudo apt install -y nginx
-   echo "Hello from Central India" | sudo tee /var/www/html/index.nginx-debian.html
-   ```
-   (On `lwm-tm-centralus`, use `"Hello from Central US"` instead.)
+    ```bash
+    sudo apt update && sudo apt install -y nginx
+    echo "Hello from Central India" | sudo tee /var/www/html/index.nginx-debian.html
+    ```
+    (On `lwm-tm-centralus`, use `"Hello from Central US"` instead.)
 
 **Step 2 — Give each VM's public IP a DNS name label (this is the FQDN step):**
 
@@ -118,9 +118,9 @@ Traffic Manager's "Public IP address" endpoint type works by pointing DNS at the
 
 1. Search for **Traffic Manager profiles** → **+ Create**.
 2. Fill in:
-   - **Name:** `lwm-tm-demo` (this becomes `lwm-tm-demo.trafficmanager.net`)
-   - **Routing method:** Performance
-   - **Resource group:** `rg-day14-demo`
+    - **Name:** `lwm-tm-demo` (this becomes `lwm-tm-demo.trafficmanager.net`)
+    - **Routing method:** Performance
+    - **Resource group:** `rg-day14-demo`
 3. **Create**.
 
 **Step 4 — Add both VM public IPs as endpoints:**
@@ -216,10 +216,10 @@ The practical result: **Azure Front Door Standard or Premium tier is now the onl
 2. Choose **Front Door** (not "CDN Standard from Microsoft (classic)" or "CDN from Edgio" — both greyed-out or flagged for retirement in the portal).
 3. **Tier:** Standard.
 4. Fill in:
-   - **Resource group:** `rg-day14-demo`
-   - **Name:** `lwm-frontdoor-demo`
-   - **Endpoint name:** `lwm-fd-demo` (becomes `lwm-fd-demo.azurefd.net`)
-   - **Origin type:** Storage static website, select your storage account
+    - **Resource group:** `rg-day14-demo`
+    - **Name:** `lwm-frontdoor-demo`
+    - **Endpoint name:** `lwm-fd-demo` (becomes `lwm-fd-demo.azurefd.net`)
+    - **Origin type:** Storage static website, select your storage account
 5. **Review + create** → **Create**. Provisioning takes a few minutes.
 
 **Step 3 — Verify edge caching is real:**
@@ -288,11 +288,11 @@ This pairs with something you already learned on Day 12: **Application Gateway v
 
 1. Search for **WAF policies (Web Application Firewall)** → **+ Create**.
 2. Fill in:
-   - **Policy for:** Front Door (global)
-   - **Resource group:** `rg-day14-demo`
-   - **Name:** `lwm-waf-policy-demo`
-   - **Policy state:** Enabled
-   - **Mode:** **Detection** (start here, exactly as recommended above)
+    - **Policy for:** Front Door (global)
+    - **Resource group:** `rg-day14-demo`
+    - **Name:** `lwm-waf-policy-demo`
+    - **Policy state:** Enabled
+    - **Mode:** **Detection** (start here, exactly as recommended above)
 3. On the **Managed rules** tab, confirm the **Default Rule Set** is enabled.
 4. **Review + create** → **Create**.
 
@@ -305,7 +305,7 @@ This pairs with something you already learned on Day 12: **Application Gateway v
 **Step 3 — Generate a suspicious request and review Detection mode logs:**
 
 1. In a browser, append a simple SQL-injection-style payload to your Front Door URL's query string, e.g.:
-   `https://lwm-fd-demo.azurefd.net/?id=1' OR '1'='1`
+    `https://lwm-fd-demo.azurefd.net/?id=1' OR '1'='1`
 2. Because the policy is in **Detection** mode, the request still succeeds (you'll get your normal page back) — but go to `lwm-waf-policy-demo` → **Diagnostics** / **Logs** (or Log Analytics if you've wired one up) and confirm the request was flagged as a matched SQL injection rule, without being blocked.
 
 **Step 4 — Switch to Prevention mode and confirm the attack is blocked:**

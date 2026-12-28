@@ -131,17 +131,17 @@ Monitoring an empty subscription teaches nothing. We need real telemetry, so fir
 
 3. **Virtual machines → + Create → Azure virtual machine.** **✅**
 
-   | Setting | Value | Why this value |
-   |---|---|---|
-   | **Resource group** | `rg-day19-demo` | Everything in one group, deleted in one action |
-   | **Virtual machine name** | `vm-lwm-day19` | |
-   | **Image** | **Ubuntu Server 24.04 LTS — x64 Gen2** | |
-   | **Size** | **Standard_B1s** | Free account includes **750 B1s hours a month**, and B-series burstable VMs expose CPU-credit metrics nothing else has — we'll watch those in Part 2 |
-   | **Authentication type** | SSH public key → **Generate new key pair** | |
-   | **Public inbound ports** | **None** | We are never going to SSH into this machine |
-   | **Public IP** | Leave the default (a new Standard IP) | It's for **outbound** traffic only — see the note below |
-   | **OS disk type** | **Standard SSD**, 30 GB default | Cheapest option, and small enough that Part 8's disk-fill demo visibly moves the needle |
-   | **Boot diagnostics** | On, with a managed storage account | Free, and the only way to see the console if a VM won't boot |
+    | Setting | Value | Why this value |
+    |---|---|---|
+    | **Resource group** | `rg-day19-demo` | Everything in one group, deleted in one action |
+    | **Virtual machine name** | `vm-lwm-day19` | |
+    | **Image** | **Ubuntu Server 24.04 LTS — x64 Gen2** | |
+    | **Size** | **Standard_B1s** | Free account includes **750 B1s hours a month**, and B-series burstable VMs expose CPU-credit metrics nothing else has — we'll watch those in Part 2 |
+    | **Authentication type** | SSH public key → **Generate new key pair** | |
+    | **Public inbound ports** | **None** | We are never going to SSH into this machine |
+    | **Public IP** | Leave the default (a new Standard IP) | It's for **outbound** traffic only — see the note below |
+    | **OS disk type** | **Standard SSD**, 30 GB default | Cheapest option, and small enough that Part 8's disk-fill demo visibly moves the needle |
+    | **Boot diagnostics** | On, with a managed storage account | Free, and the only way to see the console if a VM won't boot |
 
 4. **Review + create → Create.** When it prompts you to download the private key, **download it and then ignore it** — we won't use it once today. **✅**
 
@@ -154,9 +154,9 @@ Monitoring an empty subscription teaches nothing. We need real telemetry, so fir
 
 5. When it deploys, open `vm-lwm-day19` and stay on the **Overview** page. Scroll to the bottom. **✅**
 
-   **There are charts there already.** CPU percentage, network in and out, disk bytes — the VM has been running for ninety seconds and Azure is already recording it. Nobody enabled anything, nobody installed anything, and it costs nothing.
+    **There are charts there already.** CPU percentage, network in and out, disk bytes — the VM has been running for ninety seconds and Azure is already recording it. Nobody enabled anything, nobody installed anything, and it costs nothing.
 
-   That's the whole point of Part 2, which is next.
+    That's the whole point of Part 2, which is next.
 
 ---
 
@@ -189,7 +189,7 @@ We'll start on the VM, because a machine is what most people end up monitoring, 
 
 4. **+ Add metric** → **`CPU Credits Remaining`**. **✅**
 
-   This one only exists on **B-series burstable** VMs, which is exactly why we chose a B1s. Remember Day 3: a B1s doesn't get a full CPU, it gets a **baseline** plus a bank of credits it spends when it bursts above that baseline. This metric is the bank balance. Watch what happens to it in a moment.
+    This one only exists on **B-series burstable** VMs, which is exactly why we chose a B1s. Remember Day 3: a B1s doesn't get a full CPU, it gets a **baseline** plus a bank of credits it spends when it bursts above that baseline. This metric is the bank balance. Watch what happens to it in a moment.
 
 #### Hands-On: Make the Chart Move ✅
 
@@ -198,13 +198,13 @@ An idle VM makes a boring chart. Let's give it something to do — **without ope
 5. **`vm-lwm-day19` → Operations → Run command → `RunShellScript`.** **✅**
 6. Paste this and click **Run**: **✅**
 
-   ```bash
-   nohup timeout 300 bash -c 'while :; do :; done' >/dev/null 2>&1 &
-   nohup timeout 300 bash -c 'while :; do :; done' >/dev/null 2>&1 &
-   echo "CPU load started - will stop by itself in 5 minutes"
-   ```
+    ```bash
+    nohup timeout 300 bash -c 'while :; do :; done' >/dev/null 2>&1 &
+    nohup timeout 300 bash -c 'while :; do :; done' >/dev/null 2>&1 &
+    echo "CPU load started - will stop by itself in 5 minutes"
+    ```
 
-   Two busy loops on a one-core VM, pegged for five minutes, then they kill themselves.
+    Two busy loops on a one-core VM, pegged for five minutes, then they kill themselves.
 
     !!! tip "Run command is the tool most people never discover"
         It executes a script **as root** on the VM, through the Azure VM agent, using the **control plane** — so it needs **no open port, no SSH key, no public IP reachability and no Bastion.** It's an RBAC-gated operation: anyone with the right role can run commands on the machine.
@@ -215,14 +215,14 @@ An idle VM makes a boring chart. Let's give it something to do — **without ope
 
 7. Wait **two minutes** (metrics lag by a minute or two — say that out loud rather than clicking refresh in silence), then watch the chart. **✅**
 
-   **`Percentage CPU` climbs to ~100%.** And on the same chart, **`CPU Credits Remaining` starts falling** — you are watching the VM spend its burst budget in real time. Leave it long enough on a B1s and CPU gets throttled back to the baseline. That is the single clearest demonstration of burstable sizing anywhere in this course, and it cost nothing.
+    **`Percentage CPU` climbs to ~100%.** And on the same chart, **`CPU Credits Remaining` starts falling** — you are watching the VM spend its burst budget in real time. Leave it long enough on a B1s and CPU gets throttled back to the baseline. That is the single clearest demonstration of burstable sizing anywhere in this course, and it cost nothing.
 
 #### Hands-On: The Controls, and Dimensions on the App Service ✅
 
 8. Still in Metric Explorer, work the toolbar — this blade is powerful and most people use a tenth of it: **✅**
-   - **Time range** (top right) → last 30 minutes, then last 24 hours. Watch the granularity change automatically.
-   - Change the chart type to **Bar** or **Area**.
-   - **Add filter** and **Apply splitting** — both greyed out or empty for most VM metrics, because **VM metrics have almost no dimensions.**
+    - **Time range** (top right) → last 30 minutes, then last 24 hours. Watch the granularity change automatically.
+    - Change the chart type to **Bar** or **Area**.
+    - **Add filter** and **Apply splitting** — both greyed out or empty for most VM metrics, because **VM metrics have almost no dimensions.**
 
 9. So switch to the web app for that lesson: **App Service → Monitoring → Metrics**. **Metric:** `Requests`, **Aggregation:** `Sum`. **✅**
 10. **Apply splitting** → split by **Http Status**. One line becomes several. **✅**
@@ -294,7 +294,7 @@ Note what it is and isn't, because this is exactly the control-plane/data-plane 
 2. Set **Timespan** to the last 24 hours and look at what's there — everything you created today, and probably yesterday's Key Vault work too. **✅**
 3. Click any entry and work through the tabs: **Summary**, **JSON**, **Change history**. **✅**
 
-   **The JSON tab has a `caller` field.** That's the identity — a UPN for a person, a GUID for a service principal or managed identity. **This is the field that answers "who did that?"**, and it's the reason you can prove things after the fact.
+    **The JSON tab has a `caller` field.** That's the identity — a UPN for a person, a GUID for a service principal or managed identity. **This is the field that answers "who did that?"**, and it's the reason you can prove things after the fact.
 
 4. Add a filter: **Operation** → search `Delete`. Now you're looking at every deletion in the subscription. **✅**
 5. Click **Download as CSV**, and note the **Insights** and **Quick Insights** links. **✅**
@@ -335,12 +335,13 @@ The anti-pattern is **a workspace per application**, which people reach for by i
 2. **Resource group:** `rg-day19-demo`. **Name:** `law-lwm-day19`. **Region:** the same region as your App Service and VM. **Review + create → Create.** **✅**
 
     Keep everything in one region today. Part 8's data collection rule **must** live in the same region as this workspace, and one region for the whole lab removes a class of confusing failures.
+
 3. Open it and read the left menu — this is the map of the rest of the day: **✅**
-   - **Logs** — the KQL query editor (Part 6)
-   - **Tables** — every table, with its **table plan** and retention (Part 7)
-   - **Usage and estimated costs** — what you're ingesting and what it will cost (Part 14)
-   - **Data collection rules** — how agents get data here (Part 8)
-   - **Agents** — connected machines
+    - **Logs** — the KQL query editor (Part 6)
+    - **Tables** — every table, with its **table plan** and retention (Part 7)
+    - **Usage and estimated costs** — what you're ingesting and what it will cost (Part 14)
+    - **Data collection rules** — how agents get data here (Part 8)
+    - **Agents** — connected machines
 4. On **Overview**, note the **Workspace ID**, and under **Settings → Agents**, note that keys exist. **✅**
 5. **Settings → Usage and estimated costs.** It's empty because we've ingested nothing. **Come back at the end of the video and it won't be.** **✅**
 
@@ -388,7 +389,7 @@ The first diagnostic setting to create in any new subscription.
 3. **Name:** `activity-to-law`. **Categories:** tick **Administrative**, **Policy**, **Security**, **ServiceHealth**, **ResourceHealth**. **✅**
 4. **Destination:** *Send to Log Analytics workspace* → `law-lwm-day19`. **Save.** **✅**
 
-   The subscription's control-plane audit trail is now flowing into a queryable table called `AzureActivity`, with whatever retention you choose, instead of expiring at 90 days in a blade you can't query properly.
+    The subscription's control-plane audit trail is now flowing into a queryable table called `AzureActivity`, with whatever retention you choose, instead of expiring at 90 days in a blade you can't query properly.
 
 #### Hands-On: Route the App Service Logs ✅
 
@@ -519,12 +520,12 @@ AppServiceHTTPLogs
 2. Look at the left panel — every table you have data in, grouped by solution. **This is how you discover what you've actually got.** **✅**
 3. Run each of these, one at a time: **✅**
 
-   **What am I even collecting?**
-   ```kusto
-   search *
-   | summarize Records = count() by ["$table"]
-   | order by Records desc
-   ```
+    **What am I even collecting?**
+    ```kusto
+    search *
+    | summarize Records = count() by ["$table"]
+    | order by Records desc
+    ```
 
     !!! tip "What `$table` is"
         `search *` scans every table in the workspace and adds a built-in column called **`$table`** holding the name of the table each row came from. Summarising by it gives you one row per table with a record count — a complete inventory of what you're actually ingesting, in three lines.
@@ -533,37 +534,37 @@ AppServiceHTTPLogs
 
         Run this on any unfamiliar workspace as your very first query. It tells you what's being collected before you waste time guessing at table names — and it's often the fastest way to spot something expensive that nobody meant to switch on.
 
-   **Every control-plane operation in the last day:**
-   ```kusto
-   AzureActivity
-   | where TimeGenerated > ago(1d)
-   | project TimeGenerated, Caller, OperationNameValue, ActivityStatusValue
-   | order by TimeGenerated desc
-   ```
+    **Every control-plane operation in the last day:**
+    ```kusto
+    AzureActivity
+    | where TimeGenerated > ago(1d)
+    | project TimeGenerated, Caller, OperationNameValue, ActivityStatusValue
+    | order by TimeGenerated desc
+    ```
 
-   **Your own web traffic:**
-   ```kusto
-   AppServiceHTTPLogs
-   | where TimeGenerated > ago(1h)
-   | project TimeGenerated, CsMethod, CsUriStem, ScStatus, TimeTaken
-   | order by TimeGenerated desc
-   ```
+    **Your own web traffic:**
+    ```kusto
+    AppServiceHTTPLogs
+    | where TimeGenerated > ago(1h)
+    | project TimeGenerated, CsMethod, CsUriStem, ScStatus, TimeTaken
+    | order by TimeGenerated desc
+    ```
 
-   **Requests over time, as a chart:**
-   ```kusto
-   AppServiceHTTPLogs
-   | where TimeGenerated > ago(1h)
-   | summarize Requests = count() by bin(TimeGenerated, 5m)
-   | render timechart
-   ```
+    **Requests over time, as a chart:**
+    ```kusto
+    AppServiceHTTPLogs
+    | where TimeGenerated > ago(1h)
+    | summarize Requests = count() by bin(TimeGenerated, 5m)
+    | render timechart
+    ```
 
-   **Slowest requests:**
-   ```kusto
-   AppServiceHTTPLogs
-   | where TimeGenerated > ago(1h)
-   | summarize AvgMs = avg(TimeTaken), MaxMs = max(TimeTaken), Hits = count() by CsUriStem
-   | order by AvgMs desc
-   ```
+    **Slowest requests:**
+    ```kusto
+    AppServiceHTTPLogs
+    | where TimeGenerated > ago(1h)
+    | summarize AvgMs = avg(TimeTaken), MaxMs = max(TimeTaken), Hits = count() by CsUriStem
+    | order by AvgMs desc
+    ```
 
 4. Set the time picker to **Last 24 hours**, and try **Save → Save as query** on one you liked. **✅**
 5. Click **Queries** in the toolbar and browse Microsoft's library of prebuilt queries for the tables you have. **This is the fastest way to learn KQL** — find one close to what you want and modify it. **✅**
@@ -697,12 +698,12 @@ This is the part Part 2 promised. `vm-lwm-day19` has been running since Part 1 a
 
 2. **Basics:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Rule Name** | `dcr-lwm-day19` |
-   | **Resource group** | `rg-day19-demo` |
-   | **Region** | **the same region as `law-lwm-day19`** |
-   | **Data Collection Endpoint** | **Leave empty** |
+    | Field | Value |
+    |---|---|
+    | **Rule Name** | `dcr-lwm-day19` |
+    | **Resource group** | `rg-day19-demo` |
+    | **Region** | **the same region as `law-lwm-day19`** |
+    | **Data Collection Endpoint** | **Leave empty** |
 
     !!! warning "The region has to match the workspace"
         A DCR must be in the **same region as any Log Analytics workspace it delivers to.** Get it wrong and the workspace simply won't appear in the destination dropdown later, with no explanation of why. If you have machines spread across regions, you need one DCR per region pointing at the same workspace.
@@ -712,21 +713,21 @@ This is the part Part 2 promised. `vm-lwm-day19` has been running since Part 1 a
 
 3. **Resources → + Add resources →** tick **`vm-lwm-day19`** → **Apply**. **✅**
 
-   Stop here for a second, because three things just happened that you didn't ask for:
+    Stop here for a second, because three things just happened that you didn't ask for:
 
-   - **The Azure Monitor Agent will be installed automatically** on that VM. There is no separate "install the extension" step any more — creating a DCR and adding resources **is** the recommended way to deploy AMA from the portal.
-   - **An association** between the rule and the machine is created. That's a real object you can list later.
-   - **A system-assigned managed identity is enabled on the VM**, because that's how the agent authenticates to Azure Monitor. Day 17's managed identity, switched on for you, holding a credential nobody has to store.
+    - **The Azure Monitor Agent will be installed automatically** on that VM. There is no separate "install the extension" step any more — creating a DCR and adding resources **is** the recommended way to deploy AMA from the portal.
+    - **An association** between the rule and the machine is created. That's a real object you can list later.
+    - **A system-assigned managed identity is enabled on the VM**, because that's how the agent authenticates to Azure Monitor. Day 17's managed identity, switched on for you, holding a credential nobody has to store.
 
 4. **Collect and deliver → + Add new dataflow** (or **+ Add data source** in the classic experience). **Data source type: Performance Counters.** **✅**
 5. Choose **Custom**, set **sample rate to 60 seconds**, and select these four: **✅**
 
-   ```text
-   Processor(*)\% Processor Time
-   Memory(*)\% Used Memory
-   Logical Disk(*)\% Used Space        ← the one Part 2 could not give us
-   Logical Disk(*)\Free Megabytes
-   ```
+    ```text
+    Processor(*)\% Processor Time
+    Memory(*)\% Used Memory
+    Logical Disk(*)\% Used Space        ← the one Part 2 could not give us
+    Logical Disk(*)\Free Megabytes
+    ```
 
 6. **Destination:** *Azure Monitor Logs* → `law-lwm-day19`. **Add data source.** **✅**
 7. **+ Add new dataflow** again. **Data source type: Linux Syslog.** **✅**
@@ -909,16 +910,16 @@ Three alerts, in increasing order of cleverness. Two are free; I'll tell you cle
 2. **Condition tab → Signal name:** search and select **`Http Server Errors`** (or `Http 5xx`). **✅**
 3. **Alert logic:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Threshold** | Static |
-   | **Aggregation type** | Total |
-   | **Operator** | Greater than |
-   | **Threshold value** | `0` |
-   | **Check every** | 1 minute |
-   | **Lookback period** | 5 minutes |
+    | Field | Value |
+    |---|---|
+    | **Threshold** | Static |
+    | **Aggregation type** | Total |
+    | **Operator** | Greater than |
+    | **Threshold value** | `0` |
+    | **Check every** | 1 minute |
+    | **Lookback period** | 5 minutes |
 
-   Note the **Dynamic** threshold option next to Static — machine learning that models the metric's normal pattern and alerts on deviation. Genuinely useful for things with a daily rhythm where no fixed number is right. Read it, leave it on Static.
+    Note the **Dynamic** threshold option next to Static — machine learning that models the metric's normal pattern and alerts on deviation. Genuinely useful for things with a daily rhythm where no fixed number is right. Read it, leave it on Static.
 
 4. Note the **Preview** chart showing the metric with your threshold drawn on it — that's how you sanity-check a threshold before saving it. **✅**
 5. **Actions tab → Select action group → `ag-lwm-oncall`.** **✅**
@@ -942,7 +943,7 @@ Three alerts, in increasing order of cleverness. Two are free; I'll tell you cle
 4. **Actions:** `ag-lwm-oncall`. **✅**
 5. **Details:** **Severity** `1 - Error`. **Name** `alert-rg-deleted`. **Create.** **✅**
 
-   **This rule costs nothing to run, ever.** Activity log alerts are free, which makes them the best value in Azure Monitor — and "someone deleted a resource group" is exactly the event you want to hear about within the minute.
+    **This rule costs nothing to run, ever.** Activity log alerts are free, which makes them the best value in Azure Monitor — and "someone deleted a resource group" is exactly the event you want to hear about within the minute.
 
 #### Hands-On: A Log Search Alert ⚠️ (~$0.50/month — build it, then delete it)
 
@@ -953,12 +954,12 @@ Three alerts, in increasing order of cleverness. Two are free; I'll tell you cle
 
 1. **Log Analytics workspace → Logs**, and get the query right *first* — always build the query before the rule: **✅**
 
-   ```kusto
-   AppServiceHTTPLogs
-   | where TimeGenerated > ago(5m)
-   | where ScStatus >= 400
-   | summarize FailedRequests = count()
-   ```
+    ```kusto
+    AppServiceHTTPLogs
+    | where TimeGenerated > ago(5m)
+    | where ScStatus >= 400
+    | summarize FailedRequests = count()
+    ```
 
 2. Run it, confirm it returns a number. **✅**
 3. Click **+ New alert rule** in the Logs toolbar — the query carries across. **✅**
@@ -1003,32 +1004,32 @@ Auto-instrumentation means no code changes at all.
 3. **Apply → Yes.** The app restarts. **✅**
 4. Go and hammer your app's URL again — thirty refreshes, and try a URL that 404s. **✅**
 5. Open **`appi-lwm-day19`** and work through the left menu: **✅**
-   - **Application Dashboard** — the auto-built overview
-   - **Live Metrics** — refresh your site with this open and watch requests appear in real time
-   - **Failures** — grouped by response code and exception type
-   - **Performance** — response times by operation, with a distribution rather than just an average
-   - **Application map** — thin today with one component, but this is the blade that makes large systems comprehensible
+    - **Application Dashboard** — the auto-built overview
+    - **Live Metrics** — refresh your site with this open and watch requests appear in real time
+    - **Failures** — grouped by response code and exception type
+    - **Performance** — response times by operation, with a distribution rather than just an average
+    - **Application map** — thin today with one component, but this is the blade that makes large systems comprehensible
 6. Now the payoff of workspace-based App Insights. Go to the **Log Analytics workspace → Logs** and run: **✅**
 
-   ```kusto
-   requests
-   | where timestamp > ago(1h)
-   | summarize Count = count(), AvgDuration = avg(duration) by name, resultCode
-   | order by Count desc
-   ```
+    ```kusto
+    requests
+    | where timestamp > ago(1h)
+    | summarize Count = count(), AvgDuration = avg(duration) by name, resultCode
+    | order by Count desc
+    ```
 
-   **Application telemetry, in the same workspace, in the same query language as your infrastructure logs.** Note the App Insights tables are lowercase — `requests`, `exceptions`, `dependencies`, `traces`, `customEvents`, `pageViews`.
+    **Application telemetry, in the same workspace, in the same query language as your infrastructure logs.** Note the App Insights tables are lowercase — `requests`, `exceptions`, `dependencies`, `traces`, `customEvents`, `pageViews`.
 
 7. And the thing that's genuinely hard to do any other way — correlate the two: **✅**
 
-   ```kusto
-   requests
-   | where timestamp > ago(1h)
-   | summarize AppRequests = count() by bin(timestamp, 5m)
-   | render timechart
-   ```
+    ```kusto
+    requests
+    | where timestamp > ago(1h)
+    | summarize AppRequests = count() by bin(timestamp, 5m)
+    | render timechart
+    ```
 
-   Run that beside your `AppServiceHTTPLogs` query from Part 6. **Same time buckets, two independent views of the same traffic** — one from the platform, one from inside the application. When those two disagree, you've learned something important.
+    Run that beside your `AppServiceHTTPLogs` query from Part 6. **Same time buckets, two independent views of the same traffic** — one from the platform, one from inside the application. When those two disagree, you've learned something important.
 
 !!! tip "Availability tests are the cheapest real monitoring you can buy"
     Under **Application Insights → Availability**, you can create a **standard test** that hits your URL from multiple Azure regions on a schedule and alerts when it fails.
@@ -1064,13 +1065,13 @@ And **Azure ships dozens of them free** — every workspace and most services co
 2. **+ New → + Add → Add text**, type `## Day 19 Monitoring`, then **Done Editing**. **✅**
 3. **+ Add → Add query.** Paste: **✅**
 
-   ```kusto
-   AppServiceHTTPLogs
-   | where TimeGenerated > ago(24h)
-   | summarize Requests = count() by bin(TimeGenerated, 15m)
-   ```
+    ```kusto
+    AppServiceHTTPLogs
+    | where TimeGenerated > ago(24h)
+    | summarize Requests = count() by bin(TimeGenerated, 15m)
+    ```
 
-   Set **Visualization** to *Area chart*, then **Run Query → Done Editing**.
+    Set **Visualization** to *Area chart*, then **Run Query → Done Editing**.
 
 4. **+ Add → Add parameter** → name `TimeRange`, type **Time range picker**. Then edit your query to use `{TimeRange}` instead of `ago(24h)`. **Now the chart responds to the dropdown.** That's the difference between a workbook and a dashboard. **✅**
 5. **Save** as `Day 19 — App Monitoring` in `rg-day19-demo`. **✅**
@@ -1088,17 +1089,17 @@ And **Azure ships dozens of them free** — every workspace and most services co
 1. **Log Analytics workspace → Settings → Usage and estimated costs.** Empty three hours ago, populated now. **✅**
 2. Run the billing query and see exactly where your (tiny) volume went: **✅**
 
-   ```kusto
-   Usage
-   | where TimeGenerated > ago(7d)
-   | where IsBillable == true
-   | summarize BillableGB = sum(Quantity) / 1000 by DataType
-   | order by BillableGB desc
-   ```
+    ```kusto
+    Usage
+    | where TimeGenerated > ago(7d)
+    | where IsBillable == true
+    | summarize BillableGB = sum(Quantity) / 1000 by DataType
+    | order by BillableGB desc
+    ```
 
 3. **Set a daily cap while you're here** — **Usage and estimated costs → Daily cap → On**, set something small like 1 GB. **✅**
 
-   Then remember the rule from Part 7: **a daily cap that is hit stops ingestion, which means it blinds you.** Always pair it with an alert on the cap being reached. It's a runaway guard, not a budgeting tool.
+    Then remember the rule from Part 7: **a daily cap that is hit stops ingestion, which means it blinds you.** Always pair it with an alert on the cap being reached. It's a runaway guard, not a budgeting tool.
 
 #### The Gotchas That Waste Real Days
 
@@ -1168,8 +1169,8 @@ And **Azure ships dozens of them free** — every workspace and most services co
         If you want to keep the lab for another session, **deallocating the VM stops the compute charge but not the rest of it** — the OS disk and the public IP keep billing whether the machine runs or not. That's roughly $0.10 a day for something switched off.
 
         The data collection rule costs nothing on its own, but the agent keeps ingesting for as long as the VM is running. Delete the group and all of it goes at once.
-5. **Keep `Priya Sharma` and `grp-finance-team`** — Day 30's capstone uses them. **✅**
-6. **Keep `db-lwm-demo`** — Day 30 needs it. **✅**
+5. **Keep `Priya Sharma` and `grp-finance-team`** — they're free, and Priya comes back on Day 21 as our code reviewer. **✅**
+6. **`db-lwm-demo` is optional from here.** Keep it to practise with, or delete it. The Day 20 capstone builds its own database from scratch. **✅**
 
 ---
 
@@ -1193,11 +1194,13 @@ That's Phase 5 complete. Over three days you learned **who someone is** (Entra I
 
 ### What's Next
 
-**Day 20 — Azure DevOps Introduction**, and the whole shape of the course changes.
+**Day 20 — the Capstone.** Everything from the last nineteen days, built from an empty subscription into one working three-tier application.
+
+And after that, on **Day 21**, comes **Azure DevOps**, and the whole shape of the course changes.
 
 For nineteen days you've built things by clicking in a portal. That's the right way to learn — you can't automate what you don't understand. But it doesn't scale, it isn't repeatable, and it leaves no record of *why* anything is the way it is.
 
-Phase 6 is where we stop clicking. Boards, Repos, Pipelines, Artifacts — the tooling that takes an idea from a work item, through source control, through an automated build and test, to a deployment nobody had to perform by hand. And when we get to Pipelines on Day 22, watch for two things you already own coming straight back: a **service principal with a federated credential** to authenticate the pipeline without a stored secret, and a **variable group linked to Key Vault** so the deployment reads its secrets the same way your App Service did today.
+Phase 6 is where we stop clicking. Boards, Repos, Pipelines, Artifacts — the tooling that takes an idea from a work item, through source control, through an automated build and test, to a deployment nobody had to perform by hand. And when we get to Pipelines on Day 23, watch for two things you already own coming straight back: a **service principal with a federated credential** to authenticate the pipeline without a stored secret, and a **variable group linked to Key Vault** so the deployment reads its secrets the same way your App Service did today.
 
 Everything from Phase 5 gets used. See you tomorrow.
 

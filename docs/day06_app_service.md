@@ -114,6 +114,7 @@ graph TD
 ### What Is an App Service Plan?
 
 An **App Service Plan** is the compute layer that your web apps run on. It defines:
+
 - How many virtual cores and GB of RAM are allocated
 - Whether your app runs on shared or dedicated hardware
 - Which features are available (auto-scale, deployment slots, custom domains, etc.)
@@ -132,6 +133,7 @@ An **App Service Plan** is the compute layer that your web apps run on. It defin
 | **Isolated** | I1v2, I2v2 | Dedicated VNet | Runs in your own VNet, fully isolated | ~$400+/mo |
 
 **Free tier limitations to know:**
+
 - 60 CPU minutes per day — enough for demos and learning
 - No custom domain (only `*.azurewebsites.net`)
 - No SSL on custom domain
@@ -347,6 +349,7 @@ Azure App Service injects environment variables into your app at runtime via **A
 By default, every App Service gets a free subdomain: `yourappname.azurewebsites.net`. For a real product, you want your own domain — `www.yourcompany.com`.
 
 **To add a custom domain (Basic plan and above):**
+
 1. Buy a domain from any registrar (GoDaddy, Namecheap, Azure itself via App Service Domains)
 2. In App Service → **Custom domains** → **Add custom domain**
 3. Azure gives you a TXT or CNAME record to add to your DNS provider — this proves you own the domain
@@ -355,6 +358,7 @@ By default, every App Service gets a free subdomain: `yourappname.azurewebsites.
 ### SSL / HTTPS
 
 App Service automatically provides a free **managed SSL certificate** for:
+
 - Your `*.azurewebsites.net` subdomain — HTTPS works out of the box, zero configuration
 - Your custom domain — App Service can issue and renew a free certificate via **App Service Managed Certificate** (Basic+ plan)
 
@@ -369,6 +373,7 @@ App Service automatically provides a free **managed SSL certificate** for:
 ### The Problem with Deploying Directly to Production
 
 When you deploy a new version of your app directly to production:
+
 - There's a brief moment where the old code is shutting down and the new code is starting
 - If the new version has a bug, your production users hit it immediately
 - Rolling back means redeploying the old version — another deployment, another disruption
@@ -378,6 +383,7 @@ When you deploy a new version of your app directly to production:
 A **deployment slot** is a separate, live instance of your app running alongside production on the same App Service Plan. It has its own URL, its own settings, and its own deployed code.
 
 The typical workflow:
+
 1. Deploy your new version to the **staging** slot
 2. Test it at the staging URL (`myapp-lwm-demo-staging.azurewebsites.net`)
 3. When ready, **swap** staging and production — the two slots exchange their code and settings instantly
@@ -470,10 +476,12 @@ Each instance is an identical copy of your app running in parallel. The built-in
 On **Standard plan and above**, you can define rules that automatically add or remove instances based on metrics.
 
 An auto-scale rule has two parts:
+
 - **Scale-out rule:** if average CPU > 70% for 5 minutes, add 1 instance
 - **Scale-in rule:** if average CPU < 30% for 10 minutes, remove 1 instance
 
 You also set:
+
 - **Minimum instances:** e.g., 2 — never drop below 2 even at 2 AM
 - **Maximum instances:** e.g., 10 — cap cost at 10 instances
 - **Default instances:** where to start

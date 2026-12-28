@@ -163,6 +163,7 @@ graph LR
 ```
 
 **Key guarantees from region pairing:**
+
 - Microsoft never updates both paired regions at the same time — planned maintenance is staggered
 - In a region-wide outage, Azure prioritizes recovery of the paired region first
 - Azure geo-redundant storage (GRS) automatically replicates data to the paired region
@@ -195,6 +196,7 @@ graph TD
 A **resource** is any individual Azure object you create: a virtual machine, a storage account, a database, a web app, a virtual network, a key vault. Everything visible in the portal is a resource.
 
 **Key resource properties:**
+
 - Every resource belongs to exactly one resource group
 - Every resource has a type (e.g., `Microsoft.Compute/virtualMachines`)
 - Every resource lives in one region
@@ -274,6 +276,7 @@ graph TD
 ```
 
 **What you can do with management groups:**
+
 - Apply Azure Policy across all subscriptions (e.g., "no resources outside approved regions")
 - Assign RBAC roles that inherit down to all subscriptions and resource groups
 - Organize subscriptions into a hierarchy that mirrors your org structure
@@ -304,6 +307,7 @@ sequenceDiagram
 ```
 
 ARM provides a consistent layer that means:
+
 - **Every interface works the same way** — portal, CLI, PowerShell, Terraform, Bicep all call the same ARM API
 - **Declarative deployments** — you can describe the desired state and ARM figures out the steps
 - **Template exports** — any resource you create manually can be exported as a JSON template for reuse
@@ -408,6 +412,7 @@ graph TD
 A lock applied to a resource group automatically protects every resource inside it. You don't need to lock each resource individually.
 
 **Lock management rules:**
+
 - Only **Owner** and **User Access Administrator** roles can create or delete locks
 - A lock overrides permissions — even an Owner cannot delete a locked resource without first removing the lock
 - Locks don't affect read operations — resources function normally under a lock
@@ -481,6 +486,7 @@ graph LR
 ```
 
 **What Cloud Shell gives you:**
+
 - **Azure CLI** pre-installed and pre-authenticated
 - **Azure PowerShell** module pre-installed
 - **Common tools**: git, terraform, kubectl, helm, python, node, .NET SDK — all ready to use
@@ -488,6 +494,7 @@ graph LR
 - **Editor**: a built-in Monaco editor (same as VS Code) accessible via `code filename`
 
 **When to use Cloud Shell vs the portal:**
+
 - Portal GUI for creating and exploring resources interactively
 - Cloud Shell for running scripts, batch operations, or commands that are faster to type than click
 - Cloud Shell when you're following documentation that provides CLI commands
@@ -640,6 +647,7 @@ graph LR
     This is why architecture matters. More dependencies = lower combined SLA. The solution is redundancy: multiple VMs across zones, geo-redundant storage, etc.
 
 **How to improve your SLA:**
+
 - Use Availability Zones for VMs (99.9% → 99.99%)
 - Use geo-redundant storage (adds a second copy in the paired region)
 - Use managed services like Azure SQL instead of SQL on a VM (Microsoft manages the HA)
@@ -715,6 +723,7 @@ graph TD
 **Azure Status** (`status.azure.com`): A public page showing the current status of every Azure service in every region. Green = healthy. Orange = degraded. Red = service disruption.
 
 **Service Health** (in portal): Personalized alerts filtered to the Azure services and regions you actually use. Shows:
+
 - Active incidents affecting your services
 - Planned maintenance windows
 - Health advisories (non-incident announcements)
@@ -788,6 +797,7 @@ All steps below are **✅ Free Tier** (browsing is free — you only pay when yo
 The Azure Portal home screen is a **dashboard** — and you can fully customize it, create multiple dashboards, and share them with teammates.
 
 **What you can pin to a dashboard:**
+
 - Any resource (VM, storage account, database)
 - Metrics charts (CPU usage, request rate, error rate)
 - Cost Management charts (spending trends by resource group)
@@ -797,6 +807,7 @@ The Azure Portal home screen is a **dashboard** — and you can fully customize 
 - Azure Monitor alert summaries
 
 **Multiple dashboards:** Create separate dashboards for different purposes:
+
 - "Daily Operations" — health and alerts for running workloads
 - "Cost Overview" — spending by resource group and tag
 - "Project Alpha" — all resources for a specific project

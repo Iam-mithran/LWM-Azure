@@ -124,16 +124,16 @@ Every option on this blade matters, and two of them are permanent, so we're goin
 
 2. **Basics tab:** **✅**
 
-   | Setting | Value | Why |
-   |---|---|---|
-   | **Resource group** | `rg-day18-demo` | |
-   | **Key vault name** | `kv-lwm-day18-<yourname>` | **Globally unique** — it becomes a DNS name, `https://<name>.vault.azure.net`. Alphanumerics and hyphens, 3–24 characters. |
-   | **Region** | Same region you've been using | The vault is regional. Put it near the apps that will read from it — every secret fetch is a network call. |
-   | **Pricing tier** | **Standard** | Premium's only difference is HSM-backed keys. More on this in Part 7. |
+    | Setting | Value | Why |
+    |---|---|---|
+    | **Resource group** | `rg-day18-demo` | |
+    | **Key vault name** | `kv-lwm-day18-<yourname>` | **Globally unique** — it becomes a DNS name, `https://<name>.vault.azure.net`. Alphanumerics and hyphens, 3–24 characters. |
+    | **Region** | Same region you've been using | The vault is regional. Put it near the apps that will read from it — every secret fetch is a network call. |
+    | **Pricing tier** | **Standard** | Premium's only difference is HSM-backed keys. More on this in Part 7. |
 
 3. **Days to retain deleted vaults:** leave at **90**. **✅**
 
-   Read that field carefully, because the portal is being slightly coy about what it controls. This is the **soft-delete retention period** — how long a deleted vault, *and every deleted object inside it*, stays recoverable before it can be permanently purged. Legal range is **7 to 90 days**.
+    Read that field carefully, because the portal is being slightly coy about what it controls. This is the **soft-delete retention period** — how long a deleted vault, *and every deleted object inside it*, stays recoverable before it can be permanently purged. Legal range is **7 to 90 days**.
 
     !!! danger "This number can never be changed"
         Once the vault is created, the retention period is **fixed for the life of the vault**. There is no setting to edit, no support ticket that changes it. If you need 7 days and you created it with 90, your only option is to create a new vault and migrate.
@@ -153,7 +153,7 @@ Every option on this blade matters, and two of them are permanent, so we're goin
 
 5. **Access configuration tab.** Confirm the **Permission model** is set to **Azure role-based access control**. It should already be selected. **✅**
 
-   Don't change it — but do notice the other option sitting there, *Vault access policy*, and notice which one the portal picked for you. That default is new, it's the whole subject of Part 3, and it has a deadline attached.
+    Don't change it — but do notice the other option sitting there, *Vault access policy*, and notice which one the portal picked for you. That default is new, it's the whole subject of Part 3, and it has a deadline attached.
 
 6. **Networking tab:** leave **Public access** enabled, **All networks**. **✅** We'll come back and lock this down properly in Part 11.
 
@@ -261,13 +261,13 @@ We're going to store the connection string for `db-lwm-demo`, the SQL database f
 3. **Key vault → Objects → Secrets → + Generate/Import**. **✅**
 4. Fill it in: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Upload options** | Manual |
-   | **Name** | `DbConnectionString` — alphanumerics and hyphens only; **no underscores**, which catches people out |
-   | **Secret value** | Paste the connection string |
-   | **Set expiration date** | Tick it, choose a date about 90 days out |
-   | **Enabled** | Yes |
+    | Field | Value |
+    |---|---|
+    | **Upload options** | Manual |
+    | **Name** | `DbConnectionString` — alphanumerics and hyphens only; **no underscores**, which catches people out |
+    | **Secret value** | Paste the connection string |
+    | **Set expiration date** | Tick it, choose a date about 90 days out |
+    | **Enabled** | Yes |
 
 5. **Create**. Open the secret and click into the version that appears. Note the **Secret Identifier** — the full versioned URI. **Copy it; Part 10 needs it.** **✅**
 6. Click **Show Secret Value** and confirm it round-trips. **✅**
@@ -354,23 +354,23 @@ Self-signed means no CA, no cost beyond normal operations, and no browser will t
 1. **Key vault → Objects → Certificates → + Generate/Import**. **✅**
 2. Fill it in: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Method of Certificate Creation** | Generate |
-   | **Certificate Name** | `cert-lwm-demo` |
-   | **Type of Certificate Authority** | **Self-signed certificate** |
-   | **Subject** | `CN=lwm-demo.local` |
-   | **Validity Period** | 12 months |
-   | **Content Type** | PKCS #12 |
-   | **Lifetime Action Type** | *Automatically renew at a given percentage lifetime* — 80% |
+    | Field | Value |
+    |---|---|
+    | **Method of Certificate Creation** | Generate |
+    | **Certificate Name** | `cert-lwm-demo` |
+    | **Type of Certificate Authority** | **Self-signed certificate** |
+    | **Subject** | `CN=lwm-demo.local` |
+    | **Validity Period** | 12 months |
+    | **Content Type** | PKCS #12 |
+    | **Lifetime Action Type** | *Automatically renew at a given percentage lifetime* — 80% |
 
 3. **Create.** It takes a few seconds to issue. **✅**
 4. Open the certificate → the current version. Note the **Certificate Identifier**, and **Download in CER format** — that's the public half, safe to share. **✅**
 5. Now the thing that surprises people. Go to **Objects → Keys**. **✅**
 
-   **`cert-lwm-demo` is in the keys list.**
+    **`cert-lwm-demo` is in the keys list.**
 
-   Go to **Objects → Secrets**. **It's there too.** One certificate, three addressable objects: the certificate, its private key, and the full PFX bundle as a secret.
+    Go to **Objects → Secrets**. **It's there too.** One certificate, three addressable objects: the certificate, its private key, and the full PFX bundle as a secret.
 
 6. Click **Issuance Policy** on the certificate and read it. Everything about how this certificate renews lives here. Note the **Advanced Policy Configuration** — including the option to select an integrated CA instead of self-signed. **💳 That path costs $3 per renewal request, so we're reading it, not clicking it.** **✅**
 
@@ -454,18 +454,18 @@ Yesterday: a Contributor on a storage account could delete the account and could
 1. As admin, **Key vault → Access control (IAM) → Role assignments**. Find your own account — **Owner**, inherited from the subscription. **✅**
 2. Go to **Objects → Secrets**. You can see `DbConnectionString` and read its value. **✅**
 
-   Now here's the question, and answer it before you click: **is that because you're the Owner?**
+    Now here's the question, and answer it before you click: **is that because you're the Owner?**
 
 3. **Access control (IAM) → + Add → Add role assignment → `Key Vault Secrets User` → Members: `grp-finance-team` → Review + assign.** **✅**
 4. In the private window, sign Priya out and back in for a fresh token, and go to the vault. **✅**
 5. **Objects → Secrets → `DbConnectionString` → current version → Show Secret Value.** **✅**
 
-   **She reads it.** Priya has no Owner role, no Contributor role, nothing at subscription level. One data-plane role assignment, scoped to one vault, and she can read exactly the secrets in it — and nothing else in your entire Azure estate.
+    **She reads it.** Priya has no Owner role, no Contributor role, nothing at subscription level. One data-plane role assignment, scoped to one vault, and she can read exactly the secrets in it — and nothing else in your entire Azure estate.
 
 6. Have her click **Objects → Keys**. **Denied.** Secrets User is secrets only. **✅**
 7. Now the reveal. Back as admin: **IAM → Role assignments**, find **your own** Owner assignment and read what it grants. Then go to **Objects → Secrets** and try to read the value again. **✅**
 
-   **It still works — but not for the reason you think.** Owner includes `Microsoft.Authorization/*`, which means Owner can *grant itself* any Key Vault data role at any moment. The portal leans on that. Assign someone **Contributor** instead — which has no `roleAssignments/write` — and watch the difference: they can delete the entire vault, reconfigure its networking, change its permission model, and **the secret list comes back as an access error.**
+    **It still works — but not for the reason you think.** Owner includes `Microsoft.Authorization/*`, which means Owner can *grant itself* any Key Vault data role at any moment. The portal leans on that. Assign someone **Contributor** instead — which has no `roleAssignments/write` — and watch the difference: they can delete the entire vault, reconfigure its networking, change its permission model, and **the secret list comes back as an access error.**
 
     !!! warning "State this one precisely in an interview"
         The clean, correct sentence is: **"Control-plane roles like Contributor and Key Vault Contributor grant no data access. A subscription Owner can read secrets, but only because Owner can assign itself the data role — not because Owner includes data permissions."**
@@ -515,7 +515,7 @@ That's the pattern you want for a platform team: they onboard applications to va
 2. Open **Key Vault Data Access Administrator** → **View** → **JSON**. Look at `Actions`: it has `roleAssignments/write`, but read the `conditions` — that's the ABAC rule limiting it to Key Vault roles only. **✅**
 3. Open **Key Vault Contributor** → **JSON**. `Actions` covers `Microsoft.KeyVault/*`. Now look at **`DataActions`**. **✅**
 
-   **It's empty.** The whole of Part 8 in one screenshot.
+    **It's empty.** The whole of Part 8 in one screenshot.
 
 ---
 
@@ -560,7 +560,7 @@ We deleted last video's App Service at cleanup, so we need a fresh one.
 6. **Members:** change **Assign access to** from *User, group, or service principal* to **Managed identity** → **+ Select members** → **Managed identity: App Service** → pick `app-lwm-day18-<yourname>`. **✅**
 7. **Review + assign.** **✅**
 
-   Note what you did not do: you did not create a credential, copy a client ID, or store a password. **The role assignment *is* the integration.**
+    Note what you did not do: you did not create a credential, copy a client ID, or store a password. **The role assignment *is* the integration.**
 
     !!! tip "Least privilege, on camera"
         We picked *Key Vault Secrets User*, not *Key Vault Administrator* and definitely not *Contributor*. The app reads one secret; it gets exactly the permission to read secrets, at exactly the scope of one vault. If this app is ever compromised, that's the entire blast radius.
@@ -572,17 +572,17 @@ Here's the elegant part. App Service understands a special syntax in app setting
 8. **App Service → Settings → Environment variables → App settings → + Add.** **✅**
 9. **Name:** `DbConnection`. **Value** — one of these two forms: **✅**
 
-   ```text
-   @Microsoft.KeyVault(SecretUri=https://kv-lwm-day18-<yourname>.vault.azure.net/secrets/DbConnectionString)
-   ```
+    ```text
+    @Microsoft.KeyVault(SecretUri=https://kv-lwm-day18-<yourname>.vault.azure.net/secrets/DbConnectionString)
+    ```
 
-   or the equivalent, which many people find easier to read:
+    or the equivalent, which many people find easier to read:
 
-   ```text
-   @Microsoft.KeyVault(VaultName=kv-lwm-day18-<yourname>;SecretName=DbConnectionString)
-   ```
+    ```text
+    @Microsoft.KeyVault(VaultName=kv-lwm-day18-<yourname>;SecretName=DbConnectionString)
+    ```
 
-   **Leave the version off**, so the app follows the current version and picks up rotations automatically.
+    **Leave the version off**, so the app follows the current version and picks up rotations automatically.
 
 10. **Apply → Apply** to save. The app restarts. **✅**
 11. Wait a moment, then look at the app settings list. Next to `DbConnection` you should see a **green tick and the source shown as "Key Vault Reference"**. **✅**
@@ -610,7 +610,7 @@ Two portal tools worth knowing: **Edit the setting** and the dialog shows the li
     This caching is a feature, not a limitation. It's exactly the caching Part 7 said you should be doing, implemented for you.
 
 !!! tip "The same pattern, everywhere"
-    Key Vault references work identically in **Azure Functions** and **Logic Apps (Standard)**. **AKS** does the equivalent with the Secrets Store CSI driver. **Azure DevOps** pipelines do it with a variable group linked to a vault — that's Day 22. **Data Factory, App Configuration, API Management** — all the same shape: managed identity, data-plane role, reference instead of value.
+    Key Vault references work identically in **Azure Functions** and **Logic Apps (Standard)**. **AKS** does the equivalent with the Secrets Store CSI driver. **Azure DevOps** pipelines do it with a variable group linked to a vault — that's Day 23. **Data Factory, App Configuration, API Management** — all the same shape: managed identity, data-plane role, reference instead of value.
 
     Learn it once here and you've learned it for the whole platform.
 
@@ -688,12 +688,12 @@ The attack it defends against is specific: an attacker with admin access destroy
 2. Select it → **Delete**. Confirm. It disappears from the list. **✅**
 3. Click **Manage deleted secrets** at the top of the Secrets blade. **✅**
 
-   **There it is** — with the deletion date and the scheduled purge date.
+    **There it is** — with the deletion date and the scheduled purge date.
 
 4. Select it → **Recover**. Go back to the Secrets list. **It's back, same name, same versions, same identifiers.** **✅**
 5. Delete it again, go back into **Manage deleted secrets**, and this time select it and click **Purge**. **Now it is genuinely gone.** **✅**
 
-   Notice that Purge was available — because we left purge protection **off**. With it on, that button would be there and would refuse. That's the difference in one screen.
+    Notice that Purge was available — because we left purge protection **off**. With it on, that button would be there and would refuse. That's the difference in one screen.
 
 6. Bonus: search **Key vaults** in the portal and click **Manage deleted vaults** on the toolbar. Any vault you've soft-deleted in this subscription is listed there. **This is the blade to remember when Azure tells you a vault name is taken and you're certain it isn't.** **✅**
 
@@ -746,14 +746,14 @@ Which brings the day full circle: **because the secret lives in exactly one plac
 
 3. Go and do a few operations — read a secret, list the keys. Then **Monitoring → Logs** and run: **✅**
 
-   ```kusto
-   AzureDiagnostics
-   | where ResourceType == "VAULTS"
-   | project TimeGenerated, OperationName, identity_claim_upn_s, ResultSignature
-   | order by TimeGenerated desc
-   ```
+    ```kusto
+    AzureDiagnostics
+    | where ResourceType == "VAULTS"
+    | project TimeGenerated, OperationName, identity_claim_upn_s, ResultSignature
+    | order by TimeGenerated desc
+    ```
 
-   Logs can take a few minutes to arrive. When they do, **there's your audit trail** — every access to the vault, with the identity that made it. Find the App Service's managed identity fetching `DbConnectionString`. That's your Part 10 demo, recorded.
+    Logs can take a few minutes to arrive. When they do, **there's your audit trail** — every access to the vault, with the identity that made it. Find the App Service's managed identity fetching `DbConnectionString`. That's your Part 10 demo, recorded.
 
 4. Open **Monitoring → Alerts** and note you could alert on `ServiceApiResult` — the standard alert for *someone is being denied access to the vault*, which is either a misconfiguration or an intrusion, and you want to know either way. **✅**
 
@@ -798,10 +798,10 @@ It is **consumption-priced on data ingestion** and gets expensive quickly, so th
 1. Search **Microsoft Defender for Cloud** → **Overview**. **✅**
 2. Look at your **Secure Score**. It won't be great, and that's the point. **✅**
 3. **Recommendations** → filter for `Key Vault`. You will very likely see several of today's decisions come back at you: **✅**
-   - *Key vaults should have deletion protection enabled* — that's purge protection, which we deliberately left off
-   - *Key vaults should have soft delete enabled* — this one you'll pass, because it's mandatory now
-   - *Azure Key Vault should use RBAC permission model* — pass, because it's the default
-   - *Private endpoint should be configured for Key Vault* — fail, and now you know exactly what it costs to fix
+    - *Key vaults should have deletion protection enabled* — that's purge protection, which we deliberately left off
+    - *Key vaults should have soft delete enabled* — this one you'll pass, because it's mandatory now
+    - *Azure Key Vault should use RBAC permission model* — pass, because it's the default
+    - *Private endpoint should be configured for Key Vault* — fail, and now you know exactly what it costs to fix
 4. Open one recommendation and read its structure: description, affected resources, remediation steps, and often a **Fix** button that applies the change directly. **✅**
 5. Click **Regulatory compliance** and look at your subscription against a benchmark. **✅** 💳 *Some standards need a paid Defender plan; the default benchmark view is free.*
 
@@ -852,8 +852,8 @@ It is **consumption-priced on data ingestion** and gets expensive quickly, so th
     !!! tip "This step is the practical lesson of Part 12"
         Deleting the resource group felt like cleanup, and it left something behind that you can only see from a different blade. That is exactly how people end up unable to reuse a vault name six weeks later. **Always purge test vaults deliberately.**
 
-5. **Keep `Priya Sharma` and `grp-finance-team`.** Still free, and the Capstone on Day 30 uses them again. **✅**
-6. **Keep `db-lwm-demo`** — Day 30 needs it. **✅**
+5. **Keep `Priya Sharma` and `grp-finance-team`.** Still free, and Priya comes back on Day 21 as our code reviewer. **✅**
+6. **`db-lwm-demo` is optional from here.** It's on the free offer, so keep it to practise with or delete it. The Day 20 capstone builds its own database from scratch. **✅**
 
 ---
 

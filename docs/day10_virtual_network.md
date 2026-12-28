@@ -125,22 +125,22 @@ Let's build the foundation. You'll create a VNet and two subnets inside it.
 
 1. In the Azure Portal, search for **Virtual networks** and click **+ Create**.
 2. On the **Basics** tab:
-   - **Subscription:** your subscription
-   - **Resource group:** create a new one called `rg-networking-demo` (keeping networking resources together)
-   - **Virtual network name:** `vnet-demo`
-   - **Region:** East US (or your preferred region — just be consistent across today's demos)
+    - **Subscription:** your subscription
+    - **Resource group:** create a new one called `rg-networking-demo` (keeping networking resources together)
+    - **Virtual network name:** `vnet-demo`
+    - **Region:** East US (or your preferred region — just be consistent across today's demos)
 3. Click **Next: IP Addresses**.
 4. You'll see a default address space already populated — `10.0.0.0/16`. Leave it as-is.
 5. **Delete the default subnet** that Azure pre-creates (click the trash icon). You'll add your own with meaningful names.
 6. Click **+ Add a subnet** to create the first subnet:
-   - **Name:** `public-subnet`
-   - **Subnet address range:** `10.0.1.0/24`
-   - Leave everything else as default
-   - Click **Add**
+    - **Name:** `public-subnet`
+    - **Subnet address range:** `10.0.1.0/24`
+    - Leave everything else as default
+    - Click **Add**
 7. Click **+ Add a subnet** again for the second subnet:
-   - **Name:** `private-subnet`
-   - **Subnet address range:** `10.0.2.0/24`
-   - Click **Add**
+    - **Name:** `private-subnet`
+    - **Subnet address range:** `10.0.2.0/24`
+    - Click **Add**
 8. Click **Review + create**, then **Create**.
 
 Wait about 30 seconds. Once the deployment completes, click **Go to resource**. You'll see your VNet with both subnets listed under **Subnets** in the left menu. Click on `public-subnet` — notice the **Available IP addresses** count shows **251**, not 256. That's the 5 Azure-reserved addresses we just discussed, subtracted automatically. Right now, nothing is deployed into either subnet — those slots are all available.
@@ -170,11 +170,13 @@ Rules are evaluated in priority order. The moment a rule matches, Azure applies 
 Azure gives you a set of **default rules** in every NSG that you can't delete. These ensure basic connectivity works without configuration:
 
 **Default inbound rules:**
+
 - Allow all traffic from within the VNet (priority 65000)
 - Allow traffic from Azure Load Balancer (priority 65001)
 - Deny everything else (priority 65500)
 
 **Default outbound rules:**
+
 - Allow all outbound to within the VNet (priority 65000)
 - Allow all outbound to the internet (priority 65001)
 - Deny everything else (priority 65500)
@@ -204,9 +206,9 @@ Let's create an NSG for the public subnet that allows SSH (so you can manage you
 
 1. In the portal, search for **Network security groups** and click **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-networking-demo`
-   - **Name:** `nsg-public-subnet`
-   - **Region:** East US
+    - **Resource group:** `rg-networking-demo`
+    - **Name:** `nsg-public-subnet`
+    - **Region:** East US
 3. Click **Review + create**, then **Create**.
 4. Go to the resource once deployed.
 
@@ -216,26 +218,26 @@ Let's create an NSG for the public subnet that allows SSH (so you can manage you
 2. You'll see the three default rules listed with priorities 65000, 65001, 65500.
 3. Click **+ Add**.
 4. Fill in:
-   - **Source:** Any (for demo — in production, lock this to your IP)
-   - **Source port ranges:** * (outbound port of the caller — always * for inbound rules)
-   - **Destination:** Any
-   - **Service:** SSH (this auto-fills port 22 / TCP)
-   - **Action:** Allow
-   - **Priority:** 100
-   - **Name:** `Allow-SSH`
+    - **Source:** Any (for demo — in production, lock this to your IP)
+    - **Source port ranges:** * (outbound port of the caller — always * for inbound rules)
+    - **Destination:** Any
+    - **Service:** SSH (this auto-fills port 22 / TCP)
+    - **Action:** Allow
+    - **Priority:** 100
+    - **Name:** `Allow-SSH`
 5. Click **Add**.
 
 **Step 3 — Add an inbound rule for HTTP (port 80):**
 
 1. Click **+ Add** again.
 2. Fill in:
-   - **Source:** Any
-   - **Source port ranges:** *
-   - **Destination:** Any
-   - **Service:** HTTP (auto-fills port 80 / TCP)
-   - **Action:** Allow
-   - **Priority:** 110
-   - **Name:** `Allow-HTTP`
+    - **Source:** Any
+    - **Source port ranges:** *
+    - **Destination:** Any
+    - **Service:** HTTP (auto-fills port 80 / TCP)
+    - **Action:** Allow
+    - **Priority:** 110
+    - **Name:** `Allow-HTTP`
 3. Click **Add**.
 
 Your inbound rules now show both custom rules at priority 100 and 110, followed by the three Azure defaults.
@@ -247,8 +249,8 @@ An NSG does nothing until you attach it to something.
 1. In the NSG blade, click **Subnets** in the left menu.
 2. Click **+ Associate**.
 3. Select:
-   - **Virtual network:** `vnet-demo`
-   - **Subnet:** `public-subnet`
+    - **Virtual network:** `vnet-demo`
+    - **Subnet:** `public-subnet`
 4. Click **OK**.
 
 Done. Every resource you deploy into `public-subnet` is now protected by these rules. The private subnet has no NSG yet — we'll leave it that way for now. Nothing from the internet can reach `private-subnet` because resources there have no public IP, and we won't create any.
@@ -285,11 +287,11 @@ Our `nsg-public-subnet` already allows SSH (22) and HTTP (80) from earlier in th
 
 1. Go to `nsg-public-subnet` → **Inbound security rules** → **+ Add**.
 2. Fill in:
-   - **Source:** Any (demo only — lock this to your own IP in production)
-   - **Service:** RDP (auto-fills port 3389 / TCP)
-   - **Action:** Allow
-   - **Priority:** 120
-   - **Name:** `Allow-RDP`
+    - **Source:** Any (demo only — lock this to your own IP in production)
+    - **Service:** RDP (auto-fills port 3389 / TCP)
+    - **Action:** Allow
+    - **Priority:** 120
+    - **Name:** `Allow-RDP`
 3. Click **Add**.
 
 `public-subnet` can now accept SSH, HTTP, and RDP. `private-subnet` still has no NSG attached at all — which matters in a moment.
@@ -311,10 +313,10 @@ Create one or both of these — do both if you want the full Windows + Linux com
 7. **Authentication type:** SSH public key (generate a new key pair if you don't have one)
 8. **Username:** `azureuser`
 9. On the **Networking** tab:
-   - **Virtual network:** `vnet-demo`
-   - **Subnet:** `public-subnet`
-   - **Public IP:** Create new
-   - **NIC network security group:** None (the subnet-level NSG already covers this VM)
+    - **Virtual network:** `vnet-demo`
+    - **Subnet:** `public-subnet`
+    - **Public IP:** Create new
+    - **NIC network security group:** None (the subnet-level NSG already covers this VM)
 10. **Review + create** → **Create**. Download the private key when prompted — you'll need it to SSH in.
 
 **Windows public VM:**
@@ -327,10 +329,10 @@ Create one or both of these — do both if you want the full Windows + Linux com
 6. **Size:** Standard_B1s
 7. **Authentication type:** Password — set a username (e.g. `azureadmin`) and a strong password
 8. On the **Networking** tab:
-   - **Virtual network:** `vnet-demo`
-   - **Subnet:** `public-subnet`
-   - **Public IP:** Create new
-   - **NIC network security group:** None
+    - **Virtual network:** `vnet-demo`
+    - **Subnet:** `public-subnet`
+    - **Public IP:** Create new
+    - **NIC network security group:** None
 9. **Review + create** → **Create**.
 
 ### Step 3 — Deploy the Private VMs (No Public IP, in `private-subnet`)
@@ -344,10 +346,10 @@ Create one or both of these — do both if you want the full Windows + Linux com
 3. **Image:** Ubuntu Server 24.04 LTS, **Size:** Standard_B1s
 4. **Authentication type:** SSH public key — you can reuse the same key pair from `vm-public-linux`
 5. On the **Networking** tab:
-   - **Virtual network:** `vnet-demo`
-   - **Subnet:** `private-subnet`
-   - **Public IP:** **None** ← this is the entire point of this VM
-   - **NIC network security group:** None
+    - **Virtual network:** `vnet-demo`
+    - **Subnet:** `private-subnet`
+    - **Public IP:** **None** ← this is the entire point of this VM
+    - **NIC network security group:** None
 6. **Review + create** → **Create**.
 
 **Windows private VM:**
@@ -356,10 +358,10 @@ Create one or both of these — do both if you want the full Windows + Linux com
 2. **Image:** Windows Server 2022 Datacenter, **Size:** Standard_B1s
 3. **Authentication type:** Password — reuse or set a new username/password.
 4. On the **Networking** tab:
-   - **Virtual network:** `vnet-demo`
-   - **Subnet:** `private-subnet`
-   - **Public IP:** **None**
-   - **NIC network security group:** None
+    - **Virtual network:** `vnet-demo`
+    - **Subnet:** `private-subnet`
+    - **Public IP:** **None**
+    - **NIC network security group:** None
 5. **Review + create** → **Create**.
 
 Once all four are deployed, note each VM's **private IP** from its Overview page — something like `10.0.1.4` and `10.0.1.5` for the two public-subnet VMs, `10.0.2.4` and `10.0.2.5` for the two private-subnet VMs. The public VMs will also show a **public IP** like `20.x.x.x`; the private VMs will show **no public IP field at all** — there's nothing to show, because none was ever attached.
@@ -453,25 +455,25 @@ graph LR
 
 1. Search for **Public IP addresses** → **+ Create**.
 2. Fill in:
-   - **Resource group:** `rg-networking-demo`
-   - **Name:** `pip-natgw-demo`
-   - **SKU:** Standard (NAT Gateway requires Standard SKU)
-   - **Region:** East US
+    - **Resource group:** `rg-networking-demo`
+    - **Name:** `pip-natgw-demo`
+    - **SKU:** Standard (NAT Gateway requires Standard SKU)
+    - **Region:** East US
 3. **Review + create** → **Create**.
 
 **Step 2 — Create the NAT Gateway:**
 
 1. Search for **NAT gateways** → **+ Create**.
 2. On **Basics**:
-   - **Resource group:** `rg-networking-demo`
-   - **Name:** `natgw-demo`
-   - **Region:** East US
-   - **Idle timeout:** leave default (4 minutes)
+    - **Resource group:** `rg-networking-demo`
+    - **Name:** `natgw-demo`
+    - **Region:** East US
+    - **Idle timeout:** leave default (4 minutes)
 3. On **Outbound IP**:
-   - **Public IP addresses:** select `pip-natgw-demo`
+    - **Public IP addresses:** select `pip-natgw-demo`
 4. On **Subnet**:
-   - **Virtual network:** `vnet-demo`
-   - **Subnets:** check `private-subnet`
+    - **Virtual network:** `vnet-demo`
+    - **Subnets:** check `private-subnet`
 5. **Review + create** → **Create**.
 
 **Step 3 — Verify it from inside the private VM:**

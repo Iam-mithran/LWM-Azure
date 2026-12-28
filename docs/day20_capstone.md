@@ -388,20 +388,20 @@ We start with the budget. Not because it's exciting, but because **a budget aler
 2. **+ Add**. **Scope:** leave it at your subscription. **✅**
 3. Fill it in: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Name** | `budget-capstone` |
-   | **Reset period** | Monthly |
-   | **Creation date / Expiration date** | Leave the defaults |
-   | **Budget amount** | `10` |
+    | Field | Value |
+    |---|---|
+    | **Name** | `budget-capstone` |
+    | **Reset period** | Monthly |
+    | **Creation date / Expiration date** | Leave the defaults |
+    | **Budget amount** | `10` |
 
 4. **Next**, then set alert conditions: **✅**
 
-   | % of budget | Action |
-   |---|---|
-   | **50%** | Email |
-   | **80%** | Email |
-   | **100%** | Email |
+    | % of budget | Action |
+    |---|---|
+    | **50%** | Email |
+    | **80%** | Email |
+    | **100%** | Email |
 
 5. Put your email address in **Alert recipients** and **Create**. **✅**
 
@@ -414,7 +414,7 @@ We start with the budget. Not because it's exciting, but because **a budget aler
 
 6. **Resource groups → + Create.** **Name:** `rg-lwm-capstone`. **Region:** your standard region. **Review + create → Create.** **✅**
 
-   Remember from Day 2 that the resource group's region only stores its *metadata* — resources inside it can live anywhere. We're still going to put everything in one region today, because **App Service VNet integration requires the app and the VNet to be in the same region.**
+    Remember from Day 2 that the resource group's region only stores its *metadata* — resources inside it can live anywhere. We're still going to put everything in one region today, because **App Service VNet integration requires the app and the VNet to be in the same region.**
 
 #### Hands-On: Create the VNet and All Four Subnets ✅
 
@@ -426,14 +426,14 @@ We build all the subnets now, in one pass, from the plan in Part 4. Creating sub
 
 9. **+ Add a subnet** — first the app tier: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Subnet purpose** | Default |
-   | **Name** | `snet-app` |
-   | **Starting address** | `10.20.2.0` |
-   | **Size** | `/24 (256 addresses)` |
+    | Field | Value |
+    |---|---|
+    | **Subnet purpose** | Default |
+    | **Name** | `snet-app` |
+    | **Starting address** | `10.20.2.0` |
+    | **Size** | `/24 (256 addresses)` |
 
-   Leave NAT gateway, NSG and route table blank — we attach those later, deliberately, so you see each one do its job.
+    Leave NAT gateway, NSG and route table blank — we attach those later, deliberately, so you see each one do its job.
 
 10. **+ Add a subnet** again — the data tier: **Name** `snet-data`, **Starting address** `10.20.3.0`, **Size** `/24`. **✅**
 
@@ -498,41 +498,41 @@ Day 10 taught ASGs; this is where they earn their place. Instead of writing `10.
 
 1. Search **Application security groups** → **+ Create**. **Resource group:** `rg-lwm-capstone`. **Name:** `asg-app-tier`. **Region:** same. **Review + create → Create.** **✅**
 
-   That's the whole resource. An ASG is just a named, empty group — it has no settings. Its value appears when you use it as a source or destination in a rule.
+    That's the whole resource. An ASG is just a named, empty group — it has no settings. Its value appears when you use it as a source or destination in a rule.
 
 #### Hands-On: Build `nsg-app` ✅
 
 2. **Network security groups → + Create.** **Name:** `nsg-app`, resource group `rg-lwm-capstone`, same region. **Create.** **✅**
 3. Open it → **Settings → Inbound security rules → + Add.** Create the first rule: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Source** | IP Addresses |
-   | **Source IP addresses/CIDR ranges** | `10.20.1.0/26` |
-   | **Source port ranges** | `*` |
-   | **Destination** | **Application security group** |
-   | **Destination application security group** | `asg-app-tier` |
-   | **Service** | HTTP |
-   | **Destination port ranges** | `80` |
-   | **Protocol** | TCP |
-   | **Action** | Allow |
-   | **Priority** | `100` |
-   | **Name** | `Allow-Web-To-App-80` |
+    | Field | Value |
+    |---|---|
+    | **Source** | IP Addresses |
+    | **Source IP addresses/CIDR ranges** | `10.20.1.0/26` |
+    | **Source port ranges** | `*` |
+    | **Destination** | **Application security group** |
+    | **Destination application security group** | `asg-app-tier` |
+    | **Service** | HTTP |
+    | **Destination port ranges** | `80` |
+    | **Protocol** | TCP |
+    | **Action** | Allow |
+    | **Priority** | `100` |
+    | **Name** | `Allow-Web-To-App-80` |
 
-   Read that rule out loud: *"traffic from the App Service integration subnet may reach anything tagged as app tier, on port 80."* That's the web tier's permission, and nothing else has it.
+    Read that rule out loud: *"traffic from the App Service integration subnet may reach anything tagged as app tier, on port 80."* That's the web tier's permission, and nothing else has it.
 
 4. **+ Add** the second rule — and this one is the rule people forget, then spend an hour debugging: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Source** | **Service Tag** |
-   | **Source service tag** | `AzureLoadBalancer` |
-   | **Destination** | Any |
-   | **Destination port ranges** | `*` |
-   | **Protocol** | Any |
-   | **Action** | Allow |
-   | **Priority** | `110` |
-   | **Name** | `Allow-LB-HealthProbe` |
+    | Field | Value |
+    |---|---|
+    | **Source** | **Service Tag** |
+    | **Source service tag** | `AzureLoadBalancer` |
+    | **Destination** | Any |
+    | **Destination port ranges** | `*` |
+    | **Protocol** | Any |
+    | **Action** | Allow |
+    | **Priority** | `110` |
+    | **Name** | `Allow-LB-HealthProbe` |
 
     !!! danger "Forget this rule and your load balancer marks every VM unhealthy"
         Health probes don't come from another VM — they come from Azure's infrastructure address `168.63.129.16`, represented by the **`AzureLoadBalancer`** service tag. The default rule 65001 allows it, but **we're about to add a deny at priority 4000, and that deny would sit above the default.**
@@ -541,15 +541,15 @@ Day 10 taught ASGs; this is where they earn their place. Instead of writing `10.
 
 5. **+ Add** the third rule — the one that creates the tier boundary: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Source** | **Service Tag** → `VirtualNetwork` |
-   | **Destination** | Any |
-   | **Destination port ranges** | `*` |
-   | **Protocol** | Any |
-   | **Action** | **Deny** |
-   | **Priority** | `4000` |
-   | **Name** | `Deny-All-VNet-Inbound` |
+    | Field | Value |
+    |---|---|
+    | **Source** | **Service Tag** → `VirtualNetwork` |
+    | **Destination** | Any |
+    | **Destination port ranges** | `*` |
+    | **Protocol** | Any |
+    | **Action** | **Deny** |
+    | **Priority** | `4000` |
+    | **Name** | `Deny-All-VNet-Inbound` |
 
 6. **Settings → Subnets → + Associate** → `vnet-capstone` / `snet-app` → **OK**. **✅**
 
@@ -558,13 +558,13 @@ Day 10 taught ASGs; this is where they earn their place. Instead of writing `10.
 7. Create a second NSG called `nsg-data`, same resource group and region. **✅**
 8. Inbound rule at priority `100`, named `Allow-App-To-SQL`: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Source** | **Application security group** → `asg-app-tier` |
-   | **Destination** | Any |
-   | **Destination port ranges** | `1433` |
-   | **Protocol** | TCP |
-   | **Action** | Allow |
+    | Field | Value |
+    |---|---|
+    | **Source** | **Application security group** → `asg-app-tier` |
+    | **Destination** | Any |
+    | **Destination port ranges** | `1433` |
+    | **Protocol** | TCP |
+    | **Action** | Allow |
 
 9. Inbound rule at priority `4000`, named `Deny-All-VNet-Inbound` — identical to the one on `nsg-app`. **✅**
 10. **Associate** it with `snet-data`. **✅**
@@ -600,24 +600,24 @@ We'll create it the way Day 16 did — **public endpoint, your client IP allowed
 1. **Azure SQL → + Create → SQL databases (Single database) → Create.** **✅**
 2. **Basics:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Resource group** | `rg-lwm-capstone` |
-   | **Database name** | `db-lwm-expenses` |
-   | **Server** | **Create new** (next step) |
+    | Field | Value |
+    |---|---|
+    | **Resource group** | `rg-lwm-capstone` |
+    | **Database name** | `db-lwm-expenses` |
+    | **Server** | **Create new** (next step) |
 
 3. **Create new server:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Server name** | `sql-lwm-cap-<yourname>` — **globally unique**, it becomes `sql-lwm-cap-<yourname>.database.windows.net` |
-   | **Location** | **the same region as `vnet-capstone`** — the private endpoint and the VNet must match |
-   | **Authentication method** | **Use both SQL and Microsoft Entra authentication** |
-   | **Set Microsoft Entra admin** | your own account |
-   | **Server admin login** | `sqladmin` |
-   | **Password** | something strong — **write it down**, it goes into the connection string in Part 16 |
+    | Field | Value |
+    |---|---|
+    | **Server name** | `sql-lwm-cap-<yourname>` — **globally unique**, it becomes `sql-lwm-cap-<yourname>.database.windows.net` |
+    | **Location** | **the same region as `vnet-capstone`** — the private endpoint and the VNet must match |
+    | **Authentication method** | **Use both SQL and Microsoft Entra authentication** |
+    | **Set Microsoft Entra admin** | your own account |
+    | **Server admin login** | `sqladmin` |
+    | **Password** | something strong — **write it down**, it goes into the connection string in Part 16 |
 
-   Click **OK**.
+    Click **OK**.
 
 4. Back on Basics, click **Apply offer** on the *"Want to try Azure SQL Database for free?"* banner. **✅**
 
@@ -629,12 +629,12 @@ We'll create it the way Day 16 did — **public endpoint, your client IP allowed
 7. **Backup storage redundancy:** **Locally-redundant.** **✅**
 8. **Networking** tab: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Connectivity method** | **Public endpoint** — for now |
-   | **Allow Azure services and resources to access this server** | **No** — Day 16 explained why it's wider than it sounds, and we won't need it |
-   | **Add current client IP address** | **Yes** |
-   | **Minimum TLS version** | 1.2 |
+    | Field | Value |
+    |---|---|
+    | **Connectivity method** | **Public endpoint** — for now |
+    | **Allow Azure services and resources to access this server** | **No** — Day 16 explained why it's wider than it sounds, and we won't need it |
+    | **Add current client IP address** | **Yes** |
+    | **Minimum TLS version** | 1.2 |
 
     !!! tip "Why not pick Private endpoint right here?"
         The wizard *can* create a private endpoint at the same time. We deliberately don't, for two reasons: we want to **see the database reachable first** so that disabling public access is a visible change, and the **Private access** tab on the server gives a cleaner walkthrough of the DNS integration in a moment.
@@ -775,7 +775,7 @@ A NAT gateway is the production answer for exactly our shape: machines that need
 4. **Subnet** tab: tick **`snet-app`**. **✅**
 5. **Review + create → Create.** **✅**
 
-   Every VM in `snet-app` now shares `pip-nat-app` for outbound traffic. Nothing on the internet can start a conversation with them — a NAT gateway is strictly one-directional, which is precisely why it's the right tool.
+    Every VM in `snet-app` now shares `pip-nat-app` for outbound traffic. Nothing on the internet can start a conversation with them — a NAT gateway is strictly one-directional, which is precisely why it's the right tool.
 
 #### The cloud-init file
 
@@ -827,20 +827,20 @@ Three things in there are worth pointing at:
 6. **Virtual machines → + Create → Azure virtual machine.** **✅**
 7. **Basics:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Resource group** | `rg-lwm-capstone` |
-   | **Virtual machine name** | `vm-app-1` |
-   | **Region** | your region |
-   | **Availability options** | **Availability zone** |
-   | **Availability zone** | **Zone 1** |
-   | **Security type** | Standard (or Trusted launch — either is fine) |
-   | **Image** | **Ubuntu Server 24.04 LTS — x64 Gen2** |
-   | **Size** | **Standard_B1s** |
-   | **Authentication type** | **Password** |
-   | **Username** | `azureuser` |
-   | **Password** | something strong — **write it down**, you need it for Bastion |
-   | **Public inbound ports** | **None** |
+    | Field | Value |
+    |---|---|
+    | **Resource group** | `rg-lwm-capstone` |
+    | **Virtual machine name** | `vm-app-1` |
+    | **Region** | your region |
+    | **Availability options** | **Availability zone** |
+    | **Availability zone** | **Zone 1** |
+    | **Security type** | Standard (or Trusted launch — either is fine) |
+    | **Image** | **Ubuntu Server 24.04 LTS — x64 Gen2** |
+    | **Size** | **Standard_B1s** |
+    | **Authentication type** | **Password** |
+    | **Username** | `azureuser` |
+    | **Password** | something strong — **write it down**, you need it for Bastion |
+    | **Public inbound ports** | **None** |
 
     !!! tip "Why password auth here, when SSH keys are better?"
         SSH keys are the right answer in production and Day 3 showed them. Today we use a password purely because **Bastion Developer's browser login is one field instead of an uploaded private key**, and this build has enough moving parts already.
@@ -850,14 +850,14 @@ Three things in there are worth pointing at:
 8. **Disks** tab: **Standard SSD** is fine. Nothing else to change. **✅**
 9. **Networking** tab: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Virtual network** | `vnet-capstone` |
-   | **Subnet** | **`snet-app` (10.20.2.0/24)** |
-   | **Public IP** | **None** |
-   | **NIC network security group** | **None** |
-   | **Delete public IP and NIC when VM is deleted** | ticked |
-   | **Load balancing options** | None (we build the load balancer in Part 11) |
+    | Field | Value |
+    |---|---|
+    | **Virtual network** | `vnet-capstone` |
+    | **Subnet** | **`snet-app` (10.20.2.0/24)** |
+    | **Public IP** | **None** |
+    | **NIC network security group** | **None** |
+    | **Delete public IP and NIC when VM is deleted** | ticked |
+    | **Load balancing options** | None (we build the load balancer in Part 11) |
 
     **NIC network security group: None** is deliberate. `nsg-app` is attached to the *subnet*, so every NIC in it is already covered. A second NSG on the NIC would mean two rule sets evaluated in sequence, which is the single most confusing thing you can do to your future self debugging connectivity.
 
@@ -919,23 +919,23 @@ For a single-VNet lab where we connect to one machine at a time, the Developer S
 1. **`vm-app-1` → Connect → Connect via Bastion** (or from the VNet: **Connect → Bastion**). **✅**
 2. Choose **Authentication Type: VM Password**, enter `azureuser` and your password, and click **Connect**. **✅**
 
-   Bastion Developer deploys itself in seconds and a terminal opens **inside the browser tab.** No public IP, no open port 22, no VPN, no jump box you have to maintain.
+    Bastion Developer deploys itself in seconds and a terminal opens **inside the browser tab.** No public IP, no open port 22, no VPN, no jump box you have to maintain.
 
 #### Hands-On: Confirm cloud-init Actually Worked ✅
 
 3. In that terminal: **✅**
 
-   ```bash
-   cloud-init status --wait
-   curl -s localhost/health
-   curl -s localhost/api/info
-   ```
+    ```bash
+    cloud-init status --wait
+    curl -s localhost/health
+    curl -s localhost/api/info
+    ```
 
-   You want `status: done`, then `OK`, then a line of JSON like:
+    You want `status: done`, then `OK`, then a line of JSON like:
 
-   ```json
-   {"server":"vm-app-1","zone":"1","db_reachable":true,"checked":"2026-09-23T10:41:07+00:00"}
-   ```
+    ```json
+    {"server":"vm-app-1","zone":"1","db_reachable":true,"checked":"2026-09-23T10:41:07+00:00"}
+    ```
 
     !!! danger "If `db_reachable` is false or Nginx isn't installed"
         Work through these in order — it's almost always one of the first two:
@@ -955,35 +955,35 @@ Now we can finish what Part 8 started. Still in the Bastion terminal:
 
 4. **Proof 2 — DNS resolves to a private address:** **✅**
 
-   ```bash
-   nslookup sql-lwm-cap-<yourname>.database.windows.net
-   ```
+    ```bash
+    nslookup sql-lwm-cap-<yourname>.database.windows.net
+    ```
 
-   ```text
-   Non-authoritative answer:
-   sql-lwm-cap-<yourname>.database.windows.net
-       canonical name = sql-lwm-cap-<yourname>.privatelink.database.windows.net.
-   Name:   sql-lwm-cap-<yourname>.privatelink.database.windows.net
-   Address: 10.20.3.4
-   ```
+    ```text
+    Non-authoritative answer:
+    sql-lwm-cap-<yourname>.database.windows.net
+        canonical name = sql-lwm-cap-<yourname>.privatelink.database.windows.net.
+    Name:   sql-lwm-cap-<yourname>.privatelink.database.windows.net
+    Address: 10.20.3.4
+    ```
 
-   **Read that chain out loud.** The public name is a CNAME to the `privatelink` name, and the `privatelink` name resolves — via the private DNS zone linked to this VNet — to an address inside `snet-data`. That is the entire mechanism, visible in four lines.
+    **Read that chain out loud.** The public name is a CNAME to the `privatelink` name, and the `privatelink` name resolves — via the private DNS zone linked to this VNet — to an address inside `snet-data`. That is the entire mechanism, visible in four lines.
 
 5. **Proof 3 — the port actually answers:** **✅**
 
-   ```bash
-   nc -zv sql-lwm-cap-<yourname>.database.windows.net 1433
-   ```
+    ```bash
+    nc -zv sql-lwm-cap-<yourname>.database.windows.net 1433
+    ```
 
-   ```text
-   Connection to sql-lwm-cap-<yourname>.database.windows.net 1433 port [tcp/ms-sql-s] succeeded!
-   ```
+    ```text
+    Connection to sql-lwm-cap-<yourname>.database.windows.net 1433 port [tcp/ms-sql-s] succeeded!
+    ```
 
 6. **The contrast that makes the point.** Open **Cloud Shell** (the `>_` icon in the portal, which runs *outside* your VNet) and run the same `nslookup`. **✅**
 
-   You get a **public** IP back. Same name, different answer, because Cloud Shell isn't in a VNet linked to that private zone — and if you tried to connect, the server would refuse you anyway, because public network access is off.
+    You get a **public** IP back. Same name, different answer, because Cloud Shell isn't in a VNet linked to that private zone — and if you tried to connect, the server would refuse you anyway, because public network access is off.
 
-   **Three proofs, done.** The database is reachable from inside your network and from nowhere else, and you didn't take anyone's word for it.
+    **Three proofs, done.** The database is reachable from inside your network and from nowhere else, and you didn't take anyone's word for it.
 
 !!! tip "Optional: a real query with sqlcmd"
     `nc` proves the network path. If you want to prove the *database* answers, install the client:
@@ -1023,66 +1023,66 @@ Four components, and you'll configure them in this order:
 1. **Load balancers → + Create.** **✅**
 2. **Basics:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Resource group** | `rg-lwm-capstone` |
-   | **Name** | `lb-app-internal` |
-   | **Region** | your region |
-   | **SKU** | **Standard** |
-   | **Type** | **Internal** |
-   | **Tier** | Regional |
+    | Field | Value |
+    |---|---|
+    | **Resource group** | `rg-lwm-capstone` |
+    | **Name** | `lb-app-internal` |
+    | **Region** | your region |
+    | **SKU** | **Standard** |
+    | **Type** | **Internal** |
+    | **Tier** | Regional |
 
-   Note there's no Basic option worth choosing — Basic Load Balancer has been retired, as Day 12 covered.
+    Note there's no Basic option worth choosing — Basic Load Balancer has been retired, as Day 12 covered.
 
 3. **Frontend IP configuration** tab → **+ Add a frontend IP configuration**: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Name** | `fe-app-internal` |
-   | **Virtual network** | `vnet-capstone` |
-   | **Subnet** | `snet-app` |
-   | **Assignment** | **Static** |
-   | **IP address** | `10.20.2.100` |
-   | **Availability zone** | **Zone-redundant** |
+    | Field | Value |
+    |---|---|
+    | **Name** | `fe-app-internal` |
+    | **Virtual network** | `vnet-capstone` |
+    | **Subnet** | `snet-app` |
+    | **Assignment** | **Static** |
+    | **IP address** | `10.20.2.100` |
+    | **Availability zone** | **Zone-redundant** |
 
     **Static, not dynamic.** We are about to hardcode this address into the web tier's configuration, and a dynamic address can change if the resource is recreated. **Zone-redundant** matters too: our VMs survive a zone failure, and a zonal load balancer in front of them would throw that away.
 
 4. **Backend pools** tab → **+ Add**: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Name** | `bep-app-tier` |
-   | **Virtual network** | `vnet-capstone` |
-   | **Backend Pool Configuration** | **NIC** |
-   | **IP version** | IPv4 |
+    | Field | Value |
+    |---|---|
+    | **Name** | `bep-app-tier` |
+    | **Virtual network** | `vnet-capstone` |
+    | **Backend Pool Configuration** | **NIC** |
+    | **IP version** | IPv4 |
 
-   Then **+ Add** under the resources list and tick **`vm-app-1`** and **`vm-app-2`**. **Save.** **✅**
+    Then **+ Add** under the resources list and tick **`vm-app-1`** and **`vm-app-2`**. **Save.** **✅**
 
 5. **Inbound rules** tab → **+ Add a load balancing rule**: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Name** | `rule-http-80` |
-   | **Frontend IP address** | `fe-app-internal` |
-   | **Backend pool** | `bep-app-tier` |
-   | **Protocol** | TCP |
-   | **Port** | 80 |
-   | **Backend port** | 80 |
-   | **Health probe** | **Create new** (below) |
-   | **Session persistence** | **None** |
-   | **Idle timeout** | 4 minutes |
-   | **TCP reset** | **Enabled** |
-   | **Floating IP** | Disabled |
+    | Field | Value |
+    |---|---|
+    | **Name** | `rule-http-80` |
+    | **Frontend IP address** | `fe-app-internal` |
+    | **Backend pool** | `bep-app-tier` |
+    | **Protocol** | TCP |
+    | **Port** | 80 |
+    | **Backend port** | 80 |
+    | **Health probe** | **Create new** (below) |
+    | **Session persistence** | **None** |
+    | **Idle timeout** | 4 minutes |
+    | **TCP reset** | **Enabled** |
+    | **Floating IP** | Disabled |
 
 6. In the **Create new** health probe pane: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Name** | `probe-health` |
-   | **Protocol** | **HTTP** |
-   | **Port** | 80 |
-   | **Path** | **`/health`** |
-   | **Interval** | 5 seconds |
+    | Field | Value |
+    |---|---|
+    | **Name** | `probe-health` |
+    | **Protocol** | **HTTP** |
+    | **Port** | 80 |
+    | **Path** | **`/health`** |
+    | **Interval** | 5 seconds |
 
     !!! tip "HTTP probe, not TCP — and this is a real design point"
         A **TCP probe** only checks that something accepts a connection on port 80. Nginx can be alive and accepting connections while the application behind it is completely broken — and a TCP probe will happily keep sending traffic to it.
@@ -1108,46 +1108,46 @@ A load balancer you haven't tested is a hope. Two tests: the happy path, then a 
 1. Connect to **`vm-app-2`** via Bastion. (We're deliberately testing *from* one backend *through* the load balancer — a client inside the VNet is exactly what the web tier will be.) **✅**
 2. Run: **✅**
 
-   ```bash
-   for i in $(seq 1 10); do curl -s http://10.20.2.100/api/info | jq -r .server; sleep 1; done
-   ```
+    ```bash
+    for i in $(seq 1 10); do curl -s http://10.20.2.100/api/info | jq -r .server; sleep 1; done
+    ```
 
-   ```text
-   vm-app-1
-   vm-app-2
-   vm-app-1
-   vm-app-1
-   vm-app-2
-   ...
-   ```
+    ```text
+    vm-app-1
+    vm-app-2
+    vm-app-1
+    vm-app-1
+    vm-app-2
+    ...
+    ```
 
-   **Two names, alternating unevenly.** Azure's Standard Load Balancer uses a **five-tuple hash** — source IP, source port, destination IP, destination port, protocol — so each new connection lands on a backend deterministically but the distribution looks random over a small sample. It is not round robin, and knowing that distinction is a reliable interview question.
+    **Two names, alternating unevenly.** Azure's Standard Load Balancer uses a **five-tuple hash** — source IP, source port, destination IP, destination port, protocol — so each new connection lands on a backend deterministically but the distribution looks random over a small sample. It is not round robin, and knowing that distinction is a reliable interview question.
 
 #### Hands-On: Kill a Backend ✅
 
 3. Open a **second Bastion session to `vm-app-1`** and stop the web server: **✅**
 
-   ```bash
-   sudo systemctl stop nginx
-   ```
+    ```bash
+    sudo systemctl stop nginx
+    ```
 
 4. Immediately go back to the `vm-app-2` session and run the loop again, for longer: **✅**
 
-   ```bash
-   for i in $(seq 1 20); do curl -s http://10.20.2.100/api/info | jq -r .server; sleep 1; done
-   ```
+    ```bash
+    for i in $(seq 1 20); do curl -s http://10.20.2.100/api/info | jq -r .server; sleep 1; done
+    ```
 
-   For the first few seconds you may see a failure or two — the probe hasn't noticed yet. Then **every single response says `vm-app-2`**. With a 5-second interval, the load balancer takes it out of rotation within roughly 10–15 seconds, and no client had to do anything.
+    For the first few seconds you may see a failure or two — the probe hasn't noticed yet. Then **every single response says `vm-app-2`**. With a 5-second interval, the load balancer takes it out of rotation within roughly 10–15 seconds, and no client had to do anything.
 
 5. Watch it in the portal: **`lb-app-internal` → Monitoring → Metrics → `Health Probe Status`**, split by backend IP. One line drops to 0 while the other stays at 100. **✅**
 
 6. Bring it back: **✅**
 
-   ```bash
-   sudo systemctl start nginx
-   ```
+    ```bash
+    sudo systemctl start nginx
+    ```
 
-   Within about 10 seconds `vm-app-1` reappears in the responses. **Nobody intervened.** That is the difference between a load balancer and a DNS round-robin: the load balancer *checks*.
+    Within about 10 seconds `vm-app-1` reappears in the responses. **Nobody intervened.** That is the difference between a load balancer and a DNS round-robin: the load balancer *checks*.
 
 !!! tip "The sentence to remember from Part 12"
     **A load balancer without a health probe is a traffic splitter. The probe is what makes it a resilience feature.**
@@ -1281,15 +1281,15 @@ Select **both files** — not the folder — and zip them into `webtier.zip`. Th
 1. **App Services → + Create → Web App.** **✅**
 2. **Basics:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Resource group** | `rg-lwm-capstone` |
-   | **Name** | `app-lwm-capstone-<yourname>` — **globally unique** |
-   | **Publish** | Code |
-   | **Runtime stack** | **Node 20 LTS** |
-   | **Operating System** | **Linux** |
-   | **Region** | **the same region as the VNet** |
-   | **Pricing plan** | **Basic B1** (create a new plan called `asp-lwm-capstone`) |
+    | Field | Value |
+    |---|---|
+    | **Resource group** | `rg-lwm-capstone` |
+    | **Name** | `app-lwm-capstone-<yourname>` — **globally unique** |
+    | **Publish** | Code |
+    | **Runtime stack** | **Node 20 LTS** |
+    | **Operating System** | **Linux** |
+    | **Region** | **the same region as the VNet** |
+    | **Pricing plan** | **Basic B1** (create a new plan called `asp-lwm-capstone`) |
 
     !!! warning "Do not pick Free F1 here"
         The portal will happily offer it, and everything will work right up until Part 13's integration step, where the option simply won't be available. **F1 cannot integrate with a VNet.** If you've already created the app on F1, **Scale up (App Service plan) → B1** fixes it without recreating anything.
@@ -1311,7 +1311,7 @@ Select **both files** — not the folder — and zip them into `webtier.zip`. Th
 
 7. Browse to `https://app-lwm-capstone-<yourname>.azurewebsites.net`. **✅**
 
-   **Don't fix what you see next. That's Part 14.**
+    **Don't fix what you see next. That's Part 14.**
 
 ---
 
@@ -1348,13 +1348,13 @@ timed out after 5000 ms
 3. On the **Virtual Network Integration** page, select **Add virtual network integration**. **✅**
 4. Choose: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Subscription** | yours |
-   | **Virtual Network** | `vnet-capstone` |
-   | **Subnet** | **`snet-web-integration`** |
+    | Field | Value |
+    |---|---|
+    | **Subscription** | yours |
+    | **Virtual Network** | `vnet-capstone` |
+    | **Subnet** | **`snet-web-integration`** |
 
-   The dropdown only lists subnets in the **same region** that are **empty** and **available**. If `snet-web-integration` isn't there, one of those three is untrue — and the delegation you set in Part 5 is the usual culprit.
+    The dropdown only lists subnets in the **same region** that are **empty** and **available**. If `snet-web-integration` isn't there, one of those three is untrue — and the delegation you set in Part 5 is the usual culprit.
 
 5. Click **Connect**. **The app restarts automatically.** **✅**
 
@@ -1362,16 +1362,16 @@ timed out after 5000 ms
 
 6. Wait for the restart, then refresh the site. **✅**
 
-   ```text
-   Reached the app tier
+    ```text
+    Reached the app tier
 
-   Served by            vm-app-2
-   Availability zone    2
-   Database reachable   true
-   Checked at           2026-09-23T11:05:02+00:00
-   ```
+    Served by            vm-app-2
+    Availability zone    2
+    Database reachable   true
+    Checked at           2026-09-23T11:05:02+00:00
+    ```
 
-   **Refresh it a few more times** and watch `Served by` change between `vm-app-1` and `vm-app-2`.
+    **Refresh it a few more times** and watch `Served by` change between `vm-app-1` and `vm-app-2`.
 
 **Look at what that single screen is telling you.** A public HTTPS request arrived at a platform-managed web tier. That tier reached *into* a private network and called a load balancer on a private IP. The load balancer picked a healthy VM in one of two datacentres. That VM reported it can reach a database that **refuses every connection from the internet**. Three tiers, three hosting models, one request — and the only thing on the public internet is the page you're looking at.
 
@@ -1379,7 +1379,7 @@ timed out after 5000 ms
 
 7. Go to **Advanced Tools → Go** (Kudu) → **Environment** → scroll to the environment variables and find **`WEBSITE_PRIVATE_IP`**. **✅**
 
-   It's an address from `10.20.1.0/26` — your integration subnet. That's the virtual interface the platform attached to the worker running your app. Your web tier now genuinely **has an address inside your network**.
+    It's an address from `10.20.1.0/26` — your integration subnet. That's the virtual interface the platform attached to the worker running your app. Your web tier now genuinely **has an address inside your network**.
 
 8. Back on the app's **Networking** page, the Virtual network integration row now shows the VNet and subnet instead of *Not configured*. **✅**
 
@@ -1402,12 +1402,12 @@ The web tier is now the **only** public surface in this architecture, which make
 1. **App Service → Settings → Configuration → General settings** tab. **✅**
 2. Set these: **✅**
 
-   | Setting | Value | Why |
-   |---|---|---|
-   | **HTTPS Only** | **On** | Redirects every HTTP request to HTTPS. Without it, someone can send credentials in clear text and the app will accept them |
-   | **Minimum Inbound TLS Version** | **1.2** | 1.0 and 1.1 are deprecated and fail every compliance scan |
-   | **FTP state** | **Disabled** | FTP and even FTPS are a deployment path nobody on this project uses. An unused door is still a door |
-   | **Always On** | **On** | Stops the app being unloaded when idle. Free tier can't do this; B1 can |
+    | Setting | Value | Why |
+    |---|---|---|
+    | **HTTPS Only** | **On** | Redirects every HTTP request to HTTPS. Without it, someone can send credentials in clear text and the app will accept them |
+    | **Minimum Inbound TLS Version** | **1.2** | 1.0 and 1.1 are deprecated and fail every compliance scan |
+    | **FTP state** | **Disabled** | FTP and even FTPS are a deployment path nobody on this project uses. An unused door is still a door |
+    | **Always On** | **On** | Stops the app being unloaded when idle. Free tier can't do this; B1 can |
 
 3. **Save**, and accept the restart. **✅**
 
@@ -1417,12 +1417,12 @@ The web tier is now the **only** public surface in this architecture, which make
 
 5. **Settings → Networking → Inbound traffic configuration → Public network access → Access restriction**. **✅**
 
-   This is an allow/deny list evaluated **before your app runs**, on IP ranges, service tags, or an entire VNet subnet. A rule here is far cheaper and far safer than trying to filter in application code.
+    This is an allow/deny list evaluated **before your app runs**, on IP ranges, service tags, or an entire VNet subnet. A rule here is far cheaper and far safer than trying to filter in application code.
 
-   **We're not adding one today** — this is a public staff-facing app, so restricting by IP would defeat the point. But two very common real patterns are worth naming:
+    **We're not adding one today** — this is a public staff-facing app, so restricting by IP would defeat the point. But two very common real patterns are worth naming:
 
-   - **Corporate-only internal apps:** allow the office IP ranges and the VPN, deny everything else. Exactly our brief's "internal expenses app", if they had a fixed office network.
-   - **Front Door or Application Gateway in front:** allow only the `AzureFrontDoor.Backend` service tag, so nobody can bypass the WAF by hitting the app's default hostname directly. **This is the one people forget**, and it makes an expensive WAF entirely optional for an attacker who reads DNS.
+    - **Corporate-only internal apps:** allow the office IP ranges and the VPN, deny everything else. Exactly our brief's "internal expenses app", if they had a fixed office network.
+    - **Front Door or Application Gateway in front:** allow only the `AzureFrontDoor.Backend` service tag, so nobody can bypass the WAF by hitting the app's default hostname directly. **This is the one people forget**, and it makes an expensive WAF entirely optional for an attacker who reads DNS.
 
 !!! warning "Your app has a public hostname you cannot remove"
     `app-lwm-capstone-<yourname>.azurewebsites.net` is permanent and publicly resolvable for the life of the app. In Part 17 we add `www.learnwithmithran.com` — and that **adds** a name; it doesn't remove this one.
@@ -1447,14 +1447,14 @@ Day 18 built this pattern on a throwaway app. Today it goes into a real architec
 
 1. **Key vaults → + Create.** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Resource group** | `rg-lwm-capstone` |
-   | **Key vault name** | `kv-lwm-cap-<yourname>` — **globally unique**, 3–24 characters |
-   | **Region** | same as everything else |
-   | **Pricing tier** | Standard |
-   | **Days to retain deleted vaults** | 90 |
-   | **Purge protection** | **Disabled** |
+    | Field | Value |
+    |---|---|
+    | **Resource group** | `rg-lwm-capstone` |
+    | **Key vault name** | `kv-lwm-cap-<yourname>` — **globally unique**, 3–24 characters |
+    | **Region** | same as everything else |
+    | **Pricing tier** | Standard |
+    | **Days to retain deleted vaults** | 90 |
+    | **Purge protection** | **Disabled** |
 
     We leave purge protection off for exactly the reason Day 18 gave: **so the cleanup in Add-on B actually works.** In production it goes on, and it can never come back off.
 
@@ -1473,20 +1473,20 @@ Day 18 built this pattern on a throwaway app. Today it goes into a real architec
 5. Replace `{your_password}` with your actual SQL admin password. **✅**
 6. **Vault → Objects → Secrets → + Generate/Import:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Upload options** | Manual |
-   | **Name** | `DbConnectionString` — letters, digits and hyphens only, **no underscores** |
-   | **Secret value** | paste the connection string |
-   | **Set expiration date** | tick it, ~90 days out |
+    | Field | Value |
+    |---|---|
+    | **Upload options** | Manual |
+    | **Name** | `DbConnectionString` — letters, digits and hyphens only, **no underscores** |
+    | **Secret value** | paste the connection string |
+    | **Set expiration date** | tick it, ~90 days out |
 
-   **Create.** **✅**
+    **Create.** **✅**
 
 #### Hands-On: The PaaS Way — Managed Identity and a Key Vault Reference ✅
 
 7. **App Service → Settings → Identity → System assigned → Status: On → Save → Yes.** Copy the **Object (principal) ID** that appears. **✅**
 
-   Entra ID has just created a service principal for your web app. Nobody generated a password, because there isn't one.
+    Entra ID has just created a service principal for your web app. Nobody generated a password, because there isn't one.
 
 8. **Vault → Access control (IAM) → + Add → Add role assignment → `Key Vault Secrets User` → Next → Assign access to: Managed identity → + Select members → Managed identity: App Service → `app-lwm-capstone-<yourname>` → Review + assign.** **✅**
 
@@ -1494,12 +1494,12 @@ Day 18 built this pattern on a throwaway app. Today it goes into a real architec
 
 9. **App Service → Settings → Environment variables → App settings → + Add:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Name** | `DbConnection` |
-   | **Value** | `@Microsoft.KeyVault(VaultName=kv-lwm-cap-<yourname>;SecretName=DbConnectionString)` |
+    | Field | Value |
+    |---|---|
+    | **Name** | `DbConnection` |
+    | **Value** | `@Microsoft.KeyVault(VaultName=kv-lwm-cap-<yourname>;SecretName=DbConnectionString)` |
 
-   **Apply → Apply.** The app restarts. **✅**
+    **Apply → Apply.** The app restarts. **✅**
 
 10. Wait a few seconds, then look at the app settings list. Next to `DbConnection` there's a **green tick** and the source reads **Key Vault Reference**. **✅**
 
@@ -1587,26 +1587,26 @@ Item 2 surprises people. DNS alone is not enough — if it were, **anyone could 
 
 1. **DNS zones → + Create.** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Resource group** | `rg-lwm-capstone` |
-   | **Name** | `learnwithmithran.com` — **your own domain**, or any name to follow along |
+    | Field | Value |
+    |---|---|
+    | **Resource group** | `rg-lwm-capstone` |
+    | **Name** | `learnwithmithran.com` — **your own domain**, or any name to follow along |
 
-   **Review + create → Create.** There's no region to choose: a public zone is **global**, served from Microsoft's anycast name servers around the world. The resource group's region only stores the metadata.
+    **Review + create → Create.** There's no region to choose: a public zone is **global**, served from Microsoft's anycast name servers around the world. The resource group's region only stores the metadata.
 
     !!! warning "The zone name is the domain itself"
         Type `learnwithmithran.com`, **not** `www.learnwithmithran.com`. The zone holds *every* name under the domain; `www` is just one record inside it.
 
 2. Open the zone → **Overview**. Copy the **four name servers** Azure assigned — something like: **✅**
 
-   ```text
-   ns1-05.azure-dns.com.
-   ns2-05.azure-dns.net.
-   ns3-05.azure-dns.org.
-   ns4-05.azure-dns.info.
-   ```
+    ```text
+    ns1-05.azure-dns.com.
+    ns2-05.azure-dns.net.
+    ns3-05.azure-dns.org.
+    ns4-05.azure-dns.info.
+    ```
 
-   **Notice the four different top-level domains.** That's deliberate: even an outage of an entire TLD's infrastructure can't take all four down. Then look at **Recordsets** — the **NS** and **SOA** records are already there. Azure created them; you never edit them.
+    **Notice the four different top-level domains.** That's deliberate: even an outage of an entire TLD's infrastructure can't take all four down. Then look at **Recordsets** — the **NS** and **SOA** records are already there. Azure created them; you never edit them.
 
     !!! tip "Name servers belong to the zone, not the domain"
         If you delegated this domain on Day 13, that zone has since been deleted. **A new zone usually gets a different set of name servers**, so GoDaddy must be updated again — the old ones point at a zone that no longer exists. Always copy the name servers from the zone you're actually using.
@@ -1615,57 +1615,57 @@ Item 2 surprises people. DNS alone is not enough — if it were, **anyone could 
 
 3. **GoDaddy → My Products → `learnwithmithran.com` → DNS → Nameservers → Change Nameservers → I'll use my own nameservers.** Enter **all four** Azure name servers, without the trailing dot. **Save**, and accept the warning. **💳**
 
-   That warning is real: from this moment **GoDaddy's own DNS records for this domain stop being used.** If the domain had email (MX records) or a website, you'd recreate those records in the Azure zone *first*, then switch. `learnwithmithran.com` has nothing else on it, so there's nothing to break.
+    That warning is real: from this moment **GoDaddy's own DNS records for this domain stop being used.** If the domain had email (MX records) or a website, you'd recreate those records in the Azure zone *first*, then switch. `learnwithmithran.com` has nothing else on it, so there's nothing to break.
 
 4. Check the delegation from **Cloud Shell**: **💳**
 
-   ```bash
-   nslookup -type=NS learnwithmithran.com
-   ```
+    ```bash
+    nslookup -type=NS learnwithmithran.com
+    ```
 
-   ```text
-   learnwithmithran.com    nameserver = ns1-05.azure-dns.com.
-   learnwithmithran.com    nameserver = ns2-05.azure-dns.net.
-   learnwithmithran.com    nameserver = ns3-05.azure-dns.org.
-   learnwithmithran.com    nameserver = ns4-05.azure-dns.info.
-   ```
+    ```text
+    learnwithmithran.com    nameserver = ns1-05.azure-dns.com.
+    learnwithmithran.com    nameserver = ns2-05.azure-dns.net.
+    learnwithmithran.com    nameserver = ns3-05.azure-dns.org.
+    learnwithmithran.com    nameserver = ns4-05.azure-dns.info.
+    ```
 
-   When you see Azure's names, the `.com` registry is now sending every resolver on the internet to Azure for this domain. At GoDaddy that usually takes **minutes**; the worst case is the **48-hour TTL on the `.com` delegation** from Day 13 — the one TTL in the chain that neither you nor Azure controls.
+    When you see Azure's names, the `.com` registry is now sending every resolver on the internet to Azure for this domain. At GoDaddy that usually takes **minutes**; the worst case is the **48-hour TTL on the `.com` delegation** from Day 13 — the one TTL in the chain that neither you nor Azure controls.
 
 #### Hands-On: Get the App's Verification ID ✅
 
 5. **`app-lwm-capstone-<yourname>` → Settings → Custom domains.** Copy two values from the top of the page: **✅**
 
-   - **Custom Domain Verification ID** — a long hex string. It's unique to your **subscription**, not to this app.
-   - **IP address** — the app's inbound IP. We only need it for the bare domain, in step 13.
+    - **Custom Domain Verification ID** — a long hex string. It's unique to your **subscription**, not to this app.
+    - **IP address** — the app's inbound IP. We only need it for the bare domain, in step 13.
 
 #### Hands-On: Create the Two Records ✅
 
 6. **DNS zone → Recordsets → + Add** — the CNAME that points the name at the app: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Name** | `www` |
-   | **Type** | **CNAME** |
-   | **Alias record set** | No |
-   | **TTL** | **5 minutes** |
-   | **Alias** (the target) | `app-lwm-capstone-<yourname>.azurewebsites.net` |
+    | Field | Value |
+    |---|---|
+    | **Name** | `www` |
+    | **Type** | **CNAME** |
+    | **Alias record set** | No |
+    | **TTL** | **5 minutes** |
+    | **Alias** (the target) | `app-lwm-capstone-<yourname>.azurewebsites.net` |
 
-   Five minutes because we're still building — if we get something wrong, the mistake is cached for five minutes, not an hour. Once it's settled, raising it to an hour is Day 13's TTL lesson applied for real.
+    Five minutes because we're still building — if we get something wrong, the mistake is cached for five minutes, not an hour. Once it's settled, raising it to an hour is Day 13's TTL lesson applied for real.
 
     !!! danger "The mistake almost everybody makes once"
         In the **Name** box, type **`www`** — not `www.learnwithmithran.com`. Azure appends the zone name for you, so typing the full name creates **`www.learnwithmithran.com.learnwithmithran.com`**, which resolves perfectly and is useless. The preview under the box shows the full name; read it before you click **Add**.
 
 7. **+ Add** again — the TXT record that proves ownership: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Name** | `asuid.www` |
-   | **Type** | **TXT** |
-   | **TTL** | 5 minutes |
-   | **Value** | the **Custom Domain Verification ID** from step 5 |
+    | Field | Value |
+    |---|---|
+    | **Name** | `asuid.www` |
+    | **Type** | **TXT** |
+    | **TTL** | 5 minutes |
+    | **Value** | the **Custom Domain Verification ID** from step 5 |
 
-   The name is **`asuid.`** plus the hostname you're verifying. For `www` it's `asuid.www`. For the bare domain it would be just `asuid`.
+    The name is **`asuid.`** plus the hostname you're verifying. For `www` it's `asuid.www`. For the bare domain it would be just `asuid`.
 
     !!! tip "Why a TXT record, and why it's separate from the CNAME"
         Only someone who controls the domain's DNS can create `asuid.www.learnwithmithran.com`, and only someone in your subscription can see the ID it must contain. Together they prove both sides.
@@ -1674,30 +1674,30 @@ Item 2 surprises people. DNS alone is not enough — if it were, **anyone could 
 
 8. Prove both records from **Cloud Shell**: **✅/💳**
 
-   ```bash
-   nslookup www.learnwithmithran.com
-   nslookup -type=TXT asuid.www.learnwithmithran.com
-   ```
+    ```bash
+    nslookup www.learnwithmithran.com
+    nslookup -type=TXT asuid.www.learnwithmithran.com
+    ```
 
-   The first shows the chain: `www.learnwithmithran.com` → **canonical name** `app-lwm-capstone-<yourname>.azurewebsites.net` → Microsoft's own front-end names → a public IP. The second returns your verification ID.
+    The first shows the chain: `www.learnwithmithran.com` → **canonical name** `app-lwm-capstone-<yourname>.azurewebsites.net` → Microsoft's own front-end names → a public IP. The second returns your verification ID.
 
-   **No domain of your own?** Ask Azure's name server directly, exactly like Day 13 — this proves your records are correct even though the rest of the internet isn't being sent to them:
+    **No domain of your own?** Ask Azure's name server directly, exactly like Day 13 — this proves your records are correct even though the rest of the internet isn't being sent to them:
 
-   ```bash
-   nslookup www.yourdomain.com ns1-05.azure-dns.com
-   ```
+    ```bash
+    nslookup www.yourdomain.com ns1-05.azure-dns.com
+    ```
 
 #### Hands-On: Bind the Domain and Issue the Certificate 💳
 
 9. **App Service → Settings → Custom domains → + Add custom domain.** **💳**
 
-   | Field | Value |
-   |---|---|
-   | **Domain provider** | **All other domain services** — the domain wasn't bought through Azure |
-   | **TLS/SSL certificate** | **App Service Managed Certificate** |
-   | **TLS/SSL type** | **SNI SSL** |
-   | **Domain** | `www.learnwithmithran.com` |
-   | **Hostname record type** | **CNAME** |
+    | Field | Value |
+    |---|---|
+    | **Domain provider** | **All other domain services** — the domain wasn't bought through Azure |
+    | **TLS/SSL certificate** | **App Service Managed Certificate** |
+    | **TLS/SSL type** | **SNI SSL** |
+    | **Domain** | `www.learnwithmithran.com` |
+    | **Hostname record type** | **CNAME** |
 
 10. Click **Validate**. The panel lists the two records it expects — the CNAME and the `asuid.www` TXT — with a green tick next to each, because they already exist. **💳**
 
@@ -1803,7 +1803,7 @@ Day 19's rule applies to every tier we just built: **Azure collects metrics for 
 
 1. **Log Analytics workspaces → + Create.** Resource group `rg-lwm-capstone`, **Name** `law-lwm-capstone`, same region. **Review + create → Create.** **✅**
 
-   One workspace for the whole application. That's the right instinct: **you cannot correlate across tiers if the tiers log to different places**, and the whole point of Task 2 is following one request across three of them.
+    One workspace for the whole application. That's the right instinct: **you cannot correlate across tiers if the tiers log to different places**, and the whole point of Task 2 is following one request across three of them.
 
 #### Hands-On: Wire Up Every Tier ✅
 
@@ -1811,16 +1811,16 @@ Same pattern four times — **Monitoring → Diagnostic settings → + Add diagn
 
 2. **App Service `app-lwm-capstone-<yourname>`:** **✅**
 
-   | | |
-   |---|---|
-   | **Name** | `app-to-law` |
-   | **Logs** | **HTTP logs** (`AppServiceHTTPLogs`), **App Service Console Logs**, **App Service Application Logs** |
-   | **Metrics** | AllMetrics |
-   | **Destination** | Send to Log Analytics workspace → `law-lwm-capstone` |
+    | | |
+    |---|---|
+    | **Name** | `app-to-law` |
+    | **Logs** | **HTTP logs** (`AppServiceHTTPLogs`), **App Service Console Logs**, **App Service Application Logs** |
+    | **Metrics** | AllMetrics |
+    | **Destination** | Send to Log Analytics workspace → `law-lwm-capstone` |
 
 3. **Key Vault `kv-lwm-cap-<yourname>`:** name `kv-to-law`, tick **Audit Logs** (`AuditEvent`), same destination. **✅**
 
-   This is the one that answers *"who read the production connection string, and when?"* — and it cannot be answered retroactively, which is why it goes on before you need it.
+    This is the one that answers *"who read the production connection string, and when?"* — and it cannot be answered retroactively, which is why it goes on before you need it.
 
 4. **Load balancer `lb-app-internal`:** name `lb-to-law`, tick **Load Balancer Health Event** and **AllMetrics**, same destination. **✅**
 
@@ -1855,63 +1855,63 @@ Open **`law-lwm-capstone` → Logs** and run these one at a time.
 
 1. **What is the web tier serving, and how fast?** **✅**
 
-   ```kusto
-   AppServiceHTTPLogs
-   | where TimeGenerated > ago(1h)
-   | summarize Requests = count(), AvgMs = avg(TimeTaken) by CsUriStem, ScStatus
-   | order by Requests desc
-   ```
+    ```kusto
+    AppServiceHTTPLogs
+    | where TimeGenerated > ago(1h)
+    | summarize Requests = count(), AvgMs = avg(TimeTaken) by CsUriStem, ScStatus
+    | order by Requests desc
+    ```
 
-   Your `/` requests, your deliberate 404s on `/nope`, and the average time each took. **Note how slow `/` is** compared with a static page — every request makes an onward call to the app tier, and you're seeing that round trip.
+    Your `/` requests, your deliberate 404s on `/nope`, and the average time each took. **Note how slow `/` is** compared with a static page — every request makes an onward call to the app tier, and you're seeing that round trip.
 
 2. **Any errors?** **✅**
 
-   ```kusto
-   AppServiceHTTPLogs
-   | where TimeGenerated > ago(1h) and ScStatus >= 400
-   | project TimeGenerated, CsUriStem, ScStatus, TimeTaken, CIp
-   | order by TimeGenerated desc
-   ```
+    ```kusto
+    AppServiceHTTPLogs
+    | where TimeGenerated > ago(1h) and ScStatus >= 400
+    | project TimeGenerated, CsUriStem, ScStatus, TimeTaken, CIp
+    | order by TimeGenerated desc
+    ```
 
 3. **Who touched the vault?** — the audit question. **✅**
 
-   ```kusto
-   AzureDiagnostics
-   | where ResourceType == "VAULTS" and TimeGenerated > ago(4h)
-   | project TimeGenerated, OperationName, identity_claim_appid_g, ResultSignature, CallerIPAddress
-   | order by TimeGenerated desc
-   ```
+    ```kusto
+    AzureDiagnostics
+    | where ResourceType == "VAULTS" and TimeGenerated > ago(4h)
+    | project TimeGenerated, OperationName, identity_claim_appid_g, ResultSignature, CallerIPAddress
+    | order by TimeGenerated desc
+    ```
 
-   There's the App Service's managed identity performing `SecretGet`, and there's your own `SecretSet` from Part 16. **Every secret read, with the identity that made it.** That's the trail an auditor asks for, and it exists only because you enabled it in Task 1.
+    There's the App Service's managed identity performing `SecretGet`, and there's your own `SecretSet` from Part 16. **Every secret read, with the identity that made it.** That's the trail an auditor asks for, and it exists only because you enabled it in Task 1.
 
 4. **Was the app tier healthy?** **✅**
 
-   ```kusto
-   AzureMetrics
-   | where ResourceProvider == "MICROSOFT.NETWORK" and MetricName == "DipAvailability"
-   | where TimeGenerated > ago(4h)
-   | summarize avg(Average) by bin(TimeGenerated, 5m), Resource
-   | render timechart
-   ```
+    ```kusto
+    AzureMetrics
+    | where ResourceProvider == "MICROSOFT.NETWORK" and MetricName == "DipAvailability"
+    | where TimeGenerated > ago(4h)
+    | summarize avg(Average) by bin(TimeGenerated, 5m), Resource
+    | render timechart
+    ```
 
-   If Part 12's outage is still inside the time window, **you can see it** — the dip where `vm-app-1` failed its probes, and the recovery when you restarted Nginx. That's an incident reconstructed after the fact from data you didn't know you'd need.
+    If Part 12's outage is still inside the time window, **you can see it** — the dip where `vm-app-1` failed its probes, and the recovery when you restarted Nginx. That's an incident reconstructed after the fact from data you didn't know you'd need.
 
 #### Hands-On: Application Insights Draws Your Architecture ✅
 
 5. **`appi-lwm-capstone` → Investigate → Application map.** **✅**
 
-   Application Insights has been watching the web tier since Part 13, and the map shows the app plus its **outbound dependency** — the HTTP call to `10.20.2.100`, with its call count and average duration. Nobody drew that. It was inferred from live traffic.
+    Application Insights has been watching the web tier since Part 13, and the map shows the app plus its **outbound dependency** — the HTTP call to `10.20.2.100`, with its call count and average duration. Nobody drew that. It was inferred from live traffic.
 
 6. **Investigate → Failures** and **Performance**, then **Monitoring → Live metrics**. Refresh the site in another tab and watch requests appear in real time. **✅**
 
 7. One query against the App Insights side: **✅**
 
-   ```kusto
-   requests
-   | where timestamp > ago(1h)
-   | summarize count(), avg(duration), percentile(duration, 95) by name, resultCode
-   | order by count_ desc
-   ```
+    ```kusto
+    requests
+    | where timestamp > ago(1h)
+    | summarize count(), avg(duration), percentile(duration, 95) by name, resultCode
+    | order by count_ desc
+    ```
 
 !!! tip "Why the platform view and the application view are both needed"
     `AppServiceHTTPLogs` is what **the platform** saw: a request arrived, a status went back, it took this long. `requests` in Application Insights is what **the application** saw: this route, this dependency call, this exception, this stack trace.
@@ -1930,15 +1930,15 @@ Every alert needs somewhere to send itself. Build that once and reuse it.
 
 1. **Monitor → Alerts → Action groups → + Create.** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Resource group** | `rg-lwm-capstone` |
-   | **Action group name** | `ag-capstone-email` |
-   | **Display name** | `CapstoneOps` (12 characters max — it's the SMS sender ID) |
+    | Field | Value |
+    |---|---|
+    | **Resource group** | `rg-lwm-capstone` |
+    | **Action group name** | `ag-capstone-email` |
+    | **Display name** | `CapstoneOps` (12 characters max — it's the SMS sender ID) |
 
 2. **Notifications** tab: **Notification type: Email/SMS message/Push/Voice** → tick **Email**, enter your address, name it `ops-email`. **Review + create → Create.** **✅**
 
-   **Email is free.** SMS and voice are charged per message, which is why Day 19 flagged them and why we're not using them.
+    **Email is free.** SMS and voice are charged per message, which is why Day 19 flagged them and why we're not using them.
 
 #### Hands-On: Alert 1 — The App Tier Is Unhealthy ✅
 
@@ -1947,31 +1947,31 @@ This is the one that tells you a backend died. It's also the one we're going to 
 3. **`lb-app-internal` → Monitoring → Alerts → + Create → Alert rule.** **✅**
 4. **Condition → Health Probe Status (`DipAvailability`)**: **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Threshold** | Static |
-   | **Aggregation type** | Average |
-   | **Operator** | Less than |
-   | **Threshold value** | `100` |
-   | **Check every** | 1 minute |
-   | **Lookback period** | 5 minutes |
+    | Field | Value |
+    |---|---|
+    | **Threshold** | Static |
+    | **Aggregation type** | Average |
+    | **Operator** | Less than |
+    | **Threshold value** | `100` |
+    | **Check every** | 1 minute |
+    | **Lookback period** | 5 minutes |
 
 5. **Actions:** select `ag-capstone-email`. **✅**
 6. **Details:** name `alert-app-tier-unhealthy`, **Severity: 1 — Error**. **Create.** **✅**
 
-   Read what that rule means: *"if the average health of the backend pool drops below 100% over five minutes, tell me."* One VM down is a degradation you want to know about even though the service is still up — which is exactly the alert people forget to build, because nothing is visibly broken.
+    Read what that rule means: *"if the average health of the backend pool drops below 100% over five minutes, tell me."* One VM down is a degradation you want to know about even though the service is still up — which is exactly the alert people forget to build, because nothing is visibly broken.
 
 #### Hands-On: Alert 2 — The Web Tier Is Throwing Errors ✅
 
 7. **App Service → Monitoring → Alerts → + Create → Alert rule → Condition → `Http 5xx`:** **✅**
 
-   | Field | Value |
-   |---|---|
-   | **Aggregation type** | Total |
-   | **Operator** | Greater than |
-   | **Threshold value** | `0` |
-   | **Check every** | 1 minute |
-   | **Lookback period** | 5 minutes |
+    | Field | Value |
+    |---|---|
+    | **Aggregation type** | Total |
+    | **Operator** | Greater than |
+    | **Threshold value** | `0` |
+    | **Check every** | 1 minute |
+    | **Lookback period** | 5 minutes |
 
 8. Same action group, name it `alert-web-5xx`, **Severity 1**. **Create.** **✅**
 
@@ -2060,18 +2060,18 @@ You've just listed what's wrong with your architecture. Now see whether Microsof
 1. Search **Microsoft Defender for Cloud → Overview**. Look at your **Secure Score**. **✅**
 2. **Recommendations**, and filter to `rg-lwm-capstone`. **✅**
 
-   Expect several of today's decisions handed straight back to you:
+    Expect several of today's decisions handed straight back to you:
 
-   | Likely recommendation | Our verdict |
-   |---|---|
-   | *Key vaults should have deletion protection enabled* | **True** — we disabled purge protection so cleanup works. Correct for a lab, wrong for production |
-   | *Azure Key Vault should use RBAC permission model* | **Pass** — it's the default now |
-   | *Private endpoint should be configured for Key Vault* | **True gap.** The vault is still publicly reachable (RBAC-protected, but reachable). ~$7.30/month to fix |
-   | *Management ports of virtual machines should be protected* | **Pass** — no public IPs, Bastion only |
-   | *Virtual machines should be migrated to new Azure Resource Manager resources* / *System updates should be installed* | Patching, which we named ourselves |
-   | *Auditing on SQL server should be enabled* | **True gap** — the monitoring homework adds diagnostic settings, not SQL auditing |
-   | *App Service apps should only be accessible over HTTPS* | **Pass** — Part 15 |
-   | *Subscriptions should have a contact email for security issues* | Free to fix, and everyone ignores it |
+    | Likely recommendation | Our verdict |
+    |---|---|
+    | *Key vaults should have deletion protection enabled* | **True** — we disabled purge protection so cleanup works. Correct for a lab, wrong for production |
+    | *Azure Key Vault should use RBAC permission model* | **Pass** — it's the default now |
+    | *Private endpoint should be configured for Key Vault* | **True gap.** The vault is still publicly reachable (RBAC-protected, but reachable). ~$7.30/month to fix |
+    | *Management ports of virtual machines should be protected* | **Pass** — no public IPs, Bastion only |
+    | *Virtual machines should be migrated to new Azure Resource Manager resources* / *System updates should be installed* | Patching, which we named ourselves |
+    | *Auditing on SQL server should be enabled* | **True gap** — the monitoring homework adds diagnostic settings, not SQL auditing |
+    | *App Service apps should only be accessible over HTTPS* | **Pass** — Part 15 |
+    | *Subscriptions should have a contact email for security issues* | Free to fix, and everyone ignores it |
 
 3. Open one recommendation and read its anatomy: description, affected resources, remediation steps, and often a **Fix** button that applies the change directly. **✅**
 
@@ -2097,9 +2097,9 @@ You've just listed what's wrong with your architecture. Now see whether Microsof
 
 1. **`rg-lwm-capstone` → Cost Management → Cost analysis.** Set the range to **Today** and group by **Service name**. **✅**
 
-   Give it a few hours to be accurate — remember the 8–24 hour lag — but the shape is already visible: the load balancer, the NAT gateway, the App Service plan and the private endpoint are the line items. The VMs may be near zero on free-tier hours. The database is zero. The vault is a fraction of a cent.
+    Give it a few hours to be accurate — remember the 8–24 hour lag — but the shape is already visible: the load balancer, the NAT gateway, the App Service plan and the private endpoint are the line items. The VMs may be near zero on free-tier hours. The database is zero. The vault is a fraction of a cent.
 
-   **A few hours of a complete three-tier production-shaped architecture costs less than a cup of coffee.** That's worth saying out loud, because "the cloud is expensive" usually means "somebody left something running."
+    **A few hours of a complete three-tier production-shaped architecture costs less than a cup of coffee.** That's worth saying out loud, because "the cloud is expensive" usually means "somebody left something running."
 
 #### Hands-On: Clean Up, In the Right Order ✅
 
@@ -2107,20 +2107,20 @@ You've just listed what's wrong with your architecture. Now see whether Microsof
 
 3. **Delete the resource group.** `rg-lwm-capstone` → **Delete resource group**, type the name, confirm. **✅**
 
-   This takes several minutes and removes, in dependency order: the App Service and plan, the VMs and disks, the load balancer, the NAT gateway and its public IP, the private endpoint, the SQL database and its logical server, the NSGs, the ASG, the VNet, the workspace, App Insights, the vault, the `privatelink` private DNS zone and the `learnwithmithran.com` public DNS zone.
+    This takes several minutes and removes, in dependency order: the App Service and plan, the VMs and disks, the load balancer, the NAT gateway and its public IP, the private endpoint, the SQL database and its logical server, the NSGs, the ASG, the VNet, the workspace, App Insights, the vault, the `privatelink` private DNS zone and the `learnwithmithran.com` public DNS zone.
 
     !!! warning "If the delete fails, it's almost always the integration subnet"
         A VNet with an integrated App Service can refuse to delete, because a **service association link** is still attached to `snet-web-integration`. Deleting the whole resource group usually sequences this correctly, but if it stalls: delete the **App Service** on its own first, then retry the group.
 
 4. **Purge the vault.** Search **Key vaults → Manage deleted vaults**, find `kv-lwm-cap-<yourname>`, **Purge**. **✅**
 
-   Day 18's trap, and it's why we left purge protection off. Deleting the resource group only **soft-deleted** the vault: it still exists, its **name is still reserved for 90 days**, and it may still bill you for stored content. This step is the one everybody skips and then wonders why the name is taken next month.
+    Day 18's trap, and it's why we left purge protection off. Deleting the resource group only **soft-deleted** the vault: it still exists, its **name is still reserved for 90 days**, and it may still bill you for stored content. This step is the one everybody skips and then wonders why the name is taken next month.
 
 5. **Undo the delegation at GoDaddy — straight away.** **💳**
 
-   The `learnwithmithran.com` zone has just been deleted, but **GoDaddy is still telling the whole internet to ask Azure's name servers about it.** That's called a **dangling delegation**, and it's worse than it sounds: if someone else creates a zone with the same name that lands on the same name servers, they can answer for your domain — and serve whatever they like under it.
+    The `learnwithmithran.com` zone has just been deleted, but **GoDaddy is still telling the whole internet to ask Azure's name servers about it.** That's called a **dangling delegation**, and it's worse than it sounds: if someone else creates a zone with the same name that lands on the same name servers, they can answer for your domain — and serve whatever they like under it.
 
-   **GoDaddy → My Products → `learnwithmithran.com` → DNS → Nameservers → Change Nameservers → GoDaddy Nameservers**, or point it at whichever zone the domain should use next. If you plan to keep a domain on Azure long-term, keep its DNS zone in **its own resource group** that never gets deleted with a lab.
+    **GoDaddy → My Products → `learnwithmithran.com` → DNS → Nameservers → Change Nameservers → GoDaddy Nameservers**, or point it at whichever zone the domain should use next. If you plan to keep a domain on Azure long-term, keep its DNS zone in **its own resource group** that never gets deleted with a lab.
 
 6. **Check the Bastion resource.** Bastion Developer deploys into your VNet, so it goes with the resource group — but confirm nothing is left behind under **Bastions**. **✅**
 

@@ -96,9 +96,9 @@ Before creating anything, let's see the whole family in one screen.
 1. In the portal search bar, type **Azure SQL** and open it. **✅**
 2. Click **+ Create**. You land on the **Select SQL deployment option** page — this single screen is the entire product family. **✅**
 3. Look at the three cards:
-   - **SQL databases** — with a dropdown for *Single database* or *Elastic pool*
-   - **SQL managed instances** — with a dropdown for *Single instance* or *Instance pool*
-   - **SQL virtual machines** — a gallery of pre-built SQL Server VM images
+    - **SQL databases** — with a dropdown for *Single database* or *Elastic pool*
+    - **SQL managed instances** — with a dropdown for *Single instance* or *Instance pool*
+    - **SQL virtual machines** — a gallery of pre-built SQL Server VM images
 4. Click **Show details** on each card and read the descriptions. Don't create anything yet — just register that these are four genuinely different products sharing a name. **✅**
 
 Stay on this page. We're coming back to it in Part 2.
@@ -122,6 +122,7 @@ Now imagine you're running a SaaS product with 200 customers, and each customer 
 An **Elastic Pool** gives you one shared bucket of compute that all 200 databases draw from. Customer A spikes at 9am, customer B spikes at 3pm, and they share the same purchased capacity instead of each paying for their own peak.
 
 Key mechanics:
+
 - You buy the pool (in eDTUs or vCores), not the individual databases
 - Databases move in and out of a pool freely, with no downtime
 - You can set per-database min/max limits so one noisy tenant can't starve the others
@@ -248,36 +249,36 @@ This is the main build of the day. Take your time.
 
 1. From **Azure SQL → + Create → SQL databases (Single database) → Create**. **✅**
 2. On the **Basics** tab:
-   - **Subscription:** yours
-   - **Resource group:** `rg-day16-demo`
-   - **Database name:** `db-lwm-demo`
+    - **Subscription:** yours
+    - **Resource group:** `rg-day16-demo`
+    - **Database name:** `db-lwm-demo`
 3. **Server** — click **Create new**. This is the logical server, which we'll dissect in Part 4. Fill in: **✅**
-   - **Server name:** `sql-lwm-<yourname>` — this must be **globally unique**, because it becomes `sql-lwm-<yourname>.database.windows.net`
-   - **Location:** pick a region near you (I'm using Central India)
-   - **Authentication method:** choose **Use both SQL and Microsoft Entra authentication**. This is the best of both — you get an Entra admin *and* a SQL login, and we'll use both later today.
-   - **Set Entra admin:** click it and select your own account
-   - **Server admin login:** `sqladmin`
-   - **Password:** something strong — **write it down now**, you'll need it in the Query Editor and it cannot be recovered, only reset
-   - Click **OK**
+    - **Server name:** `sql-lwm-<yourname>` — this must be **globally unique**, because it becomes `sql-lwm-<yourname>.database.windows.net`
+    - **Location:** pick a region near you (I'm using Central India)
+    - **Authentication method:** choose **Use both SQL and Microsoft Entra authentication**. This is the best of both — you get an Entra admin *and* a SQL login, and we'll use both later today.
+    - **Set Entra admin:** click it and select your own account
+    - **Server admin login:** `sqladmin`
+    - **Password:** something strong — **write it down now**, you'll need it in the Query Editor and it cannot be recovered, only reset
+    - Click **OK**
 4. Back on Basics — **look for the free offer banner.** Azure surfaces a prompt like *"Want to try Azure SQL Database for free?"* with an **Apply offer** link. **Click it.** This is the whole reason today is free. **✅**
-   - If you don't see the banner, continue to step 5 and set the tier manually — the free offer is normally applied on the **Compute + storage** blade.
+    - If you don't see the banner, continue to step 5 and set the tier manually — the free offer is normally applied on the **Compute + storage** blade.
 5. **Want to use SQL elastic pool?** → **No**. **✅**
 6. **Workload environment:** **Development**. This nudges the defaults toward cheaper settings. **✅**
 7. **Compute + storage** → click **Configure database**: **✅**
-   - **Service tier:** *General Purpose — Serverless*
-   - **Hardware:** Standard-series (Gen5) is fine
-   - **Max vCores:** 1 (or 2 — this is a ceiling, not a commitment)
-   - **Min vCores:** 0.5
-   - **Enable auto-pause:** **Yes**, delay **1 hour** — this is what makes it cost nothing when idle
-   - **Data max size:** 32 GB
-   - Apply
+    - **Service tier:** *General Purpose — Serverless*
+    - **Hardware:** Standard-series (Gen5) is fine
+    - **Max vCores:** 1 (or 2 — this is a ceiling, not a commitment)
+    - **Min vCores:** 0.5
+    - **Enable auto-pause:** **Yes**, delay **1 hour** — this is what makes it cost nothing when idle
+    - **Data max size:** 32 GB
+    - Apply
 8. **Backup storage redundancy:** **Locally-redundant** for this demo — geo-redundant costs more and we don't need it. **✅**
 9. **Next: Networking**: **✅**
-   - **Connectivity method:** **Public endpoint**
-   - **Allow Azure services and resources to access this server:** **Yes**
-   - **Add current client IP address:** **Yes** ← without this, you cannot connect from your own machine
-   - **Connection policy:** Default
-   - **Minimum TLS version:** 1.2
+    - **Connectivity method:** **Public endpoint**
+    - **Allow Azure services and resources to access this server:** **Yes**
+    - **Add current client IP address:** **Yes** ← without this, you cannot connect from your own machine
+    - **Connection policy:** Default
+    - **Minimum TLS version:** 1.2
 10. **Next: Security** — leave the defaults for now. We'll come back and turn things on deliberately in Part 7. **✅**
 11. **Next: Additional settings**: **✅**
     - **Use existing data:** select **Sample** ← **do this.** It loads the AdventureWorksLT sample database, so you have real tables to query in about two minutes instead of typing test data by hand.
@@ -343,15 +344,15 @@ Your database should be deployed by now.
 2. Click the **server name** link to jump up to the logical server. Look at the Overview — notice there's no CPU metric, no size, no OS. It's a container. **✅**
 3. Go to **Security → Networking**. **✅**
 4. On the **Public access** tab, review: **✅**
-   - **Public network access** is set to *Selected networks*
-   - Your client IP rule is listed — this was added during creation
-   - The **Exceptions** checkbox for *Allow Azure services* is ticked
+    - **Public network access** is set to *Selected networks*
+    - Your client IP rule is listed — this was added during creation
+    - The **Exceptions** checkbox for *Allow Azure services* is ticked
 5. Click **+ Add your client IPv4 address** if your IP has changed since creation, then **Save**. **✅**
 6. Now demonstrate the failure mode deliberately — this teaches more than success does: **✅**
-   - Delete your client IP rule and **Save**
-   - Go back to the database → **Query editor** → try to sign in
-   - You'll get an error naming your IP address and telling you it's not allowed. **This exact error is the #1 Azure SQL support question in the world.** Now you'll recognise it instantly.
-   - Re-add your IP and **Save**
+    - Delete your client IP rule and **Save**
+    - Go back to the database → **Query editor** → try to sign in
+    - You'll get an error naming your IP address and telling you it's not allowed. **This exact error is the #1 Azure SQL support question in the world.** Now you'll recognise it instantly.
+    - Re-add your IP and **Save**
 7. Click the **Private access** tab and read the Private Endpoint option. **We're not creating one today** (it needs a VNet and adds cost), but note that this is where you'd wire up exactly what you built on Day 11. **✅**
 
 ---
@@ -376,47 +377,47 @@ The portal hands you ready-made connection strings under **Settings → Connecti
 
 1. Open `db-lwm-demo` → **Query editor (preview)** in the left menu. **✅**
 2. Sign in. You have two options, and **try both** so you understand the difference: **✅**
-   - **SQL authentication:** login `sqladmin` and the password you saved
-   - **Microsoft Entra authentication:** click *Continue as <your account>* — this works because you set yourself as Entra admin during creation
+    - **SQL authentication:** login `sqladmin` and the password you saved
+    - **Microsoft Entra authentication:** click *Continue as <your account>* — this works because you set yourself as Entra admin during creation
 3. Expand **Tables** in the left pane. Because you loaded the sample data, you'll see the `SalesLT` schema with `Customer`, `Product`, `SalesOrderHeader`, and others. **✅**
 4. Run a simple read: **✅**
-   ```sql
-   SELECT TOP 10 * FROM SalesLT.Product;
-   ```
+    ```sql
+    SELECT TOP 10 * FROM SalesLT.Product;
+    ```
 5. Something more realistic — a join and an aggregate: **✅**
-   ```sql
-   SELECT c.CompanyName,
-          COUNT(soh.SalesOrderID) AS OrderCount,
-          SUM(soh.TotalDue)       AS TotalSpent
-   FROM SalesLT.Customer c
-   JOIN SalesLT.SalesOrderHeader soh ON c.CustomerID = soh.CustomerID
-   GROUP BY c.CompanyName
-   ORDER BY TotalSpent DESC;
-   ```
+    ```sql
+    SELECT c.CompanyName,
+           COUNT(soh.SalesOrderID) AS OrderCount,
+           SUM(soh.TotalDue)       AS TotalSpent
+    FROM SalesLT.Customer c
+    JOIN SalesLT.SalesOrderHeader soh ON c.CustomerID = soh.CustomerID
+    GROUP BY c.CompanyName
+    ORDER BY TotalSpent DESC;
+    ```
 6. Now create your own table and put data in it — this is the part that proves it's a real database, not a read-only demo: **✅**
-   ```sql
-   CREATE TABLE Students (
-       StudentID   INT IDENTITY(1,1) PRIMARY KEY,
-       FullName    NVARCHAR(100) NOT NULL,
-       Email       NVARCHAR(100),
-       PhoneNumber NVARCHAR(20),
-       EnrolledOn  DATE DEFAULT GETDATE()
-   );
+    ```sql
+    CREATE TABLE Students (
+        StudentID   INT IDENTITY(1,1) PRIMARY KEY,
+        FullName    NVARCHAR(100) NOT NULL,
+        Email       NVARCHAR(100),
+        PhoneNumber NVARCHAR(20),
+        EnrolledOn  DATE DEFAULT GETDATE()
+    );
 
-   INSERT INTO Students (FullName, Email, PhoneNumber) VALUES
-       ('Anita Sharma',  'anita@example.com',  '+91-9876543210'),
-       ('Ravi Kumar',    'ravi@example.com',   '+91-9876543211'),
-       ('Sofia Almeida', 'sofia@example.com',  '+91-9876543212');
+    INSERT INTO Students (FullName, Email, PhoneNumber) VALUES
+        ('Anita Sharma',  'anita@example.com',  '+91-9876543210'),
+        ('Ravi Kumar',    'ravi@example.com',   '+91-9876543211'),
+        ('Sofia Almeida', 'sofia@example.com',  '+91-9876543212');
 
-   SELECT * FROM Students;
-   ```
-   Keep this table — we use it for the masking demo in Part 7 and the restore demo in Part 6.
+    SELECT * FROM Students;
+    ```
+    Keep this table — we use it for the masking demo in Part 7 and the restore demo in Part 6.
 7. Update and delete, to complete the picture: **✅**
-   ```sql
-   UPDATE Students SET Email = 'anita.sharma@example.com' WHERE FullName = 'Anita Sharma';
-   DELETE FROM Students WHERE FullName = 'Ravi Kumar';
-   SELECT * FROM Students;
-   ```
+    ```sql
+    UPDATE Students SET Email = 'anita.sharma@example.com' WHERE FullName = 'Anita Sharma';
+    DELETE FROM Students WHERE FullName = 'Ravi Kumar';
+    SELECT * FROM Students;
+    ```
 8. Go to **Settings → Connection strings** and look at the **ADO.NET** tab. Note the `Password={your_password}` placeholder — that's the value that must live in Key Vault, never in code. **✅**
 
 ---
@@ -465,26 +466,26 @@ The RPO (Recovery Point Objective) for geo-restore is up to **1 hour**, because 
 The best way to trust a backup is to use one.
 
 1. In **Query editor**, do something destructive on purpose: **✅**
-   ```sql
-   DROP TABLE Students;
-   SELECT * FROM Students;   -- Invalid object name 'Students'
-   ```
-   Note the current UTC time — you'll need it.
+    ```sql
+    DROP TABLE Students;
+    SELECT * FROM Students;   -- Invalid object name 'Students'
+    ```
+    Note the current UTC time — you'll need it.
 2. Go to the database → **Overview** → **Restore** in the top toolbar. **✅**
 3. Configure the restore: **✅**
-   - **Source:** Point-in-time
-   - **Restore point:** a time a few minutes **before** you dropped the table
-   - **Database name:** `db-lwm-demo-restored`
-   - Note that it wants a compute size — the restored database is a **real, separately-billed database**
+    - **Source:** Point-in-time
+    - **Restore point:** a time a few minutes **before** you dropped the table
+    - **Database name:** `db-lwm-demo-restored`
+    - Note that it wants a compute size — the restored database is a **real, separately-billed database**
 4. **Review + create → Create**. This takes several minutes for a small database. **✅**
 5. When it's done, open `db-lwm-demo-restored` → **Query editor** and run: **✅**
-   ```sql
-   SELECT * FROM Students;
-   ```
-   Your table is back, with the exact rows it had at that moment. Nothing was configured to make this possible — it was on from the second the database existed.
+    ```sql
+    SELECT * FROM Students;
+    ```
+    Your table is back, with the exact rows it had at that moment. Nothing was configured to make this possible — it was on from the second the database existed.
 6. Look at retention settings: go to the **logical server → Data management → Backups**. **✅**
-   - The **Retention policies** tab is where you'd change PITR from 7 days and configure LTR weekly/monthly/yearly rules
-   - The **Available backups** tab lists what exists right now
+    - The **Retention policies** tab is where you'd change PITR from 7 days and configure LTR weekly/monthly/yearly rules
+    - The **Available backups** tab lists what exists right now
 7. **Delete `db-lwm-demo-restored` now** — it's outside your free allowance and bills separately. Right-click → **Delete**. **✅**
 
 !!! note "Why the restored database costs money"
@@ -509,6 +510,7 @@ If your compliance requirements demand you control the key, you can switch to **
 **SQL authentication** is the username/password you created. It works everywhere, and it has all the problems passwords always have: it's shared, it's stored in connection strings, it rarely gets rotated, and it doesn't support MFA.
 
 **Microsoft Entra ID authentication** is the modern answer, and it's what Day 17 is about:
+
 - Sign in with your organisational identity
 - **MFA and Conditional Access apply** to database access
 - Grant access to **Entra groups** — add someone to the group, they get database access; remove them from the group, access disappears with no database change at all
@@ -541,7 +543,7 @@ Built-in masking functions: default (full mask), credit card, email, random numb
 
 **SQL Auditing** logs database events — who connected, what they ran, what failed — to one of three destinations:
 
-- **Log Analytics workspace** — best choice; queryable with KQL, and integrates with everything you'll build on Day 20
+- **Log Analytics workspace** — best choice; queryable with KQL, and integrates with everything you'll build on Day 19
 - **Storage account** — cheapest for long retention
 - **Event Hub** — for streaming into an external SIEM
 
@@ -562,35 +564,35 @@ For any database holding real customer data, this is worth the money.
 Let's make the masking demo concrete, because seeing it is much more convincing than reading it.
 
 1. First, recreate the `Students` table (you dropped it in Part 6) in `db-lwm-demo`: **✅**
-   ```sql
-   CREATE TABLE Students (
-       StudentID   INT IDENTITY(1,1) PRIMARY KEY,
-       FullName    NVARCHAR(100) NOT NULL,
-       Email       NVARCHAR(100),
-       PhoneNumber NVARCHAR(20)
-   );
-   INSERT INTO Students (FullName, Email, PhoneNumber) VALUES
-       ('Anita Sharma',  'anita@example.com',  '+91-9876543210'),
-       ('Sofia Almeida', 'sofia@example.com',  '+91-9876543212');
-   ```
+    ```sql
+    CREATE TABLE Students (
+        StudentID   INT IDENTITY(1,1) PRIMARY KEY,
+        FullName    NVARCHAR(100) NOT NULL,
+        Email       NVARCHAR(100),
+        PhoneNumber NVARCHAR(20)
+    );
+    INSERT INTO Students (FullName, Email, PhoneNumber) VALUES
+        ('Anita Sharma',  'anita@example.com',  '+91-9876543210'),
+        ('Sofia Almeida', 'sofia@example.com',  '+91-9876543212');
+    ```
 2. Go to the database → **Security → Dynamic Data Masking**. **✅**
 3. Azure will likely already show **recommended masks** — it detected the `Email` column by name. Click **Add mask** on it. **✅**
 4. Click **+ Add mask** to add one manually: **✅**
-   - **Schema:** dbo, **Table:** Students, **Column:** PhoneNumber
-   - **Masking field format:** *Custom string*, with **prefix 4**, **padding** `XXXXX`, **suffix 3**
-   - **Add**
+    - **Schema:** dbo, **Table:** Students, **Column:** PhoneNumber
+    - **Masking field format:** *Custom string*, with **prefix 4**, **padding** `XXXXX`, **suffix 3**
+    - **Add**
 5. **Save** the masking policy. **✅**
 6. Now prove it works. As admin you're exempt from masking, so create a limited user in **Query editor**: **✅**
-   ```sql
-   CREATE USER supportagent WITH PASSWORD = 'A-Strong-Password-Here-123!';
-   ALTER ROLE db_datareader ADD MEMBER supportagent;
-   ```
+    ```sql
+    CREATE USER supportagent WITH PASSWORD = 'A-Strong-Password-Here-123!';
+    ALTER ROLE db_datareader ADD MEMBER supportagent;
+    ```
 7. Sign out of Query Editor, sign back in as `supportagent`, and run: **✅**
-   ```sql
-   SELECT * FROM Students;
-   ```
-   Emails come back as `xxxx@xxxx.com` and phone numbers as `+91-XXXXX210`. Sign back in as `sqladmin` and run the same query — full values. **Same query, different answer, based on identity.** **✅**
-8. Turn on auditing: go to the **logical server → Security → Auditing** → toggle **Enable Azure SQL Auditing** → destination **Log Analytics** (create a workspace if you don't have one) → **Save**. This connects directly to what we build on Day 20. **✅**
+    ```sql
+    SELECT * FROM Students;
+    ```
+    Emails come back as `xxxx@xxxx.com` and phone numbers as `+91-XXXXX210`. Sign back in as `sqladmin` and run the same query — full values. **Same query, different answer, based on identity.** **✅**
+8. Turn on auditing: go to the **logical server → Security → Auditing** → toggle **Enable Azure SQL Auditing** → destination **Log Analytics** (create a workspace if you don't have one) → **Save**. This connects directly to what we build on Day 19. **✅**
 9. Look at **Security → Microsoft Defender for Cloud** on the database and read the recommendations panel — the findings are visible even before you enable the paid tier. **💳** for full enablement.
 
 ---
@@ -632,19 +634,19 @@ Each option can be set to **on** (Azure applies it automatically), **off**, or *
 ### Hands-On: Scale, Inspect, and Enable Automatic Tuning ✅
 
 1. On `db-lwm-demo` → **Settings → Compute + storage**. **✅**
-   - Adjust **Max vCores** and watch the estimated cost update live
-   - Switch the tier selector to *Provisioned* and back to *Serverless* to compare the pricing models
-   - **Discard** — don't save changes that would take you off the free offer
+    - Adjust **Max vCores** and watch the estimated cost update live
+    - Switch the tier selector to *Provisioned* and back to *Serverless* to compare the pricing models
+    - **Discard** — don't save changes that would take you off the free offer
 2. Generate some load so the tools have something to show, then look at metrics: **✅**
-   ```sql
-   SELECT COUNT(*) FROM SalesLT.SalesOrderDetail sod
-   CROSS JOIN SalesLT.Product p;
-   ```
+    ```sql
+    SELECT COUNT(*) FROM SalesLT.SalesOrderDetail sod
+    CROSS JOIN SalesLT.Product p;
+    ```
 3. Go to **Intelligent Performance → Query Performance Insight**. Look at the *Long running queries* tab. (Data can take a few minutes to appear — worth mentioning on camera so nobody thinks it's broken.) **✅**
 4. Go to **Intelligent Performance → Automatic tuning**. **✅**
-   - Set **FORCE LAST GOOD PLAN** to **ON**
-   - Set **CREATE INDEX** and **DROP INDEX** to **ON**
-   - **Apply**
+    - Set **FORCE LAST GOOD PLAN** to **ON**
+    - Set **CREATE INDEX** and **DROP INDEX** to **ON**
+    - **Apply**
 5. Go to **Monitoring → Metrics** and chart **CPU percentage** and **Data space used**. For a Serverless database, also chart **App CPU billed** — this is literally what you're being charged for, and watching it drop to zero when the database pauses is a satisfying thing to see. **✅**
 
 ---
@@ -706,6 +708,7 @@ Azure SQL is built on SQL Server. If your application speaks a different databas
 The managed PostgreSQL service. **Flexible Server** is the current and only deployment model for new work (the older Single Server model is retired).
 
 What you get:
+
 - Choice of major PostgreSQL versions
 - **Burstable, General Purpose, and Memory Optimized** compute tiers — burstable (B1ms) is the cheap entry point
 - **Stop/start** — genuinely stop the server and pay only for storage, ideal for dev
@@ -756,22 +759,22 @@ Free-account holders inside their first 12 months can do this free (B1ms burstab
 
 1. Search **Azure Database for PostgreSQL flexible servers** → **+ Create**. **✅/💳**
 2. Configure: **✅/💳**
-   - **Resource group:** `rg-day16-demo`
-   - **Server name:** `pg-lwm-<yourname>`
-   - **Region:** same as your SQL database
-   - **PostgreSQL version:** latest available
-   - **Workload type:** *Development* — this selects burstable defaults
-   - **Compute + storage → Configure server:** *Burstable, B1ms, 32 GiB*. Note the **stop/start** capability mentioned here.
-   - **Availability zone:** No preference
-   - **High availability:** **unchecked** (it doubles the cost)
+    - **Resource group:** `rg-day16-demo`
+    - **Server name:** `pg-lwm-<yourname>`
+    - **Region:** same as your SQL database
+    - **PostgreSQL version:** latest available
+    - **Workload type:** *Development* — this selects burstable defaults
+    - **Compute + storage → Configure server:** *Burstable, B1ms, 32 GiB*. Note the **stop/start** capability mentioned here.
+    - **Availability zone:** No preference
+    - **High availability:** **unchecked** (it doubles the cost)
 3. **Authentication:** PostgreSQL authentication only, set an admin username and password. **✅/💳**
 4. **Networking:** *Public access*, tick **Allow public access from any Azure service** and **+ Add current client IP address**. **✅/💳**
 5. **Review + create → Create.** Provisioning takes 5–10 minutes. **✅/💳**
 6. When it's ready, note the parallels to everything you just learned: a **Networking** blade with firewall rules, a **Backup and restore** blade with PITR, **Server parameters** (the PostgreSQL equivalent of engine configuration), and **Replication** for read replicas. **The concepts transfer completely — only the engine changed.** **✅/💳**
 7. Open **Databases → postgres** and try the built-in query interface if available in your region, or connect with `psql` from Cloud Shell:
-   ```bash
-   psql "host=pg-lwm-<yourname>.postgres.database.azure.com port=5432 dbname=postgres user=<admin> sslmode=require"
-   ```
+    ```bash
+    psql "host=pg-lwm-<yourname>.postgres.database.azure.com port=5432 dbname=postgres user=<admin> sslmode=require"
+    ```
 8. **Stop the server** when you're finished exploring — **Overview → Stop**. This is the PostgreSQL equivalent of auto-pause, and it's the difference between a free month and a surprise. **✅/💳**
 
 ---
@@ -783,7 +786,7 @@ Do this at the end of the session, on camera, every time.
 1. Confirm `db-lwm-demo-restored` is already deleted (Part 6). If not, delete it now — it's the one thing here that definitely bills. **✅**
 2. If you created the PostgreSQL server and don't want it, delete it — or at minimum **Stop** it. **✅**
 3. Delete the whole resource group: search **Resource groups** → `rg-day16-demo` → **Delete resource group** → type the name → **Delete**. **✅**
-4. **Decide about `db-lwm-demo` before you delete it.** Deleting the resource group removes it too. It's on the free offer and costs nothing while paused, so there's a good argument for keeping it — the Day 17 (Entra ID) and Day 19 (Key Vault) demos both benefit from having a live database to point at, and the capstone on Day 31 needs one. **My recommendation: keep `db-lwm-demo` and its logical server, and delete everything else.** **✅**
+4. **Decide about `db-lwm-demo` before you delete it.** Deleting the resource group removes it too. It's on the free offer and costs nothing while paused, so there's a good argument for keeping it — the Day 18 (Key Vault) demo uses it. The Day 20 capstone builds its own database from scratch, so it doesn't need this one. **My recommendation: keep `db-lwm-demo` and its logical server, and delete everything else.** **✅**
 5. Whatever you keep, check **Cost Management → Cost analysis** tomorrow and confirm it reads what you expect. Make this a reflex.
 
 ---

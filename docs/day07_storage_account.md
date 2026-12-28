@@ -184,6 +184,7 @@ Every blob gets its own URL:
     Click **"Create."**
 
     > **Public access levels:**
+    >
     > - **Private** — no one can read blobs without authenticating
     > - **Blob** — anyone with the blob URL can read the file, but they can't list what's in the container
     > - **Container** — anyone can both read files AND list all contents
@@ -318,6 +319,7 @@ https://lwmstoragedemo.blob.core.windows.net/my-uploads/report.pdf
 ```
 
 The query parameters encode:
+
 - **`se`** — expiry time (this URL stops working after this timestamp)
 - **`sr`** — resource type (`b` = blob, `c` = container)
 - **`sp`** — permissions (`r` = read only, `w` = write, `d` = delete)
@@ -362,6 +364,7 @@ If someone modifies any part of the URL, the signature check fails and access is
 Blob Storage isn't just for storing files your application downloads — you can serve an entire website from it. Azure Storage has a built-in **Static Website Hosting** feature that turns a blob container into a web host for HTML, CSS, JavaScript, and image files.
 
 When you enable static website hosting, Azure:
+
 - Creates a special container called `$web` in your storage account
 - Gives you a public endpoint URL — e.g., `https://lwmstoragedemo.z13.web.core.windows.net`
 - Serves files from `$web` at that URL — no VM, no App Service, no compute charge
@@ -378,6 +381,7 @@ When you enable static website hosting, Azure:
 **Cost:** You pay only for the storage (fractions of a cent per GB) and bandwidth. There is no compute charge — no server is running. For a small site with modest traffic, monthly cost is effectively zero.
 
 **Static Website vs App Service:**
+
 - **App Service** runs server-side code — .NET, Node.js, Python — and handles the request on the server before sending a response
 - **Static Website Hosting** just serves files. The browser downloads the HTML, CSS, and JS and runs everything client-side
 - A common pattern: host your React frontend on Static Website, and have it call an Azure Functions backend API. Best of both — no servers for the frontend, pay-per-execution for the backend
@@ -394,12 +398,14 @@ When you enable static website hosting, Azure:
     Toggle **Static website** to **Enabled.**
 
     Fill in:
+
     - **Index document name:** `index.html`
     - **Error document path:** `404.html`
 
     Click **"Save."**
 
     Azure shows you two important URLs:
+
     - **Primary endpoint:** `https://<accountname>.z13.web.core.windows.net` — this is your site's public address
     - A `$web` container has been created automatically in your storage account
 

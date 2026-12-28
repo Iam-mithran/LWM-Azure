@@ -44,6 +44,7 @@ If you run your application on a single VM, either event takes your app offline.
 An **Availability Set** is a logical grouping of VMs that tells Azure to spread them across different physical hardware within the same data center.
 
 When you put two or more VMs in an Availability Set, Azure guarantees they will never be on the same:
+
 - **Fault Domain** — a rack of servers sharing power and network. If one rack loses power, only VMs on that rack go down.
 - **Update Domain** — a group of servers rebooted together during maintenance. Azure reboots domains one at a time — other VMs stay up.
 
@@ -184,11 +185,13 @@ graph TD
 ```
 
 **Auto-scale rules:**
+
 - **Scale-out:** if average CPU > 70% for 5 minutes, add 2 instances
 - **Scale-in:** if average CPU < 30% for 10 minutes, remove 1 instance
 - Set a **minimum** (e.g., 2 for availability) and **maximum** (e.g., 20 to cap cost)
 
 **Orchestration modes:**
+
 - **Flexible** — recommended; full control over individual instances, works with Availability Zones
 - **Uniform** — all instances truly identical, better for fully stateless batch workloads
 
@@ -276,6 +279,7 @@ For this demo you need a **Windows Server VM** with the data disk attached. If y
     Right-click on **Disk 1** (the unknown disk on the left side) → **"Initialize Disk."**
 
     A dialog appears asking for the partition style:
+
     - **MBR** — older format, max 2 TB, compatible with older systems
     - **GPT** — modern format, supports disks larger than 2 TB, required for most Azure workloads
 
@@ -401,6 +405,7 @@ For this demo you need your **Ubuntu VM** with the data disk attached (done via 
 A **snapshot** is a read-only, point-in-time copy of a managed disk. It freezes the disk's contents at that exact moment.
 
 **Use snapshots for:**
+
 - Before a risky OS update or application install — if it breaks, restore from the snapshot
 - A quick one-time backup before decommissioning a VM
 - Cloning a disk — create a new managed disk from a snapshot and attach it to another VM
@@ -447,6 +452,7 @@ A **custom image** is an entire VM — OS disk and optionally data disks — cap
 **Use case:** You've set up a VM exactly how you want it — web server installed, custom HTML deployed, configuration applied. Instead of repeating that setup on every new VM, you capture the image once and deploy from it in seconds. Every new VM from that image is an identical clone.
 
 **The process:**
+
 1. Configure your VM exactly as needed.
 2. **Generalize** it — run `waagent -deprovision` on Linux (or `sysprep` on Windows). This removes machine-specific identifiers like the SSH host keys, hostname, and user credentials so clones don't conflict.
 3. **Deallocate** the VM from the portal.
@@ -554,6 +560,7 @@ We're going to build an Ubuntu VM with Nginx and a custom HTML page, capture it 
     ```
 
     This removes:
+
     - SSH host keys (so clones don't share the same keys)
     - Hostname configuration
     - The `azureuser` account and its credentials
@@ -728,6 +735,7 @@ MONTHLY RECOVERY POINTS (last 12 months — long-term archive):
 **Why three tiers instead of just keeping every backup forever?**
 
 Because storage costs money. If you kept every daily backup for a year, you'd store 365 recovery points per VM. Instead, the layered system gives you:
+
 - **Daily tier** → precise, short-term recovery (deleted a file yesterday, corrupted an app today)
 - **Weekly tier** → broader recovery without the storage cost of 30 daily snapshots
 - **Monthly tier** → long-term compliance and disaster recovery at minimal cost (12 snapshots per year, not 365)
@@ -737,6 +745,7 @@ Because storage costs money. If you kept every daily backup for a year, you'd st
 Here's the key detail people miss: **the same backup job feeds all three tiers simultaneously.**
 
 When Azure runs the 2:00 AM backup on Sunday May 18:
+
 - It creates **one snapshot**
 - That snapshot is tagged as a **daily** recovery point (expires in 7 days)
 - Because it's a Sunday, it's also tagged as a **weekly** recovery point (expires in 4 weeks)
@@ -768,6 +777,7 @@ Let's say you configure this policy in the portal:
 | Monthly retention | 12 months (first Sunday of month) |
 
 One year from now, your vault holds:
+
 - **30 daily points** — one per day for the last 30 days
 - **12 weekly points** — one per week for the last 12 Sundays (minus those covered by daily)
 - **12 monthly points** — one per month going back a full year
@@ -819,6 +829,7 @@ Each tier is independent — you can set weekly to 8 weeks and monthly to 6 mont
 
 !!! success "Step 2 — Review the default policy"
     The **DefaultPolicy** is pre-selected:
+
     - Daily backup at 2:30 AM UTC
     - 30-day retention for daily recovery points
     - 12-week retention for weekly recovery points

@@ -82,12 +82,14 @@ graph TD
 ```
 
 **What you control on a VM:**
+
 - The operating system (Ubuntu, Windows Server, RHEL — your choice)
 - Everything installed on it (web servers, databases, custom software)
 - Network rules that control who can reach it
 - The size and number of disks attached
 
 **What Azure controls:**
+
 - The physical hardware underneath
 - The hypervisor that keeps your VM isolated from others
 - Power, cooling, and physical security in the data center
@@ -252,6 +254,7 @@ When you create a VM, you choose an **image** — a pre-built snapshot of an ope
 | Cisco, Palo Alto | Network virtual appliances |
 
 **Generation 1 vs Generation 2:**
+
 - **Gen 1**: Legacy BIOS, wider compatibility
 - **Gen 2**: UEFI boot, supports larger disks (>2 TB OS disk), faster boot, required for Trusted Launch — always use Gen 2 for new VMs when supported
 
@@ -447,6 +450,7 @@ Still in the VM creation wizard — **Networking**, **Management**, **Monitoring
 
 !!! success "Step 14 — Review and deploy"
     Azure validates all your settings. Confirm:
+
     - VM size: **Standard_B1s**
     - Image: **Ubuntu Server 24.04 LTS**
     - OS disk: **Standard SSD, 30 GiB**
@@ -469,6 +473,7 @@ Still in the VM creation wizard — **Networking**, **Management**, **Monitoring
 
 !!! success "Step 16 — Overview page"
     The VM Overview shows:
+
     - **Status:** Running
     - **Public IP address:** Note this — you'll SSH to it shortly
     - **Private IP address:** The VM's internal address (10.0.0.x)
@@ -639,6 +644,7 @@ Connecting to a Windows VM uses a completely different protocol: **RDP (Remote D
 ### Key Concepts
 
 **RDP — Remote Desktop Protocol:**
+
 - Microsoft's protocol for remote graphical desktop access
 - Runs on **TCP port 3389** (you must open this in the NSG — same as SSH on port 22)
 - Built into every version of Windows — you connect using the **Remote Desktop Connection** app (`mstsc`) on your local machine
@@ -731,6 +737,7 @@ Connecting to a Windows VM uses a completely different protocol: **RDP (Remote D
 
 !!! success "Step 35 — Explore the Windows Server desktop"
     Look around the desktop:
+
     - Open **Server Manager** (opens automatically) — this is the main admin tool for Windows Server
     - Open **Task Manager** (`Ctrl + Shift + Esc`) — see the 2 vCPUs and ~4 GB RAM
     - Open **PowerShell** and run `ipconfig` — you'll see the private IP address (10.0.x.x)
@@ -745,6 +752,7 @@ Connecting to a Windows VM uses a completely different protocol: **RDP (Remote D
 
 !!! info "Connecting from macOS or Linux"
     Windows Remote Desktop is not built into macOS or Linux. Options:
+
     - **macOS:** Download **Microsoft Remote Desktop** (free) from the Mac App Store — opens `.rdp` files natively
     - **Linux:** Use **Remmina** (open source RDP client) or `xfreerdp` from the terminal
     - **Any OS:** Use **Azure Bastion** (covered on Day 3) — browser-based RDP with no client software needed
@@ -796,4 +804,4 @@ You've gone from zero to a live Ubuntu server in Microsoft's data center — cre
 
 ---
 
-[:material-arrow-left: Previous: Day 2 — Azure Fundamentals](day02_fundamentals.md) &nbsp;&nbsp; [:material-arrow-right: Next: Day 4 — Virtual Machines Part 2](day04_vms_part2.md)
+[:material-arrow-left: Previous: Day 2 — Azure Fundamentals](day02_fundamentals.md) &nbsp;&nbsp; [:material-arrow-right: Next: Day 4 — Web Servers on Azure VMs](day04_web_hosting_architecture.md)

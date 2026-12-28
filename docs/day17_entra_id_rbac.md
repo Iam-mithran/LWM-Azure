@@ -124,9 +124,9 @@ Same tenant, two front doors. I'll use the Entra admin center for identity and t
 
 1. Go to **`entra.microsoft.com`** and sign in. In the left navigation, expand **Entra ID → Overview**. **✅**
 2. Note three things: **✅**
-   - **Tenant ID** — a GUID. **Copy it somewhere you'll find again.** It turns up in connection strings, app configuration, Terraform, `az login --tenant` — constantly.
-   - **Primary domain** — `something.onmicrosoft.com`
-   - **License** — almost certainly **Microsoft Entra ID Free**
+    - **Tenant ID** — a GUID. **Copy it somewhere you'll find again.** It turns up in connection strings, app configuration, Terraform, `az login --tenant` — constantly.
+    - **Primary domain** — `something.onmicrosoft.com`
+    - **License** — almost certainly **Microsoft Entra ID Free**
 3. Click the **Properties** tab and note two settings we'll come back to: **Access management for Azure resources** (Part 8) and **Manage security defaults** (Part 4). **✅**
 4. Open **`portal.azure.com`** in another tab and search **Microsoft Entra ID**. Same tenant, same ID, different chrome. **✅**
 
@@ -154,14 +154,14 @@ Two attributes matter today:
 
 1. **Entra ID → Users → All users → + New user → Create new user**. **✅**
 2. **Basics tab:** **✅**
-   - **User principal name:** `priya` — pick your `.onmicrosoft.com` domain from the dropdown
-   - **Mail nickname:** leave **Derive from user principal name** ticked
-   - **Display name:** `Priya Sharma`
-   - **Password:** **Auto-generate password** is ticked by default. Reveal it and **copy it now** — this screen never comes back. Untick the box if you'd rather type your own.
-   - **Account enabled:** leave it ticked. This is the setting the old portal called *Block sign in*, inverted — worth knowing if you ever follow an older tutorial.
+    - **User principal name:** `priya` — pick your `.onmicrosoft.com` domain from the dropdown
+    - **Mail nickname:** leave **Derive from user principal name** ticked
+    - **Display name:** `Priya Sharma`
+    - **Password:** **Auto-generate password** is ticked by default. Reveal it and **copy it now** — this screen never comes back. Untick the box if you'd rather type your own.
+    - **Account enabled:** leave it ticked. This is the setting the old portal called *Block sign in*, inverted — worth knowing if you ever follow an older tutorial.
 3. **Properties tab** — five sections, and two of them matter today: **✅**
-   - **Job information:** **Job title** `Financial Analyst`, **Department** `Finance`
-   - **Settings:** **Usage location**. That one isn't optional if you ever assign licences, and it's the most common cause of "why won't this licence assign" tickets.
+    - **Job information:** **Job title** `Financial Analyst`, **Department** `Finance`
+    - **Settings:** **Usage location**. That one isn't optional if you ever assign licences, and it's the most common cause of "why won't this licence assign" tickets.
 4. Skip **Assignments** — you *could* attach groups, Entra roles and an administrative unit right here, but that's the entire second half of this video and I want you to feel its absence first. **Review + create → Create**. **✅**
 5. Open `Priya Sharma` and copy her **Object ID**. Look down the left menu — **Assigned roles** (Entra roles, Part 8), **Groups**, **Authentication methods** (the helpdesk blade), and **Azure role assignments**, which is empty and which we fill in Part 9. **✅**
 
@@ -308,7 +308,7 @@ Two details that will save you a confusing afternoon:
 - **Read-only operations don't require MFA under Phase 2.** `az group list` is fine without it. It's the **write** operations — create, update, delete — that are gated.
 - **Your tooling has to be current.** Use **Azure CLI 2.76 or later** and **Azure PowerShell 14.3 or later**. Older versions handle the MFA challenge badly and fail with errors that never mention MFA, which is a genuinely horrible thing to debug.
 
-This matters for the rest of the course. When we reach Bicep on Day 25 and Terraform on Day 26, those deployments authenticate through ARM and they *write* resources — so **that authentication requires MFA**. It's the floor now, for everybody, which is one more reason to register MFA properly in the next demo rather than skipping past it.
+This matters for the rest of the course. When we reach Bicep on Day 26 and Terraform on Day 27, those deployments authenticate through ARM and they *write* resources — so **that authentication requires MFA**. It's the floor now, for everybody, which is one more reason to register MFA properly in the next demo rather than skipping past it.
 
 #### Self-Service Password Reset (SSPR)
 
@@ -356,7 +356,7 @@ One blueprint, many buildings — one per tenant. That's the analogy that sticks
 |---|---|
 | **Client secret** | A string. Expires. Ends up in config files, source control and Slack messages. Weakest. |
 | **Certificate** | Private key — harder to leak by accident, but still something you store and rotate. |
-| **Federated credential** | **No secret exists at all.** An external issuer (GitHub Actions, Kubernetes) presents its own token and Entra ID exchanges it. The modern answer for CI/CD — we'll use it on Day 22. |
+| **Federated credential** | **No secret exists at all.** An external issuer (GitHub Actions, Kubernetes) presents its own token and Entra ID exchanges it. The modern answer for CI/CD — we'll use it on Day 23. |
 
 #### Delegated vs Application Permissions
 
@@ -376,7 +376,7 @@ An over-permissioned application permission is one of the most common serious fi
 2. On **Overview**, note the **Application (client) ID** and **Directory (tenant) ID**. Click **Managed application in local directory** — you land in **Enterprise applications**, looking at the service principal. Same app, other view. **✅**
 3. **Certificates & secrets → + New client secret** → description `demo-secret`, 3 months → **Add**. **✅**
 4. **Copy the Value immediately.** Not the Secret ID — the **Value**. It's shown exactly once. Everyone learns this the hard way. **✅**
-5. Click the **Federated credentials** tab and read the scenario dropdown — *GitHub Actions deploying Azure resources*, *Kubernetes*, *Managed identity*. Bookmark this screen mentally for Day 22. **✅**
+5. Click the **Federated credentials** tab and read the scenario dropdown — *GitHub Actions deploying Azure resources*, *Kubernetes*, *Managed identity*. Bookmark this screen mentally for Day 23. **✅**
 
 #### Hands-On: Sign In as the Application — and Watch It Fail Like Priya ✅
 
@@ -386,22 +386,23 @@ A rare, justified use of the CLI, because there's no portal equivalent for "auth
 
     !!! tip "First time in Cloud Shell? Choose 'No storage account required'"
         Cloud Shell offers to create a storage account so your files persist. **You don't need it here, and it isn't free.** Pick **No storage account required** for an **ephemeral session** — it starts faster, costs nothing, and everything in it is destroyed when you close the window. Which is ideal, because the only thing we're about to type is a credential we'd rather not keep lying around.
+
 2. Try to authenticate as the application, exactly as you would for any service principal:
-   ```bash
-   az login --service-principal \
-     --username <application-client-id> \
-     --password <the-secret-value> \
-     --tenant <your-tenant-id>
-   ```
-   **✅**
+    ```bash
+    az login --service-principal \
+      --username <application-client-id> \
+      --password <the-secret-value> \
+      --tenant <your-tenant-id>
+    ```
+    **✅**
 
-   **It fails.** And I want you to read the error rather than skip past it, because it is the single
-   most on-the-nose message in this entire video:
+    **It fails.** And I want you to read the error rather than skip past it, because it is the single
+    most on-the-nose message in this entire video:
 
-   ```text
-   No subscriptions were found for 'None'. If this is expected, use
-   '--allow-no-subscriptions' to have tenant level access.
-   ```
+    ```text
+    No subscriptions were found for 'None'. If this is expected, use
+    '--allow-no-subscriptions' to have tenant level access.
+    ```
 
     !!! tip "Stop and look at what just happened"
         Entra ID **accepted the credential.** The client ID was right, the secret was right, the
@@ -414,31 +415,31 @@ A rare, justified use of the CLI, because there's no portal equivalent for "auth
         Authorisation: nothing at all.** Priya's empty portal, in text form.
 
 3. Now log in the way you have to log in when an identity genuinely holds no Azure permissions — by
-   telling the CLI you already know it can't see anything: **✅**
-   ```bash
-   az login --service-principal \
-     --username <application-client-id> \
-     --password <the-secret-value> \
-     --tenant <your-tenant-id> \
-     --allow-no-subscriptions
-   ```
-   **This one succeeds**, and gives you a *tenant-level* session — signed in to the directory, with
-   no subscription context. Confirm it with:
-   ```bash
-   az account show
-   ```
-   Note the shape of what comes back: a tenant, and no real subscription behind it.
+    telling the CLI you already know it can't see anything: **✅**
+    ```bash
+    az login --service-principal \
+      --username <application-client-id> \
+      --password <the-secret-value> \
+      --tenant <your-tenant-id> \
+      --allow-no-subscriptions
+    ```
+    **This one succeeds**, and gives you a *tenant-level* session — signed in to the directory, with
+    no subscription context. Confirm it with:
+    ```bash
+    az account show
+    ```
+    Note the shape of what comes back: a tenant, and no real subscription behind it.
 
 4. Now try to actually do something with Azure resources: **✅**
-   ```bash
-   az group list
-   ```
-   **Nothing.** There is no subscription in context, so there are no resource groups to list — the
-   command has nothing to return and will either come back empty or tell you there's no subscription
-   to work against. Either way the conclusion is identical: **this application cannot see one single
-   Azure resource.**
+    ```bash
+    az group list
+    ```
+    **Nothing.** There is no subscription in context, so there are no resource groups to list — the
+    command has nothing to return and will either come back empty or tell you there's no subscription
+    to work against. Either way the conclusion is identical: **this application cannot see one single
+    Azure resource.**
 
-   Exactly like Priya. **Authenticated, unauthorised.** A valid identity and **zero** Azure RBAC.
+    Exactly like Priya. **Authenticated, unauthorised.** A valid identity and **zero** Azure RBAC.
 
 5. Return to your own identity with `az login`. **✅**
 
@@ -576,7 +577,7 @@ This is the emergency door, for exactly one scenario: someone left, they were th
 3. Open **User Administrator → + Add assignments** → select `Priya Sharma` → **Add**. **✅**
 4. In the private window, sign Priya out and back in. Go to **Entra ID → Users**. **She can see the user list and create users.** Now go to **Subscriptions**. **✅**
 
-   **Still empty.** She can create a hundred users and cannot see one resource group. That's the two planes demonstrated in a single browser session, and it's the clearest thirty seconds in this video.
+    **Still empty.** She can create a hundred users and cannot see one resource group. That's the two planes demonstrated in a single browser session, and it's the clearest thirty seconds in this video.
 
 5. Back as admin, open **Entra ID → Overview → Properties**, find **Access management for Azure resources**, read it, and **leave it set to No**. **✅**
 
@@ -632,14 +633,14 @@ A **management group** is a container for subscriptions. It exists for exactly t
 Priya has been staring at an empty portal for an hour. Let's fix it.
 
 1. **Resource groups → `rg-day17-demo` → Access control (IAM)**. Spend a moment here — this is the blade where you'll spend the rest of your Azure career: **✅**
-   - **Check access** — "what can this specific person do here?"
-   - **Role assignments** — everything granted at this scope, plus everything inherited
-   - **Roles** — the full catalogue of role definitions
+    - **Check access** — "what can this specific person do here?"
+    - **Role assignments** — everything granted at this scope, plus everything inherited
+    - **Roles** — the full catalogue of role definitions
 2. Look at **Role assignments** as it stands. Your own account is **Owner**, with scope shown as **(Inherited)** from the subscription. **That word is the hierarchy made visible.** **✅**
 3. **+ Add → Add role assignment**, and walk the wizard tab by tab: **✅**
-   - **Role:** search `Reader`. Note the two categories — **Job function roles** and **Privileged administrator roles** (Part 10). **Next**.
-   - **Members:** select **`grp-finance-team`** — **the group, not Priya**. Golden rule, on camera.
-   - **Review + assign** — read the summary aloud: *Reader · grp-finance-team · rg-day17-demo.* Who, what, where.
+    - **Role:** search `Reader`. Note the two categories — **Job function roles** and **Privileged administrator roles** (Part 10). **Next**.
+    - **Members:** select **`grp-finance-team`** — **the group, not Priya**. Golden rule, on camera.
+    - **Review + assign** — read the summary aloud: *Reader · grp-finance-team · rg-day17-demo.* Who, what, where.
 4. In the private window, **sign Priya out and back in** — she needs a fresh token. Go to **Resource groups**. **✅**
 
 **`rg-day17-demo` is there.**
@@ -715,20 +716,20 @@ Azure sorts roles into **job function roles** (Virtual Machine Contributor, Stor
 
 1. **Subscription → Access control (IAM) → Roles** tab. You're looking at the full catalogue. **✅**
 2. Find **Contributor** → **…** → **View** → **JSON** tab. Read the `NotActions` array aloud: **✅**
-   ```text
-   Microsoft.Authorization/*/Delete
-   Microsoft.Authorization/*/Write
-   Microsoft.Authorization/elevateAccess/Action
-   ```
-   `Actions` is `["*"]`. **Everything.** Minus those subtractions. **Contributor is literally "Owner minus the ability to grant access."** Once you've seen the JSON you'll never forget the difference.
+    ```text
+    Microsoft.Authorization/*/Delete
+    Microsoft.Authorization/*/Write
+    Microsoft.Authorization/elevateAccess/Action
+    ```
+    `Actions` is `["*"]`. **Everything.** Minus those subtractions. **Contributor is literally "Owner minus the ability to grant access."** Once you've seen the JSON you'll never forget the difference.
 3. Open **Reader** → JSON. `Actions: ["*/read"]`. One line. **✅**
 4. Open **Storage Blob Data Reader** → JSON and look at *where* the permission lives: **✅**
-   ```json
-   "dataActions": [
-     "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
-   ]
-   ```
-   **The interesting permission is in `dataActions`, not `actions`.** Remember that shape — the next part is built on it.
+    ```json
+    "dataActions": [
+      "Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read"
+    ]
+    ```
+    **The interesting permission is in `dataActions`, not `actions`.** Remember that shape — the next part is built on it.
 5. Search the Roles list for `Key Vault`, `SQL`, `Kubernetes`. There are **900+ built-in roles** and Microsoft adds more constantly. **Before you write a custom role, search properly. It probably already exists.** **✅**
 
 ---
@@ -789,7 +790,7 @@ Everything you just did for Priya applies identically to software. That App Serv
 2. On the **Members** tab, change **Assign access to** from *User, group, or service principal* to **Managed identity**. **✅**
 3. **+ Select members** → **Managed identity: App Service** → pick `app-lwm-day17-<yourname>`. **Review + assign**. **✅**
 
-   Note what you did **not** do: you didn't paste a client ID, and no secret was involved anywhere.
+    Note what you did **not** do: you didn't paste a client ID, and no secret was involved anywhere.
 
 4. Look at the storage account's **Role assignments** tab now: a group with Contributor, the same group with Storage Blob Data Reader, and an **App Service** with Storage Blob Data Reader. **Humans and software, same list, same model.** **✅**
 
@@ -818,15 +819,15 @@ The scenario: your team needs to restart misbehaving VMs at 3am. They must **not
 1. **Subscription → Access control (IAM) → + Add → Add custom role**. **✅**
 2. **Basics:** **Name:** `LWM VM Operator`. **Baseline permissions:** *Clone a role* → **Virtual Machine Contributor**. **✅**
 3. **Permissions tab** — cut it down: **✅**
-   - Remove `Microsoft.Compute/virtualMachines/write` and `/delete`
-   - Remove the disk and snapshot write/delete permissions
-   - Confirm these survive:
-     ```text
-     Microsoft.Compute/virtualMachines/read
-     Microsoft.Compute/virtualMachines/start/action
-     Microsoft.Compute/virtualMachines/restart/action
-     Microsoft.Compute/virtualMachines/powerOff/action
-     ```
+    - Remove `Microsoft.Compute/virtualMachines/write` and `/delete`
+    - Remove the disk and snapshot write/delete permissions
+    - Confirm these survive:
+        ```text
+        Microsoft.Compute/virtualMachines/read
+        Microsoft.Compute/virtualMachines/start/action
+        Microsoft.Compute/virtualMachines/restart/action
+        Microsoft.Compute/virtualMachines/powerOff/action
+        ```
 4. **Assignable scopes tab** — by default it lists your whole subscription. **Narrow it:** remove that and add `rg-day17-demo`. Now the role can only ever be assigned inside that resource group. **✅**
 5. **JSON tab** — read the definition you just built. This is the payoff for Part 10. Copy it into a file if you want it in source control. **✅**
 6. **Review + create → Create.** It takes a few minutes to propagate. **✅**
@@ -866,7 +867,7 @@ Policies group into **initiatives** (for example an entire ISO 27001 benchmark a
 3. Wait a few minutes — policy evaluation isn't instant. **✅**
 4. Try to create any resource in `rg-day17-demo` **without** a `CostCenter` tag. **✅**
 
-   **Rejected**, with `RequestDisallowedByPolicy` naming your assignment. You are the subscription **Owner**. You have every permission in Azure. **And it still failed** — because RBAC and Policy answer different questions.
+    **Rejected**, with `RequestDisallowedByPolicy` naming your assignment. You are the subscription **Owner**. You have every permission in Azure. **And it still failed** — because RBAC and Policy answer different questions.
 
 5. Create the same resource **with** the tag. It succeeds. **✅**
 6. **Delete the policy assignment** before moving on, or the cleanup steps will fight you. **✅**
@@ -970,7 +971,7 @@ Cleanup has two halves, because you created things in two planes. **Deleting a r
 5. **Delete the app registration:** **Entra ID → App registrations → app-lwm-demo → Delete**. This kills the client secret. Do it. **✅**
 6. **Remove the Entra role** you gave Priya in Part 8 (**Roles & admins → User Administrator → Assignments**). **✅**
 7. **Keep `Priya Sharma` and `grp-finance-team`.** They cost nothing, and Day 18 (Key Vault) uses exactly this pattern again — a group, a data-plane role, a managed identity. **✅**
-8. **Keep `db-lwm-demo`** — it's on the free offer and Day 18 and Day 30 both use it. **✅**
+8. **Keep `db-lwm-demo`** — it's on the free offer and Day 18 uses it. **✅**
 9. **Keep the MFA you registered on your own account.** Genuinely. It's free, it's the highest-value security change you can make to your Azure account, and Microsoft mandates it for the portal and ARM anyway. **✅**
 
 ---
